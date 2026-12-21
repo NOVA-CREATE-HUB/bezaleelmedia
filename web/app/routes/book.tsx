@@ -1,6 +1,7 @@
 import { Form, useNavigation, useSearchParams } from "react-router";
 
 import type { Route } from "./+types/book";
+import { getViewer } from "~/lib/auth/session.server";
 import { SmartLink } from "~/components/layout/SmartLink";
 import {
   Consent,
@@ -28,13 +29,17 @@ export async function loader() {
 }
 
 type ActionData =
-  | { ok: true; reference: string; name: string }
+  | { ok: true; reference: string; name: string; email: string; signedIn: boolean }
   | { ok: false; values: EnquiryValues; fieldErrors: Record<string, string>; formError: string };
 
 export async function action({ request }: Route.ActionArgs): Promise<ActionData> {
   const { values, body } = readEnquiry(await request.formData(), "booking");
   const result = await sendEnquiry(request, body);
-  if (result.ok) return { ok: true, reference: result.reference, name: values.name };
+  if (result.ok) {
+    // Guests are invited to make an account to follow the booking; signed-in clients already can.
+    const signedIn = (await getViewer(request)) !== null;
+    return { ok: true, reference: result.reference, name: values.name, email: values.email, signedIn };
+  }
   return {
     ok: false,
     values,
@@ -79,6 +84,26 @@ export default function Book({ loaderData, actionData }: Route.ComponentProps) {
                   <p className="text-fg-2">
                     We have emailed you a copy. Keep the reference handy: it is how we find your booking if you call or message us.
                   </p>
+                  {actionData.signedIn ? (
+                    <p className="text-fg-2">
+                      You can follow it, message us and answer quotes from{" "}
+                      <SmartLink to="/account" className="font-medium text-fg underline underline-offset-4">
+                        your account
+                      </SmartLink>
+                      .
+                    </p>
+                  ) : (
+                    <p className="text-fg-2">
+                      Want to follow it as it moves, message the team and answer quotes online?{" "}
+                      <SmartLink
+                        to={`/signup?email=${encodeURIComponent(actionData.email)}`}
+                        className="font-medium text-fg underline underline-offset-4"
+                      >
+                        Create an account
+                      </SmartLink>{" "}
+                      with the same email and this booking will be waiting there.
+                    </p>
+                  )}
                   <p className="flex flex-wrap gap-3">
                     <SmartLink to="/portfolio" className="btn btn-ink">
                       Browse our work

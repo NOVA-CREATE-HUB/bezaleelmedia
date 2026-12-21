@@ -53,6 +53,7 @@ export async function action({ request }: Route.ActionArgs) {
 const NOTICES: Record<string, string> = {
   expired: "Your session ended, so please sign in again. You'll go straight back to where you were.",
   "no-access": "This account no longer has access to the dashboard. If that's a mistake, ask your Administrator.",
+  deleted: "Your account has been deleted. Thank you for working with Bezaleel.",
   "signed-out": "You've signed out.",
 };
 
@@ -180,14 +181,21 @@ export default function Login({ actionData }: Route.ComponentProps) {
           </button>
 
           <p className="text-sm text-fg-2">
-            Forgot your password? Staff can ask an Administrator to reset it. Clients can contact the Bezaleel team.
+            <Link to="/reset-password" className="font-medium text-fg underline underline-offset-4">
+              Forgot your password?
+            </Link>{" "}
+            Clients can reset it by email. Staff can ask an Administrator.
           </p>
         </Form>
 
         <p className="text-center text-sm text-fg-2">
           New to Bezaleel?{" "}
+          <Link to="/signup" className="font-medium text-fg underline-offset-4 hover:underline">
+            Create an account
+          </Link>{" "}
+          or{" "}
           <Link to="/book" className="font-medium text-fg underline-offset-4 hover:underline">
-            Book a project
+            book a project
           </Link>
         </p>
       </div>

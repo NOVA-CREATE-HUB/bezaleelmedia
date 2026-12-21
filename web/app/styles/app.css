@@ -1157,6 +1157,25 @@
     background: var(--color-lime);
     box-shadow: none;
   }
+  .stat:has(.stat-link) {
+    padding: 0;
+  }
+  .stat-link {
+    display: grid;
+    align-content: space-between;
+    gap: 18px;
+    height: 100%;
+    padding: clamp(16px, 1.8vw, 24px);
+    border-radius: inherit;
+    transition: background 0.15s;
+  }
+  .stat-link:hover {
+    background: rgb(0 0 0 / 0.035);
+  }
+  .stat-link .stat-label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .stat-value {
     font: 500 clamp(36px, 4vw, 56px) / 0.9 var(--font-sans);
     letter-spacing: -0.05em;

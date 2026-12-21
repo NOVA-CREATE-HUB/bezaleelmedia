@@ -26,6 +26,10 @@ export default [
   route("account", "routes/account.tsx"),
   route("account/bookings/:reference", "routes/account/booking.tsx"),
   route("account/profile", "routes/account/profile.tsx"),
+  // The addresses in the backend's emails (apps/customers/emails.py), no sign-in needed.
+  route("account/verify", "routes/verify-email.tsx", { id: "email-verify-link" }),
+  route("account/reset-password", "routes/reset-password.tsx", { id: "email-reset-link" }),
+  route("account/forgot-password", "routes/reset-password.tsx", { id: "email-forgot-link" }),
   // The studio dashboard. Each staff role lands on its own overview.
   ...prefix("dashboard", [
     layout("routes/dashboard/layout.tsx", [

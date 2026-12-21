@@ -85,11 +85,24 @@ function StatTiles({ desk, plan }: { desk: Desk; plan: DeskPlan }) {
     <ul className="dash-stats" aria-label="At a glance">
       {plan.tiles.map((tile) => {
         const value = tile === "missing_alt" ? desk.missingAlt : desk[tile].allFailed ? null : desk[tile].count;
-        return (
-          <li key={tile} className="stat" data-accent={tile === plan.accent || undefined}>
+        const body = (
+          <>
             <span className="stat-value">{value ?? "–"}</span>
             <span className="stat-label">{TILE_LABEL[tile]}</span>
             {value === null ? <span className="sr-only">(couldn't load)</span> : null}
+          </>
+        );
+        // Images without alt text open the library on exactly those images, to fix them.
+        const fix = tile === "missing_alt" && value ? "/dashboard/media?missing_alt=true" : null;
+        return (
+          <li key={tile} className="stat" data-accent={tile === plan.accent || undefined}>
+            {fix ? (
+              <Link to={fix} className="stat-link">
+                {body}
+              </Link>
+            ) : (
+              body
+            )}
           </li>
         );
       })}
