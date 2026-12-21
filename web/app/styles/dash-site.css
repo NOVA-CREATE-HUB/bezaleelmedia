@@ -1,3 +1,243 @@
 /* Styles for homepage, menus, settings, budget bands, customers and the enquiry thread. */
 @layer components {
+  /* Small pieces shared by the site screens. */
+  .site-count {
+    font: 400 12px/1.4 var(--font-mono);
+    color: var(--color-fg-2);
+  }
+  .site-count[data-over] {
+    color: #8a4b00;
+  }
+  .site-pair {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 40rem) {
+    .site-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .site-savebar {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    justify-self: start;
+    max-width: 100%;
+    padding: 12px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-sheet) 92%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 16px 32px -20px rgb(0 0 0 / 0.35);
+  }
+  @media (max-width: 39.99rem) {
+    .site-savebar {
+      border-radius: 20px;
+    }
+  }
+  .site-btn-sm {
+    height: 36px;
+    min-width: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .site-danger {
+    color: #9b1c12;
+  }
+  .site-danger:hover {
+    background: #fdecea;
+  }
+  .site-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .site-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-fg);
+  }
+  .site-check:has(input:disabled) {
+    cursor: default;
+    color: var(--color-fg-2);
+  }
+  .site-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .site-search .field {
+    flex: 1 1 16rem;
+  }
+  .site-subactions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Menus: each link is a card; nested links sit indented under their parent. */
+  .menu-list {
+    display: grid;
+    gap: 10px;
+  }
+  .menu-children {
+    margin: 10px 0 0 clamp(14px, 3vw, 28px);
+    padding-left: clamp(10px, 2vw, 16px);
+    border-left: 2px solid var(--color-line-2);
+  }
+  .menu-item {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--color-floor);
+  }
+  .menu-fields {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 40rem) {
+    .menu-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+  .menu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Budget bands: one row per band, amounts side by side. */
+  .band-list {
+    display: grid;
+    gap: 10px;
+  }
+  .band-row {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--color-floor);
+  }
+  .band-row[data-off] {
+    opacity: 0.75;
+  }
+  .band-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .band-label {
+    grid-column: 1 / -1;
+  }
+  .band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Customers: a card per account, its bookings listed inside. */
+  .customer-list {
+    display: grid;
+    gap: 12px;
+  }
+  .customer,
+  .customer-head {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 48rem) {
+    .customer-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+    }
+  }
+  .customer-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  .customer-facts dt {
+    font: 400 11.5px/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-fg-2);
+  }
+  .customer-facts dd {
+    font-weight: 500;
+  }
+
+  /* The enquiry conversation. */
+  @media (min-width: 64rem) {
+    .thread-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+  .thread {
+    display: grid;
+    gap: 12px;
+    max-height: min(70vh, 640px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .bubble {
+    display: grid;
+    gap: 6px;
+    max-width: min(100%, 36rem);
+  }
+  .bubble[data-side="studio"] {
+    justify-self: end;
+  }
+  .bubble[data-side="studio"] .message {
+    background: #e9efe3;
+  }
+  .bubble[data-internal] .message {
+    background: repeating-linear-gradient(-45deg, #fff8dc 0 10px, #fff3c4 10px 20px);
+    box-shadow: inset 0 0 0 1px #e8d58a;
+  }
+  .bubble-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    font-size: 13px;
+  }
+  .note-chip {
+    display: inline-flex;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fff0b3;
+    color: #5c4600;
+    font: 500 11.5px/1.6 var(--font-mono);
+  }
+  .textarea[data-internal] {
+    background: #fffbea;
+    box-shadow: inset 0 0 0 1px #e8d58a;
+  }
+  .quote-card {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--color-floor);
+  }
+  .quote-amount {
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
 }
