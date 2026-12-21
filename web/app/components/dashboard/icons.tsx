@@ -34,6 +34,15 @@ export function IconOverview() {
   );
 }
 
+export function IconAnalytics() {
+  return (
+    <Svg>
+      <path d="M4 20.5h16" />
+      <path d="M6.5 16.5v-4M11 16.5V7.5M15.5 16.5v-6M20 16.5V4.5" />
+    </Svg>
+  );
+}
+
 export function IconAccount() {
   return (
     <Svg>

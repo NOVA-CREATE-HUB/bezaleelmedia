@@ -55,6 +55,9 @@ export default [
       route("enquiries", "routes/dashboard/enquiries.tsx"),
       route("enquiries/export", "routes/dashboard/enquiries-export.ts"),
       route("enquiries/:id", "routes/dashboard/enquiry.tsx"),
+      // How the website is doing, and each section as CSV (Publishers and up).
+      route("analytics", "routes/dashboard/analytics.tsx"),
+      route("analytics/export", "routes/dashboard/analytics-export.ts"),
       // Content: one list and one editor for every type (projects, services,
       // pages, testimonials, clients), plus the Publisher's review queue.
       route("review", "routes/dashboard/review.tsx"),
