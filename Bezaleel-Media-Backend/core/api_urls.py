@@ -5,6 +5,7 @@ from django.urls import include, path
 from apps.clients import urls as clients
 from apps.common import urls as common
 from apps.common.preview import PreviewView
+from apps.customers import urls as customers
 from apps.enquiries import urls as enquiries
 from apps.media_library.urls import dashboard_urlpatterns as media_dashboard
 from apps.pages import urls as pages
@@ -29,10 +30,12 @@ dashboard = [
     *services.dashboard_urlpatterns,
     *portfolio.dashboard_urlpatterns,
     *clients.dashboard_urlpatterns,
+    *customers.dashboard_urlpatterns,
     *enquiries.dashboard_urlpatterns,
 ]
 
 urlpatterns = [
     *public,
     path("dashboard/", include(dashboard)),
+    path("account/", include(customers.account_urlpatterns)),
 ]

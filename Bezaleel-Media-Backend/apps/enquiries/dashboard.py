@@ -38,6 +38,8 @@ class EnquirySerializer(serializers.ModelSerializer):
     )
     assigned_to_name = serializers.SerializerMethodField()
     kind_label = serializers.CharField(source="get_kind_display", read_only=True)
+    has_account = serializers.SerializerMethodField()
+    message_count = serializers.IntegerField(read_only=True, default=0)
     status_label = serializers.CharField(source="get_status_display", read_only=True)
 
     class Meta:
@@ -62,6 +64,9 @@ class EnquirySerializer(serializers.ModelSerializer):
             "budget_version",
             "description",
             "consent",
+            "customer",
+            "has_account",
+            "message_count",
             "assigned_to",
             "assigned_to_name",
             "internal_notes",
@@ -72,6 +77,9 @@ class EnquirySerializer(serializers.ModelSerializer):
         read_only_fields = [
             f for f in fields if f not in ("status", "assigned_to", "internal_notes")
         ]
+
+    def get_has_account(self, obj) -> bool:
+        return obj.customer_id is not None
 
     def get_assigned_to_name(self, obj) -> str:
         return obj.assigned_to.get_full_name() if obj.assigned_to else ""
@@ -89,7 +97,9 @@ class EnquiryFilter(filters.FilterSet):
 
     class Meta:
         model = Enquiry
-        fields = ["status", "kind", "assigned_to", "is_demo"]
+        fields = ["status", "kind", "assigned_to", "is_demo", "customer"]
+
+    has_account = filters.BooleanFilter(field_name="customer", lookup_expr="isnull", exclude=True)
 
 
 class StatsSerializer(serializers.Serializer):
@@ -109,7 +119,11 @@ class EnquiryViewSet(
 ):
     """The enquiries inbox. Customer details are read-only; staff edit status, assignee, notes."""
 
-    queryset = Enquiry.objects.select_related("service", "assigned_to")
+    queryset = (
+        Enquiry.objects.select_related("service", "assigned_to")
+        .annotate(message_count=Count("messages"))
+        .order_by("-created_at")
+    )
     serializer_class = EnquirySerializer
     permission_classes = [IsStaffMember, StaffModelPermissions]
     pagination_class = DashboardPagination
@@ -123,6 +137,10 @@ class EnquiryViewSet(
         obj = serializer.save()
         note = f"Status {before} → {obj.status}" if before != obj.status else ""
         log(self.request.user, "updated", obj, note=note)
+        if before != obj.status:
+            from apps.customers.emails import status_changed
+
+            transaction.on_commit(lambda: status_changed(obj))
 
     @extend_schema(
         tags=["dashboard enquiries"],
