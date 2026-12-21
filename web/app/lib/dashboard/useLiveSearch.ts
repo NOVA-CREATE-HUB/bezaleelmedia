@@ -25,11 +25,14 @@ export function useLiveSearch(current: string, delay = 300) {
     const form = box.form;
     if (!form) return;
     clearTimeout(timer.current);
+    // Pressing Search or Show sends the form itself: drop the pending one.
+    form.addEventListener("submit", () => clearTimeout(timer.current), { once: true });
     timer.current = setTimeout(() => {
       if (box.value.trim() === current) return;
       const fields = new FormData(form);
       fields.delete("page");
-      submit(fields, { method: "get", replace: true, preventScrollReset: true });
+      // A newer navigation (another keystroke, the Show button) cancels this one; that's expected.
+      submit(fields, { method: "get", replace: true, preventScrollReset: true }).catch(() => {});
     }, delay);
   }
 
