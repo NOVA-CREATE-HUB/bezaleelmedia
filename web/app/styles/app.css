@@ -651,6 +651,199 @@
     color: #fff;
   }
 
+  /*
+   * Featured work: the project in a browser window, phone view in the
+   * corner. Phones and tablets: heading, then the window full width.
+   */
+  .feat-stage {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .feat-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px 10px;
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    color: var(--color-d-fg-2);
+    aspect-ratio: 4 / 5;
+  }
+  @media (min-width: 640px) {
+    .feat-frame {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  .feat-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    font: 400 13px/1 var(--font-mono);
+  }
+  .feat-screen {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: calc(var(--radius-card) - 8px);
+    color: #fff;
+    isolation: isolate;
+  }
+  .feat-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .feat-screen .feat-img {
+    transition: scale 1.2s var(--ease-soft);
+  }
+  .feat-screen:hover .feat-img {
+    scale: 1.03;
+  }
+  /* Scrim so the title reads over any photo. */
+  .feat-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgb(10 17 12 / 0.78), rgb(10 17 12 / 0.15) 55%, transparent 75%);
+  }
+  .feat-title {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: clamp(20px, 4vw, 56px) 20px;
+    text-align: center;
+  }
+  .feat-title small {
+    font: 400 12px/1 var(--font-mono);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .feat-title strong {
+    font: 300 italic clamp(30px, 5.2vw, 76px) / 1 var(--font-editorial);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .feat-kind {
+    font-size: 14px;
+    color: hsl(0 0% 100% / 0.82);
+  }
+  .feat-cta {
+    margin-top: 4px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid currentColor;
+    font-size: 14px;
+  }
+  .feat-phone {
+    display: none;
+  }
+  .demo-tag {
+    position: absolute;
+    z-index: 3;
+    top: 14px;
+    left: 14px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgb(10 17 12 / 0.72);
+    color: #fff;
+    font: 400 11.5px/1 var(--font-mono);
+    letter-spacing: 0.04em;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  @media (min-width: 1024px) {
+    .feat-phone {
+      position: absolute;
+      z-index: 4;
+      right: 4%;
+      bottom: 0;
+      display: block;
+      width: clamp(150px, 17%, 260px);
+      aspect-ratio: 9 / 17;
+      overflow: hidden;
+      border: 7px solid var(--color-ink);
+      border-bottom: 0;
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -20px 50px -20px rgb(0 0 0 / 0.6);
+      color: #fff;
+    }
+    .feat-phone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(10 17 12 / 0.75), transparent 45%);
+    }
+    .feat-phone-title {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 0;
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      padding: 0 10px 22px;
+      text-align: center;
+      font: 300 italic 22px/1 var(--font-editorial);
+    }
+    .feat-phone-title small {
+      font: 400 9px/1 var(--font-mono);
+      font-style: normal;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+  }
+
+  /*
+   * Large screens with scroll-driven animation: the stage pins while you
+   * scroll through the section; the window starts beside the heading and
+   * grows to the full width, and the heading steps aside.
+   */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+      .feat {
+        height: 240vh;
+        view-timeline-name: --feat;
+      }
+      .feat-stage {
+        position: sticky;
+        top: 0;
+        display: block;
+        height: 100vh;
+      }
+      .feat-copy {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 38%;
+        translate: 0 -50%;
+        animation: feat-out linear both;
+        animation-timeline: --feat;
+        animation-range: contain 4% contain 38%;
+      }
+      .feat-frame {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 100%;
+        height: min(78vh, 860px);
+        aspect-ratio: auto;
+        translate: 0 -50%;
+        animation: feat-grow linear both;
+        animation-timeline: --feat;
+        animation-range: contain 4% contain 62%;
+      }
+    }
+  }
+
   /* Cards on the light sheet. */
   .card {
     border-radius: var(--radius-card);
@@ -775,6 +968,20 @@
   }
   to {
     scale: 1 1;
+  }
+}
+@keyframes feat-grow {
+  from {
+    width: 56%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes feat-out {
+  to {
+    opacity: 0;
+    translate: -6% -50%;
   }
 }
 @keyframes sway {

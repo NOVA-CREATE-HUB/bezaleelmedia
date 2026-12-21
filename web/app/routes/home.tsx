@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 
 import type { Route } from "./+types/home";
+import { FeaturedShowcase } from "~/components/home/FeaturedShowcase";
 import { HangingTiles } from "~/components/home/HangingTiles";
 import { SmartLink } from "~/components/layout/SmartLink";
 import { apiGet } from "~/lib/api/client.server";
@@ -21,7 +22,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { hero, headings, featured_services } = loaderData.home;
+  const { hero, headings, featured_services, featured_projects } = loaderData.home;
   const words = hero.heading.split(/\s+/);
 
   return (
@@ -54,6 +55,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           ) : null}
         </div>
       </section>
+
+      <FeaturedShowcase
+        project={featured_projects.find((p) => p.cover)}
+        heading={headings.work || "Every frame made for the people in it."}
+        intro={headings.work_intro}
+      />
 
       {featured_services.length ? (
         <section className="w mt-(--gap)" aria-labelledby="services-heading">
