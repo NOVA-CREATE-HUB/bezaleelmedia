@@ -402,13 +402,16 @@ export default function BookingPage({ loaderData, actionData }: Route.ComponentP
   }, [quoteResult]);
 
   return (
-    <section className="w page-top portal" aria-labelledby="portal-heading">
-      <p>
-        <Link to="/account" className="back-link">
-          ← My bookings
-        </Link>
-      </p>
-      <PortalHeader eyebrow={`Booking ${booking.reference}`} title={what}>
+    <section className="w page-top portal portal-page" aria-labelledby="portal-heading">
+      <PortalHeader
+        back={
+          <Link to="/account" className="back-link">
+            ← My bookings
+          </Link>
+        }
+        eyebrow={`Booking ${booking.reference}`}
+        title={what}
+      >
         <p className="flex flex-wrap items-center gap-3 text-fg-2">
           <span className="status-chip" data-status={booking.status}>
             {bookingStatus(booking.status, booking.status_label)}
@@ -481,20 +484,20 @@ export default function BookingPage({ loaderData, actionData }: Route.ComponentP
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const missing = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <section className="w page-top portal" aria-labelledby="portal-heading">
+    <section className="w page-top portal portal-page" aria-labelledby="portal-heading">
       <PortalHeader
-        eyebrow="My account"
         title={missing ? "We couldn't find that booking" : "This page didn't load"}
         intro={
           missing
             ? "It may belong to another account, or the link may be mistyped. Your own bookings are all on your account page."
             : "Something went wrong on our side. Please refresh the page, or try again in a moment."
         }
-      >
-        <Link to="/account" className="btn btn-ink">
-          Go to my bookings
-        </Link>
-      </PortalHeader>
+        actions={
+          <Link to="/account" className="btn btn-primary">
+            Go to my bookings
+          </Link>
+        }
+      />
     </section>
   );
 }

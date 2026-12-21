@@ -15,7 +15,7 @@ export function AuthFrame({
   children: ReactNode;
 }) {
   return (
-    <section className="w page-top auth-split" aria-labelledby={id}>
+    <section className="w page-top auth-split portal-page" aria-labelledby={id}>
       <div className="auth-form">
         <header className="grid gap-2">
           <h1 id={id} className="auth-title">

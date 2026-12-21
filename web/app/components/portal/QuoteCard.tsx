@@ -66,7 +66,7 @@ export function QuoteCard({ quote, error }: { quote: Quote; error?: string }) {
             </p>
           ) : null}
           <div className="flex flex-wrap gap-3">
-            <button type="submit" name="decision" value="accept" className="btn btn-ink" disabled={busy}>
+            <button type="submit" name="decision" value="accept" className="btn btn-primary" disabled={busy}>
               Accept quote
             </button>
             <button type="submit" name="decision" value="decline" className="btn btn-ghost" disabled={busy}>

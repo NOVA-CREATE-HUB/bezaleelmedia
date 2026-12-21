@@ -117,25 +117,27 @@ function BookingRow({ booking }: { booking: Booking }) {
 export default function Account({ loaderData, actionData }: Route.ComponentProps) {
   const { name, email, verified, bookings } = loaderData;
   return (
-    <section className="w page-top portal" aria-labelledby="portal-heading">
+    <section className="w page-top portal portal-page" aria-labelledby="portal-heading">
       <PortalHeader
-        eyebrow="My account"
         title={`Hello, ${name}.`}
-        intro="Follow each booking from the first message to the finished work, and talk to the team in one place."
+        intro="Follow each booking and talk to the team in one place."
+        actions={
+          bookings?.length ? (
+            <SmartLink to="/book" className="btn btn-primary">
+              Book another project
+            </SmartLink>
+          ) : null
+        }
       />
 
       {!verified ? <VerifyNotice email={email} result={actionData} /> : null}
 
-      <section className="portal-card grid content-start gap-2" aria-labelledby="bookings-heading">
+      <section className="grid content-start gap-2" aria-labelledby="bookings-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="bookings-heading" className="portal-h2">
             My bookings
           </h2>
-          {bookings?.length ? (
-            <SmartLink to="/book" className="btn btn-ghost">
-              Book another project
-            </SmartLink>
-          ) : null}
+          {bookings?.length ? <span className="text-sm text-fg-2">{bookings.length}</span> : null}
         </div>
         {bookings === null ? (
           <p role="alert" className="auth-error">
