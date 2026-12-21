@@ -58,7 +58,9 @@ const THROTTLED = "throttled@e2e.test";
 const BROKEN = "down@e2e.test";
 
 /** Not real JWTs: an opaque token that names the user. Enough for a stand-in. */
-const token = (kind, user) => `mock.${kind}.${user.id}.${Date.now().toString(36)}`;
+let issued = 0;
+/** Unique per sign-in (a counter as well as the time), so tests signing in at the same moment don't share mock state. */
+const token = (kind, user) => `mock.${kind}.${user.id}.${Date.now().toString(36)}${(issued += 1).toString(36)}`;
 /** The first token for stale@ and gone@ is already out of date. */
 const firstAccess = (user) => token(user.id >= 5 ? "expired" : "access", user);
 const userFromToken = (value, kind) => {
