@@ -196,13 +196,25 @@ SPECTACULAR_SETTINGS = {
     },
 }
 
-# Email (Django 6.1+ MAILERS; EMAIL_BACKEND is deprecated). Console backend locally;
-# set EMAIL_BACKEND and add SMTP OPTIONS here when a real mail provider is chosen.
-MAILERS = {
-    "default": {
-        "BACKEND": env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend"),
+# Email (Django 6.1+ MAILERS). With EMAIL_HOST set, mail goes out over SMTP (any provider:
+# Brevo, Mailgun, Google Workspace...). Without it, emails print to the console, which is
+# fine locally but means no mail is sent in production (check --deploy flags mail.E001).
+if env("EMAIL_HOST", default=""):
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": env("EMAIL_HOST"),
+                "port": env.int("EMAIL_PORT", default=587),
+                "username": env("EMAIL_HOST_USER", default=""),
+                "password": env("EMAIL_HOST_PASSWORD", default=""),
+                "use_tls": env.bool("EMAIL_USE_TLS", default=True),
+                "timeout": 10,
+            },
+        }
     }
-}
+else:
+    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@localhost")
 # Fallback staff recipients for new enquiries (site settings take precedence).
 ENQUIRY_NOTIFY_EMAILS = env.list("ENQUIRY_NOTIFY_EMAILS", default=[])
@@ -213,6 +225,12 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_HSTS_SECONDS = 3600  # short on purpose during the hackathon
+    SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=3600)  # raise after launch
+    # Subdomains and preload stay off: the API lives on a shared host (onrender.com) and
+    # Bezaleel's own domain may have subdomains that aren't on HTTPS yet. Turn them on
+    # only once the final domain is settled. check --deploy reports W005/W021 until then.
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", default=False)
+    SECURE_HSTS_PRELOAD = env.bool("SECURE_HSTS_PRELOAD", default=False)
+    SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_REFERRER_POLICY = "same-origin"
     X_FRAME_OPTIONS = "DENY"

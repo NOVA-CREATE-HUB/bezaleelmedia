@@ -186,47 +186,201 @@
   }
 
   /* ---------- Book a project ---------- */
-  .book-grid {
+  /* The form in numbered steps on the light floor, a slim panel beside it. */
+  .book {
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+  .book-layout {
     display: grid;
-    gap: 12px;
+    gap: clamp(28px, 4vw, 56px);
     align-items: start;
   }
   @media (min-width: 1024px) {
-    .book-grid {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    .book-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
     }
   }
-  .book-next {
+  .book-form,
+  .book-sent {
+    display: grid;
+    gap: 0;
+    min-width: 0;
+  }
+  .book-step {
+    display: grid;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 36px) 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .book-step:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .book-step-head {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: baseline;
+  }
+  .book-step-n {
+    font: 500 13px/1 var(--font-mono);
+    color: var(--color-fg-2);
+  }
+  .book-step-title {
+    font: 500 clamp(19px, 1.7vw, 23px) / 1.25 var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 640px) {
+    .book-step-body {
+      padding-left: 52px;
+    }
+  }
+  /* A single field under its own question: the label stays for screen readers. */
+  .book-step[data-single] .flegend,
+  .book-step[data-single] .field > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .book-step[data-single] fieldset.field > .fpills {
+    margin-top: 0;
+  }
+
+  /* Service: tap-to-choose cards; the chosen one fills deep green. */
+  .book-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .book-services {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+  }
+  .book-service {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .book-service input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .book-service span {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    min-height: 60px;
+    padding: 12px 14px 12px 40px;
+    border-radius: 16px;
+    background: var(--color-sheet);
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
+    font: 500 15px/1.3 var(--font-sans);
+    transition:
+      background 0.15s,
+      color 0.15s,
+      box-shadow 0.15s;
+  }
+  /* The radio mark: an empty ring, a lime dot once chosen. */
+  .book-service span::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--color-line-2);
+    transition: box-shadow 0.15s;
+  }
+  .book-service:hover span {
+    box-shadow: inset 0 0 0 1px var(--color-fg);
+  }
+  .book-service input:checked + span {
+    background: var(--color-ink);
+    color: #fff;
+    box-shadow:
+      0 0 0 3px var(--color-sheet),
+      0 0 0 4px var(--color-ink);
+  }
+  .book-service input:checked + span::before {
+    box-shadow: inset 0 0 0 4px var(--color-lime);
+  }
+  .book-service input:focus-visible + span {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 4px;
+  }
+  .book-service input[aria-invalid] + span {
+    box-shadow: inset 0 0 0 1px #b3261e;
+  }
+
+  .book-submit {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+    padding-top: clamp(24px, 3vw, 36px);
+    border-top: 1px solid var(--color-line);
+  }
+  @media (min-width: 640px) {
+    .book-submit {
+      padding-left: 52px;
+    }
+  }
+
+  /* The panel beside the form. */
+  .book-aside {
     display: grid;
     align-content: start;
-    gap: 18px;
-    padding: clamp(22px, 3vw, 40px);
-    border-radius: calc(var(--radius-card) + 4px);
-    background: var(--color-ink-tile);
-    color: #fff;
-    text-align: left;
+    gap: 16px;
+    padding: clamp(22px, 2.4vw, 30px);
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
   }
   @media (min-width: 1024px) {
-    .book-next {
+    .book-aside {
       position: sticky;
       top: calc(var(--nav-top) + var(--nav-h) + 16px);
     }
   }
-  .book-next :focus-visible {
-    outline-color: #fff;
+  .book-aside-title {
+    font: 500 16px/1.3 var(--font-sans);
+  }
+  .book-aside-title:not(:first-child) {
+    margin-top: 8px;
   }
   .book-steps {
     display: grid;
-    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    gap: 12px;
   }
   .book-steps > li {
     display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 8px;
-    padding: 14px 0;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
-    color: var(--color-d-fg);
-    font-size: 15px;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .book-steps-n {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-lime);
+    font: 500 12px/1 var(--font-mono);
+  }
+  .book-notes {
+    display: grid;
+    gap: 10px;
+    font-size: 14.5px;
+    line-height: 1.45;
   }
 
   /* ---------- Contact ---------- */
