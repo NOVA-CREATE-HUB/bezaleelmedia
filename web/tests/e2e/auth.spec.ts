@@ -12,7 +12,7 @@ const PASSWORD = "Bezaleel-e2e-2026!";
 
 async function signIn(page: Page, email: string, password = PASSWORD) {
   await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
@@ -20,7 +20,7 @@ test("the home page has a Log in button that opens the sign-in page", async ({ p
   await page.goto("/");
   await page.getByRole("link", { name: "Log in" }).click();
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back");
 });
 
 const LANDINGS = [
