@@ -2,6 +2,7 @@ import uuid
 
 from django.db import transaction
 from django.utils import timezone
+from drf_spectacular.contrib.rest_framework_simplejwt import SimpleJWTScheme
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.response import Response
@@ -43,6 +44,13 @@ class OptionalJWTAuthentication(JWTAuthentication):
             return super().authenticate(request)
         except InvalidToken:
             return None
+
+
+class OptionalJWTScheme(SimpleJWTScheme):
+    """Documents the optional token like the normal bearer token."""
+
+    target_class = OptionalJWTAuthentication
+    name = "optionalJwtAuth"
 
 
 @extend_schema(
