@@ -135,21 +135,30 @@ export default function MediaItemPage({ loaderData, actionData }: Route.Componen
           ← Media library
         </Link>
       </p>
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">{kindLabel(a.kind)}</p>
-        <h1 className="dash-title break-words">{a.title || "Untitled"}</h1>
-        <p className="flex flex-wrap items-center gap-3 text-fg-2">
-          {missing ? (
-            <span className="status-chip" data-status="missing_alt">
-              No alt text
+      <header className="dash-head">
+        <div>
+          <h1 className="dash-title break-words">{a.title || "Untitled"}</h1>
+          <p className="dash-head-sub flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span>{kindLabel(a.kind)}</span>
+            <span>
+              Uploaded {uploaded}
+              {a.uploaded_by_name ? ` by ${a.uploaded_by_name}` : ""}
             </span>
-          ) : null}
-          <span>Uploaded {uploaded}{a.uploaded_by_name ? ` by ${a.uploaded_by_name}` : ""}</span>
-          {a.is_demo ? <span className="dash-demo">Demo</span> : null}
-        </p>
+            {missing ? (
+              <span className="status-chip" data-status="missing_alt">
+                No alt text
+              </span>
+            ) : null}
+          </p>
+        </div>
+        <div className="dash-actions">
+          <button type="submit" form="media-details" className="btn btn-primary" disabled={busy}>
+            {savingIntent === "save" ? "Saving…" : "Save"}
+          </button>
+        </div>
       </header>
 
-      <Form method="post" className="media-item-grid" key={a.updated_at}>
+      <Form method="post" id="media-details" className="media-item-grid" key={a.updated_at}>
         <input type="hidden" name="intent" value="save" />
 
         <section className="panel grid content-start gap-4" aria-labelledby="preview">
@@ -287,8 +296,8 @@ export default function MediaItemPage({ loaderData, actionData }: Route.Componen
           </div>
 
           <p>
-            <button type="submit" className="btn btn-lg btn-ink" disabled={busy}>
-              {savingIntent === "save" ? "Saving…" : "Save"}
+            <button type="submit" className="btn btn-lg btn-primary" disabled={busy}>
+              {savingIntent === "save" ? "Saving changes…" : "Save changes"}
             </button>
           </p>
         </section>
@@ -330,7 +339,7 @@ export default function MediaItemPage({ loaderData, actionData }: Route.Componen
                 <span>Yes, delete this file for good</span>
               </label>
               <p>
-                <button type="submit" className="btn media-btn-delete" disabled={busy}>
+                <button type="submit" className="btn btn-danger" disabled={busy}>
                   {savingIntent === "delete" ? "Deleting…" : "Delete file"}
                 </button>
               </p>

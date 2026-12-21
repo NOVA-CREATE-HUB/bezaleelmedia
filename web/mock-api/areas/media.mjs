@@ -12,10 +12,10 @@ const BASE = "/dashboard/";
 /** The openly licensed demo photos the public site uses (web/public/demo). */
 const demo = (name, w) => `/demo/${name}-${w}.webp`;
 
-/** A tiny SVG as a data URL, for an image with no demo photo. */
-const swatch = (hue, label) =>
+/** A tiny SVG as a data URL, for an image with no demo photo (no words on it: the title sits under the tile). */
+const swatch = (hue) =>
   `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="hsl(${hue} 35% 32%)"/><circle cx="600" cy="400" r="190" fill="hsl(${hue} 60% 70%)"/><text x="60" y="740" font-family="sans-serif" font-size="56" fill="#fff">${label}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="hsl(${hue} 35% 32%)"/><circle cx="600" cy="400" r="190" fill="hsl(${hue} 60% 70%)"/></svg>`,
   )}`;
 
 const image = (id, url, alt, focal = null, photo = null) => ({
@@ -52,7 +52,7 @@ function asset(id, title, alt, extra = {}) {
   const kind = extra.kind ?? "image";
   const { photo = null, ...rest } = extra;
   extra = rest;
-  const url = kind === "image" ? (photo ? demo(photo, 1200) : swatch((id * 37) % 360, title.split(",")[0])) : `https://files.example/${id}`;
+  const url = kind === "image" ? (photo ? demo(photo, 1200) : swatch((id * 37) % 360)) : `https://files.example/${id}`;
   const focal = extra.focal_point ?? null;
   return {
     id,

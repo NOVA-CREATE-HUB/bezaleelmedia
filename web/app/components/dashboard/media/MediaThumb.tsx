@@ -30,7 +30,27 @@ export function MediaThumb({ image, kind, sizes = "(min-width: 1024px) 240px, 45
   }
   return (
     <span className="media-thumb media-thumb-file" aria-hidden="true">
-      <span className="eb">{kind === "image" ? "Processing" : kindLabel(kind)}</span>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        {kind === "video" ? (
+          <>
+            <rect x="3.5" y="6.5" width="12" height="11" rx="2.5" />
+            <path d="M15.5 10.5l5-3v9l-5-3" />
+          </>
+        ) : kind === "image" ? (
+          <>
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+            <circle cx="9" cy="10" r="1.8" />
+            <path d="M20.5 15.5l-5-5-9 9" />
+          </>
+        ) : (
+          <>
+            <path d="M6.5 3.5h7l4 4v13h-11z" />
+            <path d="M13.5 3.5v4h4" />
+            <path d="M9 12.5h6M9 16h6" />
+          </>
+        )}
+      </svg>
+      <span className="media-thumb-file-label">{kind === "image" ? "Processing" : kindLabel(kind)}</span>
     </span>
   );
 }

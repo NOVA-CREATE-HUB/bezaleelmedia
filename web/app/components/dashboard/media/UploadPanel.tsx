@@ -46,6 +46,20 @@ export function UploadPanel({
   const [sending, setSending] = useState(false);
   const [decorative, setDecorative] = useState(false);
   const [kind, setKind] = useState<string>("image");
+  const panel = useRef<HTMLDetailsElement>(null);
+
+  // The header's Upload button links to #upload: open the panel and go to it.
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== "#upload" || !panel.current) return;
+      panel.current.open = true;
+      panel.current.scrollIntoView({ block: "start" });
+      panel.current.querySelector<HTMLInputElement>("#up-file")?.focus();
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   // Step 2, once the server has said how to upload.
   useEffect(() => {
@@ -126,7 +140,7 @@ export function UploadPanel({
   const describedBy = (name: string, hint?: string) => [hint, errors[name] ? `up-${name}-error` : ""].filter(Boolean).join(" ") || undefined;
 
   return (
-    <details className="panel media-upload" open={open || undefined}>
+    <details ref={panel} id="upload" className="panel media-upload" open={open || undefined}>
       <summary className="media-upload-summary">
         <span className="dash-h2">Upload a file</span>
         <span className="text-sm text-fg-2">Images, documents and video files</span>
@@ -250,7 +264,7 @@ export function UploadPanel({
         </div>
 
         <p>
-          <button type="submit" className="btn btn-lg btn-ink" disabled={busy}>
+          <button type="submit" className="btn btn-lg btn-primary" disabled={busy}>
             {busy ? "Uploading…" : "Upload"}
           </button>
         </p>
