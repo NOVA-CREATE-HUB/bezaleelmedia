@@ -65,7 +65,12 @@ test("the contact form sends a message", async ({ page }) => {
 test("a journal story opens from the journal", async ({ page }) => {
   const errors = trackPageErrors(page);
   await page.goto("/journal");
-  await page.getByRole("link", { name: /Five things to settle before you go live/ }).click();
+  // Stories after the lead sit in a carousel; bring this one to the centre by its dot if it isn't there.
+  const story = page.getByRole("link", { name: /Five things to settle before you go live/ });
+  if (!(await story.isVisible())) {
+    await page.getByRole("button", { name: /^Story \d+ of \d+: Five things to settle before you go live$/ }).click();
+  }
+  await story.click();
 
   await expect(page).toHaveURL(/\/journal\/before-you-go-live$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Five things to settle before you go live");
