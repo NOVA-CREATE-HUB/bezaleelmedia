@@ -3,7 +3,7 @@ import type { Testimonial } from "~/lib/api/schemas";
 
 /** One client's words, large, beside their portrait. From the CMS testimonials. */
 export function TestimonialFeature({ testimonial, heading }: { testimonial: Testimonial; heading?: string | null }) {
-  const { quote, author_name, author_role, company, photo, is_demo } = testimonial;
+  const { quote, author_name, author_role, company, photo } = testimonial;
   const role = [author_role, company].filter(Boolean).join(", ");
 
   return (
@@ -19,7 +19,6 @@ export function TestimonialFeature({ testimonial, heading }: { testimonial: Test
               sizes="(min-width: 768px) 40vw, 100vw"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            {is_demo ? <span className="demo-tag">Demo</span> : null}
           </div>
         ) : null}
         <div className="grid gap-[clamp(20px,2.6vw,40px)] pb-2">
