@@ -9,8 +9,8 @@ import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { SmartLink } from "~/components/layout/SmartLink";
 import { apiGet } from "~/lib/api/client.server";
 import { homeSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
+import { trackCard } from "~/lib/analytics/events";
 
 /** The page opens on the dark hero, so the navigation starts light-on-dark. */
 export const handle = { navTone: "dark" };
@@ -19,11 +19,11 @@ export async function loader() {
   return { home: await apiGet("/home/", homeSchema) };
 }
 
-export function meta({ loaderData, matches }: Route.MetaArgs) {
-  return buildMeta({
-    site: siteFromMatches(matches),
-    seo: loaderData?.home.seo,
-  });
+export function meta({ loaderData, matches, location }: Route.MetaArgs) {
+  return buildMeta(
+    { matches, location },
+    { seo: loaderData?.home.seo, image: loaderData?.home.hero.poster },
+  );
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
@@ -56,7 +56,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {hero.cta || hero.secondary_cta ? (
             <p className="mt-[clamp(26px,2.8vw,40px)] flex flex-wrap justify-center gap-3">
               {hero.cta ? (
-                <SmartLink to={hero.cta.href} className="btn btn-lg btn-lime">
+                <SmartLink
+                  to={hero.cta.href}
+                  className="btn btn-lg btn-lime"
+                  data-track="cta"
+                  data-track-location="hero"
+                >
                   {hero.cta.label}
                 </SmartLink>
               ) : null}
@@ -64,6 +69,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 <SmartLink
                   to={hero.secondary_cta.href}
                   className="btn btn-lg btn-ghost text-white"
+                  data-track="cta"
+                  data-track-location="hero"
                 >
                   {hero.secondary_cta.label}
                 </SmartLink>
@@ -107,6 +114,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                   // A service with a cover photo shows it full bleed, text over a scrim.
                   <SmartLink
                     to={`/services/${service.slug}`}
+                    {...trackCard("service", service.id, i)}
                     className="card photo-card group flex h-full min-h-[clamp(320px,42vw,560px)] flex-col justify-between gap-8 p-[clamp(20px,2.4vw,32px)]"
                   >
                     <ResponsiveImage
@@ -125,6 +133,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 ) : (
                   <SmartLink
                     to={`/services/${service.slug}`}
+                    {...trackCard("service", service.id, i)}
                     className="card group flex h-full min-h-[clamp(180px,20vw,260px)] flex-col justify-between gap-8 p-[clamp(20px,2.4vw,32px)] transition-colors duration-300 hover:bg-line"
                   >
                     <span className="eb">{String(i + 1).padStart(2, "0")}</span>

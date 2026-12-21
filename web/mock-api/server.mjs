@@ -8,7 +8,8 @@ import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { AREAS } from "./areas/index.mjs";
+import { livePosts } from "./areas/content.mjs";
+import { AREAS, PUBLIC_AREAS } from "./areas/index.mjs";
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
@@ -58,7 +59,9 @@ const THROTTLED = "throttled@e2e.test";
 const BROKEN = "down@e2e.test";
 
 /** Not real JWTs: an opaque token that names the user. Enough for a stand-in. */
-const token = (kind, user) => `mock.${kind}.${user.id}.${Date.now().toString(36)}`;
+let issued = 0;
+/** Unique per sign-in (a counter as well as the time), so tests signing in at the same moment don't share mock state. */
+const token = (kind, user) => `mock.${kind}.${user.id}.${Date.now().toString(36)}${(issued += 1).toString(36)}`;
 /** The first token for stale@ and gone@ is already out of date. */
 const firstAccess = (user) => token(user.id >= 5 ? "expired" : "access", user);
 const userFromToken = (value, kind) => {
@@ -309,12 +312,25 @@ const server = createServer(async (req, res) => {
     if ((await auth(req, res, path)) === false) send(res, 404, { detail: "Not found." });
     return;
   }
+  if (path.startsWith("/analytics/") || path.startsWith("/__test/")) {
+    const ctx = { req, res, path, url, send, readJson };
+    for (const area of PUBLIC_AREAS) if ((await area(ctx)) !== false) return;
+    return send(res, 404, { detail: "Not found." });
+  }
   if (req.method === "POST" && path === "/enquiries/") return postEnquiry(req, res);
   if (req.method !== "GET") return send(res, 405, { detail: "Method not allowed." });
 
   try {
     const name = fixtureName(path, url.searchParams);
     let body = name ? await readFixture(name) : undefined;
+    // Posts published from the dashboard join the journal's fixtures.
+    const posted = path.startsWith("/posts/") ? livePosts() : [];
+    if (path === "/posts/" && Array.isArray(body)) {
+      const cards = posted.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => k !== "body" && k !== "seo")));
+      body = [...cards, ...body].sort((a, b) => b.published_at.localeCompare(a.published_at));
+    } else if (body === undefined && path.startsWith("/posts/")) {
+      body = posted.find((p) => path === `/posts/${p.slug}/`);
+    }
     if (body === undefined) return send(res, 404, { detail: "Not found." });
     body = withPhotos(body, {
       photos: (await readFixture("_photos.json")) ?? {},

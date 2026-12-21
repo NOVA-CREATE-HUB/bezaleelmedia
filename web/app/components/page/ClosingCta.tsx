@@ -18,11 +18,11 @@ export function ClosingCta({
       </h2>
       <p className="sub max-w-[40ch] text-fg-2">{text}</p>
       <p className="mt-2 flex flex-wrap justify-center gap-3">
-        <SmartLink to={BOOKING_CTA.href} className="btn btn-lg btn-lime">
+        <SmartLink to={BOOKING_CTA.href} className="btn btn-lg btn-lime" data-track="cta" data-track-location="closing">
           {BOOKING_CTA.label}
         </SmartLink>
         {secondary ? (
-          <SmartLink to={secondary.href} className="btn btn-lg btn-soft">
+          <SmartLink to={secondary.href} className="btn btn-lg btn-soft" data-track="cta" data-track-location="closing">
             {secondary.label}
           </SmartLink>
         ) : null}

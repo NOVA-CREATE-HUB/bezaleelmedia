@@ -11,7 +11,6 @@ import { Split } from "~/components/page/Split";
 import { apiGet } from "~/lib/api/client.server";
 import { clientsPageSchema, cmsPageSchema } from "~/lib/api/schemas";
 import { BOOKING_CTA } from "~/lib/nav";
-import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
 
 export const handle = { navTone: "dark" };
@@ -26,12 +25,19 @@ export async function loader() {
   return { page, clients };
 }
 
-export function meta({ loaderData, matches }: Route.MetaArgs) {
-  return buildMeta({
-    site: siteFromMatches(matches),
-    seo: loaderData?.page.seo,
-    fallbackTitle: loaderData?.page.title ?? "About",
-  });
+export function meta({ loaderData, matches, location }: Route.MetaArgs) {
+  const page = loaderData?.page;
+  return buildMeta(
+    { matches, location },
+    {
+      seo: page?.seo,
+      fallbackTitle: page?.title ?? "About",
+      fallbackDescription:
+        page?.intro ||
+        "The people behind Bezaleel Media Production, how we work, and why craft matters to us.",
+      crumbs: [{ name: page?.title ?? "About", path: "/about" }],
+    },
+  );
 }
 
 const CREW = [

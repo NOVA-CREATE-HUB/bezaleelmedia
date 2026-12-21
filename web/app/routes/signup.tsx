@@ -6,8 +6,12 @@ import { AuthField, AuthFrame } from "~/components/portal/AuthFrame";
 import { publicAccountPost } from "~/lib/auth/customer.server";
 import { homeFor } from "~/lib/auth/roles";
 import { getViewer } from "~/lib/auth/session.server";
-import { fieldErrors, firstError, TRY_AGAIN, UNREACHABLE } from "~/lib/portal/format";
-import { siteFromMatches } from "~/lib/root-data";
+import {
+  fieldErrors,
+  firstError,
+  TRY_AGAIN,
+  UNREACHABLE,
+} from "~/lib/portal/format";
 import { buildMeta } from "~/lib/seo";
 
 /*
@@ -25,7 +29,9 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 const KEYS = ["name", "email", "phone", "organisation", "password"] as const;
 type Errors = Partial<Record<(typeof KEYS)[number] | "form", string>>;
-type Values = Record<"name" | "email" | "phone" | "organisation", string> & { marketing: boolean };
+type Values = Record<"name" | "email" | "phone" | "organisation", string> & {
+  marketing: boolean;
+};
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -43,7 +49,8 @@ export async function action({ request }: Route.ActionArgs) {
   const errors: Errors = {};
   if (!values.name) errors.name = "Enter your name.";
   if (!values.email) errors.email = "Enter your email address.";
-  else if (!EMAIL.test(values.email)) errors.email = "Enter a full email address, like ama@example.com.";
+  else if (!EMAIL.test(values.email))
+    errors.email = "Enter a full email address, like ama@example.com.";
   if (!password) errors.password = "Choose a password.";
   if (Object.keys(errors).length) return { ok: false as const, errors, values };
 
@@ -56,27 +63,41 @@ export async function action({ request }: Route.ActionArgs) {
     marketing_consent: values.marketing,
   });
   if (reply.status === 201) {
-    return { ok: true as const, message: firstError(reply.body) ?? "Thanks! Check your email to confirm your address.", email: values.email };
+    return {
+      ok: true as const,
+      message:
+        firstError(reply.body) ??
+        "Thanks! Check your email to confirm your address.",
+      email: values.email,
+    };
   }
-  const found: Errors = reply.status === 400 ? fieldErrors(reply.body, KEYS) : {};
+  const found: Errors =
+    reply.status === 400 ? fieldErrors(reply.body, KEYS) : {};
   if (!Object.keys(found).length) {
     found.form =
       reply.status === 0
         ? UNREACHABLE
         : reply.status === 429
           ? "Too many tries from here. Please wait a few minutes and try again."
-          : firstError(reply.body) ?? TRY_AGAIN;
+          : (firstError(reply.body) ?? TRY_AGAIN);
   }
   return { ok: false as const, errors: found, values };
 }
 
-export function meta({ matches }: Route.MetaArgs) {
-  return [...buildMeta({ site: siteFromMatches(matches), fallbackTitle: "Create an account" }), { name: "robots", content: "noindex" }];
+export function meta({ matches, location }: Route.MetaArgs) {
+  return buildMeta(
+    { matches, location },
+    { fallbackTitle: "Create an account", noindex: true },
+  );
 }
 
-export default function Signup({ loaderData, actionData }: Route.ComponentProps) {
+export default function Signup({
+  loaderData,
+  actionData,
+}: Route.ComponentProps) {
   const navigation = useNavigation();
-  const busy = navigation.state !== "idle" && navigation.formAction === "/signup";
+  const busy =
+    navigation.state !== "idle" && navigation.formAction === "/signup";
   const errors: Errors = actionData && !actionData.ok ? actionData.errors : {};
   const values = actionData && !actionData.ok ? actionData.values : undefined;
   const alert = useRef<HTMLParagraphElement>(null);
@@ -87,19 +108,29 @@ export default function Signup({ loaderData, actionData }: Route.ComponentProps)
     if (actionData.errors.form) alert.current?.focus();
     else {
       const first = KEYS.find((k) => actionData.errors[k]);
-      if (first) form.current?.querySelector<HTMLInputElement>(`#${first}`)?.focus();
+      if (first)
+        form.current?.querySelector<HTMLInputElement>(`#${first}`)?.focus();
     }
   }, [actionData]);
 
   if (actionData?.ok) {
     return (
-      <AuthFrame id="signup-heading" title="Check your email" intro={actionData.message}>
+      <AuthFrame
+        id="signup-heading"
+        title="Check your email"
+        intro={actionData.message}
+      >
         <div className="grid gap-4">
           <p role="status">
-            We sent a link to <span className="font-medium break-all">{actionData.email}</span>. Open it to confirm your
-            address. Bookings you made as a guest with that email then appear in your account.
+            We sent a link to{" "}
+            <span className="font-medium break-all">{actionData.email}</span>.
+            Open it to confirm your address. Bookings you made as a guest with
+            that email then appear in your account.
           </p>
-          <p className="text-fg-2">You can sign in now. Nothing arrived after a few minutes? Check your spam folder.</p>
+          <p className="text-fg-2">
+            You can sign in now. Nothing arrived after a few minutes? Check your
+            spam folder.
+          </p>
           <Link to="/login" className="btn btn-lg btn-ink w-full">
             Sign in
           </Link>
@@ -120,7 +151,15 @@ export default function Signup({ loaderData, actionData }: Route.ComponentProps)
             {errors.form}
           </p>
         ) : null}
-        <AuthField id="name" label="Your name" autoComplete="name" required maxLength={150} defaultValue={values?.name} error={errors.name} />
+        <AuthField
+          id="name"
+          label="Your name"
+          autoComplete="name"
+          required
+          maxLength={150}
+          defaultValue={values?.name}
+          error={errors.name}
+        />
         <AuthField
           id="email"
           label="Email address"
@@ -163,16 +202,29 @@ export default function Signup({ loaderData, actionData }: Route.ComponentProps)
           error={errors.password}
         />
         <label className="portal-check">
-          <input type="checkbox" name="marketing_consent" defaultChecked={values?.marketing} />
-          <span>Send me occasional news and offers from Bezaleel by email.</span>
+          <input
+            type="checkbox"
+            name="marketing_consent"
+            defaultChecked={values?.marketing}
+          />
+          <span>
+            Send me occasional news and offers from Bezaleel by email.
+          </span>
         </label>
-        <button type="submit" className="btn btn-lg btn-ink w-full" disabled={busy}>
+        <button
+          type="submit"
+          className="btn btn-lg btn-ink w-full"
+          disabled={busy}
+        >
           {busy ? "Creating your account…" : "Create account"}
         </button>
       </Form>
       <p className="text-center text-sm text-fg-2">
         Already have an account?{" "}
-        <Link to="/login" className="font-medium text-fg underline-offset-4 hover:underline">
+        <Link
+          to="/login"
+          className="font-medium text-fg underline-offset-4 hover:underline"
+        >
           Sign in
         </Link>
       </p>

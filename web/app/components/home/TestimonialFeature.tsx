@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import type { Testimonial } from "~/lib/api/schemas";
+import { trackCard } from "~/lib/analytics/events";
 
 const INTERVAL_MS = 8000;
 
@@ -110,6 +111,7 @@ export function TestimonialFeature({
 
       <div className="quote-stage">
         <figure
+          {...trackCard("testimonial", t.id, index)}
           key={index}
           className="quote-slide"
           aria-roledescription={count > 1 ? "slide" : undefined}

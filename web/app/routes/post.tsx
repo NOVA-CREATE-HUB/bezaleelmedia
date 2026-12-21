@@ -13,8 +13,7 @@ import { ClosingCta } from "~/components/page/ClosingCta";
 import { PageHero } from "~/components/page/PageHero";
 import { apiGet } from "~/lib/api/client.server";
 import { postDetailSchema, postsPageSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
-import { buildMeta } from "~/lib/seo";
+import { buildMeta, imageUrl, orgRef, pageUrl } from "~/lib/seo";
 
 export const handle = { navTone: "dark" };
 
@@ -30,12 +29,42 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { post, more };
 }
 
-export function meta({ loaderData, matches }: Route.MetaArgs) {
-  return buildMeta({
-    site: siteFromMatches(matches),
-    seo: loaderData?.post.seo,
-    fallbackTitle: loaderData?.post.title,
-  });
+export function meta({ loaderData, matches, location }: Route.MetaArgs) {
+  const post = loaderData?.post;
+  if (!post)
+    return buildMeta({ matches, location }, { fallbackTitle: "Journal" });
+  return buildMeta(
+    { matches, location },
+    {
+      seo: post.seo,
+      fallbackTitle: post.title,
+      fallbackDescription: post.excerpt,
+      image: post.cover,
+      type: "article",
+      published: post.published_at,
+      author: post.author_name || undefined,
+      crumbs: [
+        { name: "Journal", path: "/journal" },
+        { name: post.title, path: `/journal/${post.slug}` },
+      ],
+      schema: [
+        {
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          url: pageUrl(matches, `/journal/${post.slug}`),
+          mainEntityOfPage: pageUrl(matches, `/journal/${post.slug}`),
+          image: imageUrl(matches, post.cover),
+          datePublished: post.published_at,
+          author: post.author_name
+            ? { "@type": "Person", name: post.author_name }
+            : orgRef(matches),
+          publisher: orgRef(matches),
+          inLanguage: "en-GH",
+        },
+      ],
+    },
+  );
 }
 
 export default function Post({ loaderData }: Route.ComponentProps) {
@@ -51,7 +80,9 @@ export default function Post({ loaderData }: Route.ComponentProps) {
             <time dateTime={post.published_at}>
               {formatDate(post.published_at)}
             </time>
-            {post.author_name ? <span>{post.author_name}</span> : null}
+            {post.author_name || post.author ? (
+              <span>{post.author_name || post.author}</span>
+            ) : null}
             {post.reading_minutes ? (
               <span>{readingTime(post.reading_minutes)}</span>
             ) : null}

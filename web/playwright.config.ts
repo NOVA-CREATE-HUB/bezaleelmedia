@@ -61,6 +61,8 @@ export default defineConfig({
         API_URL: `http://localhost:${API_PORT}/api/v1`,
         SITE_URL: `http://localhost:${PORT}`,
         SESSION_SECRET: "e2e-only-session-secret-0123456789abcdef",
+        // Lets the analytics collector (mock-api/areas/tracking.mjs) accept our events.
+        FRONTEND_SHARED_SECRET: "e2e-only-frontend-secret",
       },
       reuseExistingServer: false,
       timeout: 180_000,

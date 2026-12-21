@@ -17,10 +17,11 @@ import {
 } from "./content";
 
 describe("content types", () => {
-  it("knows its five types and nothing else", () => {
+  it("knows its six types and nothing else", () => {
     expect(isContentType("projects")).toBe(true);
     expect(isContentType("clients")).toBe(true);
-    expect(isContentType("posts")).toBe(false);
+    expect(isContentType("posts")).toBe(true);
+    expect(isContentType("posters")).toBe(false);
     expect(isContentType("")).toBe(false);
   });
 
@@ -34,6 +35,7 @@ describe("content types", () => {
     expect(sourcesOf(TYPES.projects).sort()).toEqual(["clients", "services", "videos"]);
     expect(sourcesOf(TYPES.testimonials).sort()).toEqual(["clients", "projects"]);
     expect(sourcesOf(TYPES.pages)).toEqual(["videos"]);
+    expect(sourcesOf(TYPES.posts).sort()).toEqual(["services", "videos"]);
     expect(sourcesOf(TYPES.clients)).toEqual([]);
   });
 
@@ -41,6 +43,36 @@ describe("content types", () => {
     expect(itemName(TYPES.projects, { title: " Volta " })).toBe("Volta");
     expect(itemName(TYPES.projects, { title: "" })).toBe("Untitled project");
     expect(itemName(TYPES.testimonials, { author_name: "Ama" })).toBe("Testimonial from Ama");
+    expect(itemName(TYPES.posts, { title: "" })).toBe("Untitled post");
+  });
+
+  it("journal posts go through review, have a public page, and send the backend's fields", () => {
+    const def = TYPES.posts;
+    expect(def.workflow).toBe(true);
+    expect(def.preview).toBe(true);
+    const blank = blankValues(def);
+    expect(blank).toMatchObject({ title: "", excerpt: "", category: "news", tags: "", cover: null, body: [], services: [] });
+    const payload = toPayload(def, {
+      ...blank,
+      title: " Shooting the Chale Wote festival ",
+      excerpt: "Paint, music and a crowd that never stops moving.",
+      category: "behind_the_scenes",
+      tags: "festival, Jamestown",
+      cover: "4",
+      services: ["1"],
+      body: [{ id: "b1", type: "rich_text", value: "We started at the lighthouse." }],
+    });
+    expect(Object.keys(payload).sort()).toEqual(
+      ["author_name", "body", "category", "cover", "excerpt", "seo", "services", "tags", "title"].sort(),
+    );
+    expect(payload).toMatchObject({
+      title: "Shooting the Chale Wote festival",
+      category: "behind_the_scenes",
+      cover: 4,
+      services: [1],
+      body: [{ id: "b1", type: "rich_text", value: "<p>We started at the lighthouse.</p>" }],
+    });
+    expect(imageIdsIn(def, { ...blank, cover: 4 })).toEqual([4]);
   });
 });
 

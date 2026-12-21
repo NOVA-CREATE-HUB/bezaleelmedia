@@ -1,4 +1,4 @@
-/* Styles for homepage, menus, settings, budget bands, customers and the enquiry thread. */
+/* Styles for homepage, menus, settings, budget bands, customers, staff, activity and the enquiry thread. */
 @layer components {
   /* Small pieces shared by the site screens. */
   .site-count {
@@ -354,5 +354,247 @@
   .dash .stat-link:hover .stat-label,
   .dash .stat-link:focus-visible .stat-label {
     color: var(--color-d-fg);
+  }
+
+  /* Staff: one row per account. Who on the left; state and controls beside it from laptops, below on phones. */
+  .staff-list {
+    display: grid;
+  }
+  .staff-row {
+    display: grid;
+    gap: 12px 20px;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .staff-row:first-child {
+    border-top: 0;
+  }
+  @media (min-width: 64rem) {
+    .staff-row {
+      grid-template-columns: minmax(16rem, 1fr) 6.5rem minmax(0, 40rem);
+    }
+  }
+  .staff-who {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .staff-avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--color-floor);
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
+    font: 500 13px/1 var(--font-mono);
+    color: var(--color-fg);
+  }
+  .staff-row[data-inactive] .staff-avatar {
+    color: var(--color-fg-2);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .staff-state {
+    display: flex;
+    align-items: center;
+  }
+  /* Active and deactivated: outlined pills, the word carries the meaning. */
+  .status-chip.staff-chip {
+    background: transparent;
+  }
+  .status-chip.staff-chip[data-status="active"] {
+    color: #2b5000;
+    box-shadow: inset 0 0 0 1px #9fcf6a;
+  }
+  .status-chip.staff-chip[data-status="inactive"] {
+    color: var(--color-fg-2);
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
+  }
+  /* The shared ghost button sets its colour later in app.css; keep Deactivate red. */
+  .dash .staff-row .btn.site-danger {
+    color: #b42318;
+    box-shadow: inset 0 0 0 1px #f0c8c3;
+  }
+  .dash .staff-row .btn.site-danger:hover {
+    box-shadow: inset 0 0 0 1px #b42318;
+  }
+  .staff-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+  }
+  @media (min-width: 64rem) {
+    .staff-controls {
+      justify-content: flex-end;
+    }
+  }
+  .staff-role-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .dash .staff-select {
+    width: auto;
+    min-width: 9rem;
+    height: 36px;
+    padding-block: 0;
+    font-size: 14px;
+  }
+  @media (pointer: coarse) {
+    .dash .staff-select {
+      height: 44px;
+    }
+  }
+  .staff-confirm {
+    display: grid;
+    gap: 10px;
+    max-width: 34rem;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--color-floor);
+  }
+  .staff-msg {
+    grid-column: 1 / -1;
+  }
+  .staff-role-hints {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--color-fg-2);
+  }
+
+  /* Activity: filters on one or two lines, then a timeline of changes. */
+  .dash .activity-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+  }
+  /* Phones: one filter per line, the two dates side by side. */
+  .dash .activity-filters > :not(.activity-date) {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 40rem) {
+    .dash .activity-filters > :not(.activity-date) {
+      grid-column: auto;
+    }
+    .dash .activity-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+    .dash .activity-filters > .activity-search {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 64rem) {
+    .dash .activity-filters {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .dash .activity-filters > .activity-search {
+      grid-column: span 3;
+    }
+    .dash .activity-filters > .activity-buttons {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 100rem) {
+    .dash .activity-filters {
+      grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 1fr)) auto;
+    }
+    .dash .activity-filters > .activity-search,
+    .dash .activity-filters > .activity-buttons {
+      grid-column: auto;
+    }
+  }
+  .dash .activity-filters .field {
+    gap: 6px;
+  }
+  .dash .activity-filters .field > label {
+    padding-left: 4px;
+    font-size: 12.5px;
+    color: var(--color-fg-2);
+  }
+  .dash .activity-filters .input,
+  .dash .activity-filters .btn {
+    height: 44px;
+  }
+  .activity-date .input {
+    width: 100%;
+    min-width: 0;
+  }
+  .activity-buttons {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .activity-list {
+    display: grid;
+  }
+  .activity-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .activity-row:first-child {
+    border-top: 0;
+  }
+  @media (min-width: 48rem) {
+    .activity-row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+  .activity-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--color-line-2);
+  }
+  .activity-dot[data-action="published"],
+  .activity-dot[data-action="created"],
+  .activity-dot[data-action="uploaded"] {
+    background: #7cb342;
+  }
+  .activity-dot[data-action="deleted"],
+  .activity-dot[data-action="unpublished"],
+  .activity-dot[data-action="rejected"] {
+    background: #d9534f;
+  }
+  .activity-dot[data-action="submitted"],
+  .activity-dot[data-action="quoted"],
+  .activity-dot[data-action="messaged"] {
+    background: #e0a526;
+  }
+  .activity-item {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-2);
+    text-underline-offset: 4px;
+  }
+  .activity-item:hover {
+    text-decoration-color: currentColor;
+  }
+  .activity-item[data-plain] {
+    text-decoration: none;
+  }
+  .activity-when {
+    grid-column: 2;
+    font: 400 12.5px/1.4 var(--font-mono);
+    color: var(--color-fg-2);
+    white-space: nowrap;
+  }
+  @media (min-width: 48rem) {
+    .activity-when {
+      grid-column: auto;
+      text-align: right;
+    }
   }
 }

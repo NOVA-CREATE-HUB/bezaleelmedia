@@ -1,0 +1,14 @@
+{
+  "name": "Bezaleel Media Production",
+  "short_name": "Bezaleel",
+  "description": "Film, photography and live streaming from Accra, Ghana.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0a110c",
+  "theme_color": "#0a110c",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

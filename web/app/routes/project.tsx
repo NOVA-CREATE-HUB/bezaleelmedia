@@ -11,17 +11,68 @@ import { SectionHead } from "~/components/page/SectionHead";
 import { Gallery } from "~/components/work/Gallery";
 import { apiGet } from "~/lib/api/client.server";
 import { projectDetailSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
-import { buildMeta } from "~/lib/seo";
+import { buildMeta, imageUrl, orgRef, pageUrl } from "~/lib/seo";
 
 export const handle = { navTone: "dark" };
 
 export async function loader({ params }: Route.LoaderArgs) {
-  return { project: await apiGet(`/projects/${encodeURIComponent(params.slug)}/`, projectDetailSchema) };
+  return {
+    project: await apiGet(
+      `/projects/${encodeURIComponent(params.slug)}/`,
+      projectDetailSchema,
+    ),
+  };
 }
 
-export function meta({ loaderData, matches }: Route.MetaArgs) {
-  return buildMeta({ site: siteFromMatches(matches), seo: loaderData?.project.seo, fallbackTitle: loaderData?.project.title });
+export function meta({ loaderData, matches, location }: Route.MetaArgs) {
+  const project = loaderData?.project;
+  if (!project)
+    return buildMeta({ matches, location }, { fallbackTitle: "Project" });
+  const client = project.client?.name || project.client_name;
+  const fallback =
+    project.summary ||
+    [
+      project.services.map((s) => s.title).join(", "),
+      client && `for ${client}`,
+      project.location && `in ${project.location}`,
+    ]
+      .filter(Boolean)
+      .join(" ");
+  return buildMeta(
+    { matches, location },
+    {
+      seo: project.seo,
+      fallbackTitle: project.title,
+      fallbackDescription: fallback,
+      image: project.cover,
+      type: "article",
+      crumbs: [
+        { name: "Work", path: "/portfolio" },
+        { name: project.title, path: `/portfolio/${project.slug}` },
+      ],
+      schema: [
+        {
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.summary || undefined,
+          url: pageUrl(matches, `/portfolio/${project.slug}`),
+          image: [project.cover, ...project.gallery]
+            .filter(Boolean)
+            .slice(0, 6)
+            .map((img) => imageUrl(matches, img)),
+          creator: orgRef(matches),
+          ...(project.year ? { dateCreated: String(project.year) } : {}),
+          ...(project.location
+            ? { locationCreated: { "@type": "Place", name: project.location } }
+            : {}),
+          ...(client
+            ? { sourceOrganization: { "@type": "Organization", name: client } }
+            : {}),
+          genre: project.services.map((s) => s.title),
+        },
+      ],
+    },
+  );
 }
 
 export default function Project({ loaderData }: Route.ComponentProps) {
@@ -54,13 +105,22 @@ export default function Project({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <PageHero
-        eyebrow={project.is_demo ? `Demo project · ${mediumLabel(project.medium)}` : mediumLabel(project.medium)}
+        eyebrow={
+          project.is_demo
+            ? `Demo project · ${mediumLabel(project.medium)}`
+            : mediumLabel(project.medium)
+        }
         title={project.title}
         sub={project.summary || undefined}
         over={
           project.cover ? (
             <div className="frame">
-              <ResponsiveImage image={project.cover} sizes="(min-width: 1300px) 1220px, 94vw" priority className="aspect-[16/9] w-full object-cover" />
+              <ResponsiveImage
+                image={project.cover}
+                sizes="(min-width: 1300px) 1220px, 94vw"
+                priority
+                className="aspect-[16/9] w-full object-cover"
+              />
             </div>
           ) : leadVideo ? (
             <div className="frame">
@@ -70,7 +130,10 @@ export default function Project({ loaderData }: Route.ComponentProps) {
         }
       />
 
-      <section className="w mt-[clamp(48px,6vw,96px)]" aria-label="About this project">
+      <section
+        className="w mt-[clamp(48px,6vw,96px)]"
+        aria-label="About this project"
+      >
         <dl className="work-facts">
           {facts.map((f) => (
             <div key={f.label}>
@@ -82,14 +145,23 @@ export default function Project({ loaderData }: Route.ComponentProps) {
       </section>
 
       {project.body.length ? (
-        <section className="w mt-[clamp(56px,7vw,112px)]" aria-label="The story">
+        <section
+          className="w mt-[clamp(56px,7vw,112px)]"
+          aria-label="The story"
+        >
           <Blocks blocks={project.body} />
         </section>
       ) : null}
 
       {moreVideos.length ? (
         <section className="w mt-(--gap)" aria-labelledby="films-heading">
-          <SectionHead eyebrow="Film" title={moreVideos.length === 1 ? "Watch the film" : "Watch the films"} id="films-heading" />
+          <SectionHead
+            eyebrow="Film"
+            title={
+              moreVideos.length === 1 ? "Watch the film" : "Watch the films"
+            }
+            id="films-heading"
+          />
           <div className="grid gap-[clamp(24px,3vw,40px)]">
             {moreVideos.map((video) => (
               <div key={video.id} className="frame">
@@ -113,7 +185,10 @@ export default function Project({ loaderData }: Route.ComponentProps) {
       ) : null}
 
       {project.credits.length || project.testimonial ? (
-        <section className="w mt-(--gap) grid gap-[clamp(32px,5vw,72px)] lg:grid-cols-2" aria-labelledby="credits-heading">
+        <section
+          className="w mt-(--gap) grid gap-[clamp(32px,5vw,72px)] lg:grid-cols-2"
+          aria-labelledby="credits-heading"
+        >
           {project.credits.length ? (
             <div className="grid content-start gap-[clamp(14px,1.6vw,22px)]">
               <p className="eb">Credits</p>
@@ -138,12 +213,23 @@ export default function Project({ loaderData }: Route.ComponentProps) {
               </blockquote>
               <figcaption className="flex items-center gap-4">
                 {project.testimonial.photo ? (
-                  <ResponsiveImage image={{ ...project.testimonial.photo, alt: "" }} sizes="56px" className="size-14 rounded-full object-cover" />
+                  <ResponsiveImage
+                    image={{ ...project.testimonial.photo, alt: "" }}
+                    sizes="56px"
+                    className="size-14 rounded-full object-cover"
+                  />
                 ) : null}
                 <span className="grid">
-                  <span className="font-medium">{project.testimonial.author_name}</span>
+                  <span className="font-medium">
+                    {project.testimonial.author_name}
+                  </span>
                   <span className="text-sm text-d-fg-2">
-                    {[project.testimonial.author_role, project.testimonial.company].filter(Boolean).join(", ")}
+                    {[
+                      project.testimonial.author_role,
+                      project.testimonial.company,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
                   </span>
                 </span>
               </figcaption>
@@ -167,14 +253,21 @@ export default function Project({ loaderData }: Route.ComponentProps) {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {project.related.map((p) => (
               <li key={p.slug}>
-                <ProjectCard project={p} sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" tall />
+                <ProjectCard
+                  project={p}
+                  sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw"
+                  tall
+                />
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      <ClosingCta title="Planning something like this?" secondary={{ label: "See more work", href: "/portfolio" }} />
+      <ClosingCta
+        title="Planning something like this?"
+        secondary={{ label: "See more work", href: "/portfolio" }}
+      />
     </>
   );
 }

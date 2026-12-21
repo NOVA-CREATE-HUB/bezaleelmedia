@@ -146,7 +146,7 @@ export function SiteHeader({ site, viewer }: { site: Site | null; viewer: { name
               Log in
             </NavLink>
           )}
-          <SmartLink to={BOOKING_CTA.href} className="btn btn-ink" aria-label={BOOKING_CTA.label}>
+          <SmartLink to={BOOKING_CTA.href} className="btn btn-ink" aria-label={BOOKING_CTA.label} data-track="cta">
             <span>
               Book<span className="hidden sm:inline"> a project</span>
             </span>

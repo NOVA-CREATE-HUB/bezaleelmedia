@@ -134,7 +134,7 @@ const USAGE_TYPES: Record<string, { label: string; href?: (id: number) => string
   "clients.testimonial": { label: "Testimonial", href: (id) => `/dashboard/content/testimonials/${id}` },
   "common.homepage": { label: "Homepage", href: () => "/dashboard/home" },
   "common.sitesettings": { label: "Site settings", href: () => "/dashboard/settings" },
-  "blog.post": { label: "Journal post" },
+  "blog.post": { label: "Journal post", href: (id) => `/dashboard/content/posts/${id}` },
 };
 
 /** "cover_image" → "cover image", "body" → "page content". */

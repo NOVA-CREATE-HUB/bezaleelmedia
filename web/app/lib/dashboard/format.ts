@@ -19,6 +19,13 @@ export function when(iso: string, now = new Date()): string {
   return date.getUTCFullYear() === now.getUTCFullYear() ? DAY.format(date) : DAY_YEAR.format(date);
 }
 
+/** Like `when`, but always with the time: "Today, 14:05", "3 Dec, 09:30", "3 Dec 2025, 09:30". */
+export function whenAt(iso: string, now = new Date()): string {
+  const day = when(iso, now);
+  if (!day || day.includes(",")) return day;
+  return `${day}, ${TIME.format(new Date(iso))}`;
+}
+
 export function greeting(now = new Date()): string {
   const hour = now.getUTCHours();
   if (hour < 12) return "Good morning";

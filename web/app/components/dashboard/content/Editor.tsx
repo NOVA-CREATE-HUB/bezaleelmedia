@@ -24,6 +24,7 @@ function publicPath(def: TypeDef, values: Record<string, unknown>, slug: string)
   if (def.type === "projects") return `/portfolio/${String(values.slug || slug || "your-project")}`;
   if (def.type === "services") return `/services/${String(values.slug || slug || "your-service")}`;
   if (def.type === "pages") return String(values.path || "/your-page");
+  if (def.type === "posts") return `/journal/${String(values.slug || slug || "your-post")}`;
   return null;
 }
 
@@ -33,7 +34,7 @@ function SeoPanel({ def, ctx, slug }: { def: TypeDef; ctx: FieldContext; slug: s
   const name = String(ctx.values.title ?? "").trim();
   const shownTitle = seo.title.trim() || (name ? `${name} | ${SITE}` : SITE);
   const shownDescription =
-    seo.description.trim() || String(ctx.values.summary ?? ctx.values.intro ?? "").trim() || "The site's default description is used.";
+    seo.description.trim() || String(ctx.values.summary ?? ctx.values.intro ?? ctx.values.excerpt ?? "").trim() || "The site's default description is used.";
   const path = publicPath(def, ctx.values, slug);
   return (
     <section className="panel grid content-start gap-4" aria-labelledby="seo-title">

@@ -34,6 +34,15 @@ export function IconOverview() {
   );
 }
 
+export function IconAnalytics() {
+  return (
+    <Svg>
+      <path d="M4 20.5h16" />
+      <path d="M6.5 16.5v-4M11 16.5V7.5M15.5 16.5v-6M20 16.5V4.5" />
+    </Svg>
+  );
+}
+
 export function IconAccount() {
   return (
     <Svg>
@@ -113,6 +122,15 @@ export function IconPage() {
       <path d="M6.5 3.5h7l4 4v13h-11z" />
       <path d="M13.5 3.5v4h4" />
       <path d="M9 12.5h6M9 16h6" />
+    </Svg>
+  );
+}
+
+export function IconJournal() {
+  return (
+    <Svg>
+      <path d="M4.5 5.5c2.6-1 5.1-.8 7.5 1v13c-2.4-1.8-4.9-2-7.5-1z" />
+      <path d="M19.5 5.5c-2.6-1-5.1-.8-7.5 1v13c2.4-1.8 4.9-2 7.5-1z" />
     </Svg>
   );
 }
@@ -199,6 +217,25 @@ export function IconCustomers() {
       <path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8" />
       <circle cx="16.8" cy="9.8" r="2.4" />
       <path d="M16.5 14.4c2.2.2 3.6 1.7 4 4.1" />
+    </Svg>
+  );
+}
+
+export function IconStaff() {
+  return (
+    <Svg>
+      <rect x="4" y="3.5" width="16" height="17" rx="2.5" />
+      <circle cx="12" cy="10" r="2.8" />
+      <path d="M7.5 17c.7-2 2.4-3.2 4.5-3.2s3.8 1.2 4.5 3.2" />
+    </Svg>
+  );
+}
+
+export function IconActivity() {
+  return (
+    <Svg>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
     </Svg>
   );
 }

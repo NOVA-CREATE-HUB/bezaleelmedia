@@ -6,6 +6,8 @@ import { homeFor, ROLE_LABELS, type StaffRole } from "~/lib/auth/roles";
 
 import {
   IconAccount,
+  IconActivity,
+  IconAnalytics,
   IconBudget,
   IconClients,
   IconCustomers,
@@ -13,6 +15,7 @@ import {
   IconHome,
   IconImage,
   IconInbox,
+  IconJournal,
   IconMenu,
   IconMenus,
   IconOverview,
@@ -23,6 +26,7 @@ import {
   IconServices,
   IconSettings,
   IconSignOut,
+  IconStaff,
   IconVideo,
 } from "./icons";
 
@@ -43,7 +47,8 @@ type NavGroup = { label: string | null; items: NavItem[] };
 /*
  * The screens each role can use, in groups. The server still enforces every
  * rule; this only keeps a role's menu to what it can open. Publishers and
- * Administrators review and edit the site; only Administrators run settings.
+ * Administrators review and edit the site; only Administrators run settings,
+ * staff accounts and the activity log.
  */
 function groups(role: ShellViewer["role"]): NavGroup[] {
   const publisher = role === "publisher" || role === "administrator";
@@ -56,6 +61,8 @@ function groups(role: ShellViewer["role"]): NavGroup[] {
       ? [
           { to: "/dashboard/settings", label: "Settings", icon: IconSettings },
           { to: "/dashboard/budget-bands", label: "Budget bands", icon: IconBudget },
+          { to: "/dashboard/users", label: "Staff", icon: IconStaff },
+          { to: "/dashboard/activity", label: "Activity", icon: IconActivity },
         ]
       : []),
   ];
@@ -65,6 +72,7 @@ function groups(role: ShellViewer["role"]): NavGroup[] {
       items: [
         { to: homeFor(role), label: "Overview", icon: IconOverview, end: true },
         { to: "/dashboard/enquiries", label: "Enquiries", icon: IconInbox },
+        { to: "/dashboard/analytics", label: "Analytics", icon: IconAnalytics },
         ...(publisher ? [{ to: "/dashboard/review", label: "Review queue", icon: IconReview }] : []),
       ],
     },
@@ -74,6 +82,7 @@ function groups(role: ShellViewer["role"]): NavGroup[] {
         { to: "/dashboard/content/projects", label: "Projects", icon: IconProjects },
         { to: "/dashboard/content/services", label: "Services", icon: IconServices },
         { to: "/dashboard/content/pages", label: "Pages", icon: IconPage },
+        { to: "/dashboard/content/posts", label: "Journal", icon: IconJournal },
         { to: "/dashboard/content/testimonials", label: "Testimonials", icon: IconQuote },
         { to: "/dashboard/content/clients", label: "Clients", icon: IconClients },
       ],

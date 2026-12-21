@@ -12,7 +12,6 @@ import { ClosingCta } from "~/components/page/ClosingCta";
 import { PageHero } from "~/components/page/PageHero";
 import { apiGet } from "~/lib/api/client.server";
 import { postsPageSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
 
 export const handle = { navTone: "dark" };
@@ -26,11 +25,16 @@ export async function loader({ request }: Route.LoaderArgs) {
   return { posts, page };
 }
 
-export function meta({ matches }: Route.MetaArgs) {
-  return buildMeta({
-    site: siteFromMatches(matches),
-    fallbackTitle: "Journal",
-  });
+export function meta({ matches, location }: Route.MetaArgs) {
+  return buildMeta(
+    { matches, location },
+    {
+      fallbackTitle: "Journal",
+      fallbackDescription:
+        "Notes from the set and the edit suite: how we plan, light, stream and cut, and the stories behind the work.",
+      crumbs: [{ name: "Journal", path: "/journal" }],
+    },
+  );
 }
 
 export default function Journal({ loaderData }: Route.ComponentProps) {

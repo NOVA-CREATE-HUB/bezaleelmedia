@@ -36,7 +36,7 @@ export function FeaturedShowcase({
             {heading}
           </h2>
           {intro ? <p className="max-w-[38ch] text-fg-2">{intro}</p> : null}
-          <Link to="/portfolio" className="btn btn-lg mt-2 bg-panel hover:bg-line">
+          <Link to="/portfolio" className="btn btn-lg mt-2 bg-panel hover:bg-line" data-track="cta">
             See all work
             <svg viewBox="0 0 20 20" className="size-4" aria-hidden="true">
               <path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
