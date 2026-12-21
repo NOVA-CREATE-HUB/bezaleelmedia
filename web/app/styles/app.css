@@ -1,0 +1,112 @@
+/*
+ * Bezaleel design tokens.
+ *
+ * Interim system until the team's Figma lands: it follows the reference site's
+ * rules (fluid sizes, very generous section spacing, one easing curve, imagery
+ * first) with our own palette and type. When the Figma arrives, change the
+ * values here; components read only these tokens, never raw colours or sizes.
+ */
+@import "tailwindcss";
+
+@import "@fontsource/gloock/latin-400.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource/geist-mono/latin-400.css";
+@import "@fontsource/geist-mono/latin-500.css";
+
+@theme {
+  /* Colour: warm darkroom neutrals and one accent, the safelight. */
+  --color-ink: #0e0d0c;
+  --color-ink-raised: #171513;
+  --color-line: #2b2724;
+  --color-bone: #efe9df;
+  --color-paper: #f7f3ec;
+  --color-muted: #a59d92;
+  --color-muted-on-paper: #5f574d;
+  --color-safelight: #ff5a47;
+
+  /* Type: display serif, text sans, mono for small production labels. */
+  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+
+  /* Fluid type scale: phone size at the low end, large screens at the top. */
+  --text-display: clamp(2.75rem, 1.6rem + 6vw, 9rem);
+  --text-display--line-height: 0.95;
+  --text-title: clamp(2rem, 1.4rem + 3vw, 4.5rem);
+  --text-title--line-height: 1.02;
+  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --text-lead--line-height: 1.45;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+
+  /* Motion: one curve for everything; fast start, gentle settle, no bounce. */
+  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout */
+  --breakpoint-3xl: 120rem;
+}
+
+:root {
+  --gutter: clamp(1rem, 0.5rem + 3vw, 3.5rem);
+  --section-gap: clamp(6rem, 3rem + 12vw, 15rem);
+  --content-max: 100rem;
+  --header-height: 4.5rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-safelight);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page width with the fluid side gutter. Imagery may break out of it. */
+  .frame {
+    width: 100%;
+    max-width: calc(var(--content-max) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Small production label, like a slate or a call sheet. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

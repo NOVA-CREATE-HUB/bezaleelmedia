@@ -1,0 +1,28 @@
+#!/bin/sh
+# Shared pre-push gate for both halves (.claude/skills/bezaleel-api/references/testing.md §7).
+# Enable once per clone: git config core.hooksPath .githooks
+# (npm install in web/ does it for you).
+set -e
+root="$(git rev-parse --show-toplevel)"
+
+# Backend gate: runs once the Django project exists.
+if [ -f "$root/Bezaleel-Media-Backend/manage.py" ]; then
+  if [ -x "$root/Bezaleel-Media-Backend/.venv/Scripts/python.exe" ]; then PY="$root/Bezaleel-Media-Backend/.venv/Scripts/python.exe"
+  elif [ -x "$root/Bezaleel-Media-Backend/.venv/bin/python" ]; then PY="$root/Bezaleel-Media-Backend/.venv/bin/python"
+  else PY=python; fi
+
+  echo "== Backend gate =="
+  cd "$root/Bezaleel-Media-Backend"
+  "$PY" -m ruff check .
+  "$PY" -m ruff format --check .
+  "$PY" manage.py makemigrations --check --dry-run --settings=config.settings_e2e
+  "$PY" manage.py spectacular --validate --fail-on-warn --file .schema-check.yml --settings=config.settings_e2e
+  rm -f .schema-check.yml
+  "$PY" -m pytest
+fi
+
+# Frontend gate: typecheck, lint, unit tests, build, e2e at four screen sizes.
+if [ -f "$root/web/package.json" ]; then
+  echo "== Frontend gate =="
+  cd "$root/web" && npm run gate
+fi

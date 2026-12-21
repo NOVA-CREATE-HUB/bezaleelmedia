@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "heading": "Stories made with a craftsman's hand.",
+    "subheading": "Film, photography and live production for brands, leaders and the moments that deserve to be remembered.",
+    "video": null,
+    "poster": null,
+    "cta": { "label": "Book a project", "href": "/book" },
+    "secondary_cta": { "label": "Watch the showreel", "href": "/showreel" }
+  },
+  "headings": {
+    "services": "What we make",
+    "services_intro": "Eight crafts under one roof, from a single portrait to a nationwide live broadcast.",
+    "work": "Selected work",
+    "work_intro": null,
+    "clients": "Clients",
+    "testimonials": "In their words",
+    "journal": "Journal",
+    "booking_cta": "Have a story to tell?",
+    "booking_cta_text": "Tell us about the project and we will come back with a plan and a quote."
+  },
+  "featured_projects": [],
+  "featured_services": [
+    { "slug": "videography", "title": "Videography and cinematography", "summary": "Commercials, films and brand stories, shot and graded in house.", "cover": null },
+    { "slug": "photography", "title": "Photography", "summary": "Portraits, events and campaigns with an editorial eye.", "cover": null },
+    { "slug": "live-streaming", "title": "Live streaming", "summary": "Multi-camera broadcasts for conferences, launches and services.", "cover": null },
+    { "slug": "documentaries", "title": "Documentaries", "summary": "Long-form stories researched, filmed and edited with care.", "cover": null },
+    { "slug": "branding", "title": "Celebrity and political branding", "summary": "Strategy and imagery that shape how a public figure is seen.", "cover": null }
+  ],
+  "clients": [],
+  "testimonials": [],
+  "latest_posts": [],
+  "seo": {
+    "title": "Bezaleel Media Production",
+    "description": "Film, photography, live streaming and brand storytelling from Bezaleel Media Production.",
+    "share_image": null
+  }
+}

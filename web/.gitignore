@@ -1,0 +1,16 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Env: only the example is committed
+.env.*
+!.env.example
+
+# Test output
+/test-results/
+/playwright-report/
+/blob-report/
