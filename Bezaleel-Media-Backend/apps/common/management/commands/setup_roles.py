@@ -31,13 +31,12 @@ STAFF_READ = [
     "customers.enquirymessage",
     "customers.quote",
     "customers.referencefile",
-    "customers.reviewsubmission",
+    "customers.customerprofile",
 ]
 EDITOR_EXTRA = ["enquiries.change_enquiry", "customers.add_enquirymessage"]
 PUBLISHER_EXTRA = [
     "customers.add_quote",
     "customers.change_quote",
-    "customers.change_reviewsubmission",
     "common.change_homepage",
     "common.change_menu",
     "common.add_menuitem",
