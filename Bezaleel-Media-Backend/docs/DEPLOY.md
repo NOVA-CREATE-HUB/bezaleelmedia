@@ -35,7 +35,7 @@ The repo root holds `render.yaml`, a Render blueprint that creates the web servi
 | `AWS_STORAGE_BUCKET_NAME` | The bucket name |
 | `AWS_S3_ENDPOINT_URL` | The R2 S3 endpoint |
 | `AWS_S3_CUSTOM_DOMAIN` | The bucket's public domain, without `https://` |
-| `EMAIL_BACKEND` | Your mail provider's backend (see the open question on mail), or the console backend until then |
+| `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Your mail provider's SMTP details (port 587 with TLS is the default; set `EMAIL_PORT` / `EMAIL_USE_TLS` to change). Leave `EMAIL_HOST` empty and emails are only printed to the logs. |
 | `DEFAULT_FROM_EMAIL` | e.g. `Bezaleel Media <no-reply@<domain>>` |
 | `ENQUIRY_NOTIFY_EMAILS` | Comma-separated staff addresses |
 
@@ -46,8 +46,10 @@ The repo root holds `render.yaml`, a Render blueprint that creates the web servi
 ```bash
 # Render shell on the web service
 python manage.py createsuperuser          # fallback admin only
-python manage.py seed_demo                # demo content, flagged is_demo
+python manage.py seed_demo --with-analytics   # demo content + 60 days of demo analytics, all flagged is_demo
 ```
+
+When real content is in, remove the demo rows with `python manage.py seed_demo --flush-demo`.
 
 Then create one dashboard account per role for the judges from the dashboard's Users screen, with strong unique passwords, and hand them over only through the submission form.
 
@@ -55,7 +57,9 @@ Then create one dashboard account per role for the judges from the dashboard's U
 
 - `https://<service>.onrender.com/api/health/` returns `{"status": "ok", ...}`
 - `https://<service>.onrender.com/api/docs/` loads
-- `python manage.py check --deploy` shows no errors (the mail warning clears once a real mail backend is set)
+- `python manage.py check --deploy` shows no errors. Expected until you decide otherwise:
+  - `mail.E001` while `EMAIL_HOST` is empty (no email is sent): set the SMTP variables to clear it.
+  - `security.W005` / `security.W021` (HSTS subdomains and preload): off on purpose until the final domain is settled; turn them on with `SECURE_HSTS_INCLUDE_SUBDOMAINS=true` and `SECURE_HSTS_PRELOAD=true`.
 
 Send the frontend partner the `/api/docs/` and `/api/schema/` URLs and the `FRONTEND_SHARED_SECRET` (privately).
 
