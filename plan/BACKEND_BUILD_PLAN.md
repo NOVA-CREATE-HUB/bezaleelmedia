@@ -54,6 +54,7 @@ App responsibilities:
 | `blog` | Post |
 | `enquiries` | Enquiry, BudgetRange, export |
 | `customers` | CustomerProfile, customer sign-up, email verification, password reset, "My bookings", booking messages, quotes, reference files, review submission |
+| `analytics` | Event ingestion, visitor/session derivation, attribution on enquiries, aggregate queries, insight rules, analytics dashboard endpoints, retention and rollups |
 
 ## 4. Milestones
 
@@ -160,6 +161,64 @@ Customers get their own accounts so they can follow and shape their project afte
 
 **Handoff:** the partner builds `/account` (sign up, sign in, verify, reset, my bookings, booking detail with timeline, messages, quote response, review form) and adds the thread and quote screens to the dashboard inbox.
 
+### M5A: Analytics, insights and impressions (Should, ~5h; turns every visit, click and engagement into decisions)
+
+Every page view, click and engagement is recorded **first-party, inside our own system**, then turned into dashboard insights that answer real business questions:
+- Which work wins clients?
+- Where do good enquiries come from?
+- Where does the booking form lose people?
+- What should go on the homepage?
+
+**Design rules**
+- **Built in, not bolted on.** No Google Analytics. The data lives in our database, the insights live in our dashboard, and every event can be tied to the content and enquiries it relates to.
+- **Privacy by design: no cookies, no stored IPs, no personal data in events.** A visitor is an anonymous ID made from a hash of IP + browser + a **salt that rotates daily**. The salt is discarded, so visitors can't be followed across days or identified. Respect Do Not Track / Global Privacy Control. No consent banner is needed for this kind of measurement, but **confirm with Bezaleel** against their data-protection obligations and state it in the privacy note.
+- **Collection path matches the architecture.** Page views are recorded **server-side by the frontend server** in each page loader (nothing for ad-blockers to strip). Browser interactions (clicks, video, scroll, form steps) are batched by a small script to the frontend's own `/events` route, which forwards them to Django with the shared secret and the visitor's IP. Django never gets browser traffic.
+- **Clean data:** drop bots (user-agent list plus no JavaScript events), exclude signed-in staff, drop preview and e2e traffic, cap events per visitor per minute.
+- **Retention:** raw events kept 90 days; daily rollups kept indefinitely (`rollup_analytics` command, run daily by the host's cron).
+
+**What we capture**
+
+| Category | Events |
+|---|---|
+| Visits | `page_view` (path, content type + ID, referrer, UTM source/medium/campaign, device class, browser, country from the host's geo header), `engaged_time` (heartbeat while the tab is visible), `scroll_depth` (25/50/75/100%) |
+| Impressions | `impression` when a project, service or testimonial card is actually seen (≥50% visible for 1s), plus its list position, so click-through rate per card can be measured |
+| Clicks | `cta_click` (which button, where), `nav_click`, `card_click`, `filter_used` (service / medium chosen), `outbound_click` (WhatsApp, phone, email, Instagram, YouTube…), `share_click`, `download` |
+| Media | `video_play`, `video_progress` (25/50/75%), `video_complete`, `gallery_open`, `gallery_image_view` |
+| Booking funnel | `form_view`, `form_start`, `field_completed` (field name only, never its value), `form_error` (field + rule), `form_submit`, `form_abandon` |
+| Portal | `account_signup`, `quote_viewed`, `quote_accepted`, `message_sent`, `review_submitted` |
+
+**Attribution:** each enquiry stores its session's first-touch and last-touch source/UTM, landing page, and the projects and services viewed before booking. Enquiries, quotes and bookings can then be traced back to the content and channels that produced them.
+
+**Insights in the dashboard**
+
+| View | Answers |
+|---|---|
+| **Overview** | Visitors, sessions, page views, engaged time, bounce rate, enquiries, **visit-to-enquiry conversion**, each compared with the previous period; "on site now" |
+| **Acquisition** | Which sources, social platforms and campaigns bring visitors, and which bring **enquiries and bookings** (not just traffic); by device and country |
+| **Content performance** | Top projects, services, posts and reels by views, impressions → click-through, engaged time, scroll depth, video completion; **"content that converts"**: work viewed in sessions that led to an enquiry |
+| **Booking funnel** | View → start → each field → submit, with drop-off per step, the fields with the most errors, time to complete |
+| **Engagement** | CTA click rates, filter usage (a demand signal for services), outbound WhatsApp/phone/email clicks, gallery and video engagement |
+| **Enquiries and revenue** | Enquiries by service, budget band, location and lead time; pipeline conversion (new → quoted → booked); staff response time; accepted-quote value by service and source |
+| **Customers** | Sign-ups, repeat customers, reviews submitted and approved |
+| **Insight cards** | Plain-English, rule-based findings with a suggested action, e.g. "Live streaming views are up 45% this week but enquiries are flat: check the CTA on that page", "58% of booking forms are abandoned at the budget field", "Visitors from WhatsApp book 3× more often than visitors from Instagram", "This project keeps visitors longest: feature it on the homepage" |
+| **Per-item stats** | Each project, service and post editor shows its own views, click-through, engaged time and the enquiries it contributed to |
+
+Controls: date range picker, period comparison, filters (source, device, country, content), CSV export, and an optional **weekly digest email** to Administrators.
+
+| # | Task | Priority | Done when |
+|---|---|---|---|
+| M5A.1 | `analytics` app: `Event` (type, timestamp, visitor hash, session ID, path, content type + ID, referrer domain, UTM fields, device class, browser, country, `value` JSON with indexes on time, type and content), `DailyStat` rollups, daily salt store | Must | Migrations; no field can hold an IP, name, email or form value |
+| M5A.2 | `POST /api/v1/analytics/events/`: frontend-server only (shared secret required), batches of ≤ 25 events, schema-validated per type, `bulk_create`, bot/staff/preview filtering, per-visitor rate cap, always `202` | Must | Tests: missing secret → 403; bad event dropped, good ones kept; an IP is never stored |
+| M5A.3 | Session derivation (30-minute inactivity) and enquiry attribution (first/last touch, landing page, content viewed) written on `POST /enquiries/` | Must | An enquiry shows the source and projects that led to it |
+| M5A.4 | `dashboard/analytics/overview/`, `acquisition/`, `content/`, `funnel/`, `engagement/`, `enquiries/`, `customers/` with `?from=&to=&compare=&source=&device=&country=`; computed with DB aggregation, cached 5 minutes; `realtime/` (last 5 minutes, uncached) | Must | Every staff role can view; query-count and response-time checks on seeded data |
+| M5A.5 | Per-item stats on the dashboard detail endpoints (`stats` block on project, service, post) | Should | Editors see how their content performs |
+| M5A.6 | Insight-card rules engine: about 10 rules over the aggregates (spikes and drops, funnel leaks, channel conversion gaps, top-converting content not featured, slow staff response, quote win rate by service), each with a severity, a sentence and a suggested action | Should | Rules unit-tested with fixed data; cards listed at `dashboard/analytics/insights/` |
+| M5A.7 | `analytics/export/` (CSV per view; Publisher+), `rollup_analytics` (daily) and `purge_analytics` (90-day retention) commands | Should | Commands idempotent; retention test |
+| M5A.8 | Weekly digest email to Administrators (top numbers + insight cards) | Could | Needs the mail provider (question 6) |
+| M5A.9 | Seed 60 days of **realistic demo analytics**, clearly flagged as demo, so the dashboard isn't empty in front of judges; `--flush-demo` removes it | Must | Charts and insight cards show meaningful data after `seed_demo` |
+
+**Handoff:** the partner adds server-side page-view recording in loaders, a small client tracker (impressions via IntersectionObserver, clicks via `data-track` attributes, video, scroll and form events), the `/events` forwarding route, and the analytics screens with charts in the dashboard.
+
 ### M6: Pages + journal (Should, ~1.5h)
 
 | # | Task | Done when |
@@ -206,16 +265,18 @@ Customers get their own accounts so they can follow and shape their project afte
 | M4 | Replace mock `/site/` and `/home/` | — |
 | M5 | Build booking/contact + inbox | `X-Client-IP` + `X-Frontend-Secret` forwarding; the shared secret set on both hosts |
 | M5C | Build the `/account` customer portal and the dashboard's message, quote and customer screens | The frontend URLs for the email links (verify, reset, booking) |
+| M5A | Record page views in loaders, add the client tracker and `/events` forwarding route, build the analytics screens and charts | The geo header their host provides (e.g. country), and `data-track` names agreed for buttons and cards |
 | M8 | Run e2e against the real backend | Their Playwright `webServer` config |
 
 ## 6. Cut list (in order, if time runs short)
 
 1. M7.3 activity list endpoint (keep the log itself; the overview still shows recent activity)
-2. M5C "Could" delivery galleries, then M5C.9 account deletion UI (keep the anonymising logic), M5C.7 reference files and M5C.6 quotes, in that order. Keep accounts, my bookings, messages and reviews: they're what makes customers part of the project.
-3. M6 journal (posts). Keep pages, because About is in the brief's page list.
-4. Reject action (keep submit/publish/unpublish)
-5. Presigned upload in production (fall back to direct multipart for small images, and say so in the CMS guide)
-6. XLSX export (keep CSV, which the brief accepts)
+2. M5A "Could" digest email, then M5A.5 per-item stats and M5A.7 export. Keep ingestion, attribution, the insight views, insight cards and demo analytics: they're the decision-making value.
+3. M5C "Could" delivery galleries, then M5C.9 account deletion UI (keep the anonymising logic), M5C.7 reference files and M5C.6 quotes, in that order. Keep accounts, my bookings, messages and reviews: they're what makes customers part of the project.
+4. M6 journal (posts). Keep pages, because About is in the brief's page list.
+5. Reject action (keep submit/publish/unpublish)
+6. Presigned upload in production (fall back to direct multipart for small images, and say so in the CMS guide)
+7. XLSX export (keep CSV, which the brief accepts)
 
 **Never cut:** roles enforced server-side, publish/unpublish + preview, media alt text, enquiries + export, seed/test mode, the live demo path.
 
@@ -238,6 +299,8 @@ Customers get their own accounts so they can follow and shape their project afte
 | ★6 | Mail provider for enquiry and customer emails (verification, password reset, updates) | You | M5C, M9.2 |
 | 7 | Frontend production URL | Partner | `FRONTEND_URL`, bucket CORS, preview links, customer email links |
 | 8 | Should customers also be able to sign in with Google, or is email + password enough? | You + partner | M5C.2 |
+| 9 | Is cookieless, anonymous analytics acceptable under Bezaleel's data-protection obligations, and who writes the privacy note? | Client | M5A launch |
+| 10 | Which country/city source: the frontend host's geo header, or none | You + partner | M5A.2 |
 
 ## 9. Risks
 
@@ -248,5 +311,8 @@ Customers get their own accounts so they can follow and shape their project afte
 | Large photo uploads fail through serverless | Presigned direct-to-bucket uploads (M2.3) |
 | All visitors share one IP behind the frontend server | Real-IP throttles with the shared secret (M1.4) |
 | Hook line endings on Windows | `.gitattributes` (M0.2) |
+| Analytics stores personal data by accident | Schema allows no IP, name, email or form values; daily-rotating salt discarded; tests assert it |
+| Event volume slows the database | Batched inserts, indexes, 5-minute cached aggregates, daily rollups, 90-day raw retention |
+| Empty analytics in front of judges | Seed 60 days of flagged demo analytics (M5A.9) |
 | Customer accounts expose other people's bookings | Verified email before linking guest bookings; object-level permission tests on every `/account/` endpoint |
 | Time | Milestones end demo-able; cut list in §6 |
