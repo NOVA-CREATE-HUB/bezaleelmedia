@@ -214,7 +214,7 @@ All are `Publishable` + `SEOFields` with `slug = SlugField(unique=True)` (auto-s
 - **Deterministic.** Fixed slugs, fixed `published_at` dates, no randomness, `update_or_create` keyed on slug or path. The partner's Playwright tests assert on this data, so changing seeded titles breaks their suite. Treat seed changes like API changes.
 - Contents: SiteSettings, `main` + `footer` menus, HomePage headings, 8 services with specific copy, 9 projects (3 per `medium`, spread across services, 3 featured), 1 main showreel + 2 reels, 6 clients, 4 testimonials, 3 posts, an About page, budget ranges, plus 1 draft and 1 in-review project (for the workflow demo).
 - Every seeded content row: `is_demo=True`. Testimonials and clients: **fictional names only**.
-- Media: small optimised files committed under `cms/seed_media/` (the team's own or permissively licensed, each source listed in `docs/THIRD_PARTY.md`). The seed copies them into storage and calls `process_image`. It never downloads at seed time.
+- Media: small optimised files committed under `Bezaleel-Media-Backend/seed_media/` (the team's own or permissively licensed, each source listed in `docs/THIRD_PARTY.md`). The seed copies them into storage and calls `process_image`. It never downloads at seed time.
 - `--flush-demo` deletes `is_demo=True` rows so real content can replace them.
 
 ## 9. Gotchas

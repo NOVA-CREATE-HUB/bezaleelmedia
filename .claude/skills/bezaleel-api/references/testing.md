@@ -13,11 +13,11 @@ Agreed with the partner: **nothing reaches GitHub unless both gates pass.** Thei
 `make` isn't installed on Windows by default, so the command is a Django management command:
 
 ```
-cd cms
+cd Bezaleel-Media-Backend
 python manage.py e2e_server --settings=config.settings_e2e --port 8099
 ```
 
-`--settings` works the same in PowerShell, cmd, bash and Playwright's `webServer.command`. The partner's `playwright.config.ts` can point at it with `cwd: "../cms"` and `url: "http://127.0.0.1:8099/api/health/"`.
+`--settings` works the same in PowerShell, cmd, bash and Playwright's `webServer.command`. The partner's `playwright.config.ts` can point at it with `cwd: "../Bezaleel-Media-Backend"` and `url: "http://127.0.0.1:8099/api/health/"`.
 
 ## 2. `config/settings_e2e.py`
 
@@ -93,7 +93,7 @@ Refuses unless `E2E_MODE`. It creates or updates these, all using the `E2E_PASSW
 
 The `.test` TLD can never be real. These accounts never exist in production, because the command is the only thing that creates them and it's guarded.
 
-## 5. pytest suite (`cms/apps/*/tests/`)
+## 5. pytest suite (`Bezaleel-Media-Backend/apps/*/tests/`)
 
 `pyproject.toml`:
 ```toml
@@ -103,7 +103,7 @@ python_files = ["test_*.py"]
 addopts = "-q --strict-markers"
 ```
 
-Shared fixtures in `cms/conftest.py`: `api_client`, `editor`, `publisher`, `administrator` (users in the right groups after `call_command("setup_roles")`), `auth(client, user)` (sets the Bearer header via `RefreshToken.for_user`), and small factories for `MediaAsset` (a 10×10 PNG generated with Pillow in memory), Service and Project.
+Shared fixtures in `Bezaleel-Media-Backend/conftest.py`: `api_client`, `editor`, `publisher`, `administrator` (users in the right groups after `call_command("setup_roles")`), `auth(client, user)` (sets the Bearer header via `RefreshToken.for_user`), and small factories for `MediaAsset` (a 10×10 PNG generated with Pillow in memory), Service and Project.
 
 Minimum tests (each maps to something judges probe):
 
@@ -144,12 +144,12 @@ ignore = ["DJ001"]
 set -e
 root="$(git rev-parse --show-toplevel)"
 
-if [ -x "$root/cms/.venv/Scripts/python.exe" ]; then PY="$root/cms/.venv/Scripts/python.exe"
-elif [ -x "$root/cms/.venv/bin/python" ]; then PY="$root/cms/.venv/bin/python"
+if [ -x "$root/Bezaleel-Media-Backend/.venv/Scripts/python.exe" ]; then PY="$root/Bezaleel-Media-Backend/.venv/Scripts/python.exe"
+elif [ -x "$root/Bezaleel-Media-Backend/.venv/bin/python" ]; then PY="$root/Bezaleel-Media-Backend/.venv/bin/python"
 else PY=python; fi
 
 echo "== Backend gate =="
-cd "$root/cms"
+cd "$root/Bezaleel-Media-Backend"
 "$PY" -m ruff check .
 "$PY" -m ruff format --check .
 "$PY" manage.py makemigrations --check --dry-run --settings=config.settings_e2e
