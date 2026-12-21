@@ -1,0 +1,149 @@
+{
+  "slug": "live-streaming",
+  "title": "Live streaming",
+  "summary": "Multi-camera broadcasts for conferences, launches and services.",
+  "cover": "@photo:broadcast",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Multi-camera broadcasts to YouTube, Facebook, your website or a private link. We bring the cameras, the vision mixer, the graphics and two separate internet lines, so a dropped connection never ends your stream.</p><p>A rehearsal the day before is part of every booking, not an extra.</p>"
+    },
+    {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:sport"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Two to six cameras with a live vision mixer</li><li>Lower thirds, slides and remote guests</li><li>Bonded 4G plus fibre backup</li><li>Stream to several platforms at once</li><li>Full recording delivered the next day</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "If the venue Wi-Fi is the plan, there is no plan.",
+        "attribution": "Broadcast lead, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "founders-summit-accra",
+      "title": "Founders Summit Accra",
+      "client": {
+        "name": "Asante Founders Network",
+        "logo": null
+      },
+      "client_name": "Asante Founders Network",
+      "services": [
+        {
+          "slug": "corporate-production",
+          "title": "Corporate production"
+        },
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:conference",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "easter-service-streamed",
+      "title": "Easter service, streamed",
+      "client": {
+        "name": "Nkabom Choir",
+        "logo": null
+      },
+      "client_name": "Nkabom Choir",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2025,
+      "location": "Tema",
+      "cover": "@photo:choir",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Three cameras, one stream, not a single drop all night. Our audience abroad felt like they were in the front row.",
+      "author_name": "Esi Mensah",
+      "author_role": "Festival Director",
+      "company": "Harmattan Arts Festival",
+      "photo": null,
+      "project_slug": "harmattan-nights-live",
+      "is_demo": true
+    },
+    {
+      "quote": "They filmed our product launch like a feature film. The edit was back in four days, and our team still shares it.",
+      "author_name": "Kwabena Owusu",
+      "author_role": "Head of Communications",
+      "company": "Owusu and Partners",
+      "photo": "@photo:suit",
+      "project_slug": "founders-summit-accra",
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Live streaming",
+    "description": "Multi-camera broadcasts for conferences, launches and services.",
+    "share_image": null
+  }
+}
