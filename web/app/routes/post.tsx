@@ -38,7 +38,7 @@ export default function Post({ loaderData }: Route.ComponentProps) {
         sub={
           <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[13px] tracking-wide">
             <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-            {post.author_name ? <span>{post.author_name}</span> : null}
+            {post.author_name || post.author ? <span>{post.author_name || post.author}</span> : null}
             {post.reading_minutes ? <span>{readingTime(post.reading_minutes)}</span> : null}
             {post.is_demo ? <DemoTag dark /> : null}
           </span>

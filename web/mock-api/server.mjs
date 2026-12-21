@@ -8,6 +8,7 @@ import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { livePosts } from "./areas/content.mjs";
 import { AREAS } from "./areas/index.mjs";
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
@@ -315,6 +316,14 @@ const server = createServer(async (req, res) => {
   try {
     const name = fixtureName(path, url.searchParams);
     let body = name ? await readFixture(name) : undefined;
+    // Posts published from the dashboard join the journal's fixtures.
+    const posted = path.startsWith("/posts/") ? livePosts() : [];
+    if (path === "/posts/" && Array.isArray(body)) {
+      const cards = posted.map((p) => Object.fromEntries(Object.entries(p).filter(([k]) => k !== "body" && k !== "seo")));
+      body = [...cards, ...body].sort((a, b) => b.published_at.localeCompare(a.published_at));
+    } else if (body === undefined && path.startsWith("/posts/")) {
+      body = posted.find((p) => path === `/posts/${p.slug}/`);
+    }
     if (body === undefined) return send(res, 404, { detail: "Not found." });
     body = withPhotos(body, {
       photos: (await readFixture("_photos.json")) ?? {},

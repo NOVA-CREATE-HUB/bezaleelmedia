@@ -23,6 +23,7 @@ const CONTENT = [
   { path: "/dashboard/projects/", label: "Project" },
   { path: "/dashboard/services/", label: "Service" },
   { path: "/dashboard/pages/", label: "Page" },
+  { path: "/dashboard/posts/", label: "Post" },
   { path: "/dashboard/testimonials/", label: "Testimonial" },
 ] as const;
 

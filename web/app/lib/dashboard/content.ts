@@ -9,7 +9,7 @@
  * description, share_image}. Safe for the browser: no server code here.
  */
 
-export const CONTENT_TYPES = ["projects", "services", "pages", "testimonials", "clients"] as const;
+export const CONTENT_TYPES = ["projects", "services", "pages", "posts", "testimonials", "clients"] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
 export function isContentType(value: unknown): value is ContentType {
@@ -255,6 +255,87 @@ export const TYPES: Record<ContentType, TypeDef> = {
         title: "Menus",
         side: true,
         fields: [{ kind: "checkbox", name: "show_in_menus", label: "Can be added to menus" }],
+      },
+    ],
+  },
+  posts: {
+    type: "posts",
+    noun: "post",
+    label: "Post",
+    plural: "Journal posts",
+    workflow: true,
+    preview: true,
+    seo: true,
+    intro: "Stories, tips and studio news for the journal. Drafts stay private until a Publisher puts them live.",
+    empty: "No journal posts yet: write the first story from the studio.",
+    nameField: "title",
+    groups: [
+      {
+        title: "About the post",
+        fields: [
+          { kind: "text", name: "title", label: "Title", max: 160 },
+          SLUG,
+          {
+            kind: "textarea",
+            name: "excerpt",
+            label: "Excerpt",
+            max: 300,
+            rows: 3,
+            hint: "One or two sentences for the journal list and the top of the post. Needed before it can go live.",
+          },
+          {
+            kind: "select",
+            name: "category",
+            label: "Category",
+            options: [
+              ["news", "Studio news"],
+              ["behind_the_scenes", "Behind the scenes"],
+              ["guides", "Guides and tips"],
+              ["case_study", "Case study"],
+            ],
+          },
+          {
+            kind: "text",
+            name: "tags",
+            label: "Tags",
+            max: 200,
+            placeholder: "weddings, kente, lighting",
+            hint: "Separate tags with commas.",
+          },
+        ],
+      },
+      { title: "Article", fields: [{ ...BODY, hint: `${BODY.hint} Needed before it can go live.` }] },
+      {
+        title: "Cover",
+        side: true,
+        fields: [{ kind: "image", name: "cover", label: "Cover image", hint: "Needed before it can go live, with alt text." }],
+      },
+      {
+        title: "Byline",
+        side: true,
+        fields: [
+          {
+            kind: "text",
+            name: "author_name",
+            label: "Shown as written by",
+            max: 120,
+            hint: "Optional. Left empty, the name of the person who created the post is shown.",
+          },
+        ],
+      },
+      {
+        title: "Services",
+        side: true,
+        fields: [
+          {
+            kind: "multi",
+            name: "services",
+            label: "Related services",
+            source: "services",
+            hint: "Optional. The post links to these services.",
+            empty: "No services yet. Add one under Services first.",
+          },
+        ],
       },
     ],
   },

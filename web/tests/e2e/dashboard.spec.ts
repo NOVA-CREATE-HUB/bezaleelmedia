@@ -12,7 +12,7 @@ import {
 /*
  * The studio dashboard: each role's overview, the guard that keeps people on
  * their own, the session renewing itself, and the account page. Numbers come
- * from the mock API's dashboard lists (mock-api/server.mjs, CONTENT).
+ * from the mock API's dashboard lists (mock-api/areas/content.mjs).
  */
 
 async function signInAs(page: Page, email: string, desk: RegExp) {
@@ -27,9 +27,9 @@ test("an Editor's overview starts from their drafts", async ({ page }) => {
   const errors = trackPageErrors(page);
   await signInAs(page, "editor@e2e.test", /\/dashboard\/editor$/);
 
-  await expect(stat(page, "Drafts")).toHaveText("2");
-  await expect(stat(page, "In review")).toHaveText("3");
-  await expect(stat(page, "Published")).toHaveText("3");
+  await expect(stat(page, "Drafts")).toHaveText("3");
+  await expect(stat(page, "In review")).toHaveText("4");
+  await expect(stat(page, "Published")).toHaveText("6");
   await expect(stat(page, "Images without alt text")).toHaveText("2");
 
   const drafts = page.getByRole("region", { name: "Drafts to finish" });

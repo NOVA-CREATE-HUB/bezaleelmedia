@@ -55,6 +55,7 @@ const rowSchema = z
     path: z.string().optional(),
     quote: z.string().optional(),
     summary: z.string().nullable().optional(),
+    excerpt: z.string().nullable().optional(),
     sector: z.string().optional(),
     cover_image: z.object({ renditions }).nullable().optional(),
     logo_image: z.object({ renditions }).nullable().optional(),
@@ -94,6 +95,10 @@ function detailOf(def: TypeDef, row: Row): string {
     return quote.length > 90 ? `"${quote.slice(0, 88).trimEnd()}…"` : quote ? `"${quote}"` : "";
   }
   if (def.type === "clients") return row.sector ?? "";
+  if (def.type === "posts") {
+    const excerpt = (row.excerpt ?? "").trim();
+    return excerpt.length > 90 ? `${excerpt.slice(0, 88).trimEnd()}…` : excerpt;
+  }
   return "";
 }
 
@@ -365,7 +370,7 @@ export function previewAddress(body: unknown): string | null {
 
 /* ---------- The review queue ---------- */
 
-const REVIEWABLE: ContentType[] = ["projects", "services", "pages", "testimonials"];
+const REVIEWABLE: ContentType[] = ["projects", "services", "pages", "posts", "testimonials"];
 
 export type ReviewRow = ContentRow & { type: ContentType; typeLabel: string; at: string };
 

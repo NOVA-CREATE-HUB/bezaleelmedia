@@ -139,6 +139,8 @@ export const postCardSchema = z.object({
   cover: imageSchema.nullable(),
   published_at: z.string(),
   author_name: text,
+  // The backend's card names the byline `author`; the mock uses author_name.
+  author: text,
   reading_minutes: z.number().nullable().optional(),
   is_demo: z.boolean(),
 });

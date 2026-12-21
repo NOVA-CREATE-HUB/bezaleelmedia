@@ -117,6 +117,15 @@ export function IconPage() {
   );
 }
 
+export function IconJournal() {
+  return (
+    <Svg>
+      <path d="M4.5 5.5c2.6-1 5.1-.8 7.5 1v13c-2.4-1.8-4.9-2-7.5-1z" />
+      <path d="M19.5 5.5c-2.6-1-5.1-.8-7.5 1v13c2.4-1.8 4.9-2 7.5-1z" />
+    </Svg>
+  );
+}
+
 export function IconQuote() {
   return (
     <Svg>

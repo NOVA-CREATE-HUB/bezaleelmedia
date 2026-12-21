@@ -87,19 +87,19 @@ test("a Publisher publishes and sends back from the review queue", async ({ page
   await openDashboardMenu(page);
   await page.getByRole("navigation", { name: "Dashboard" }).getByRole("link", { name: "Review queue" }).click();
   await expect(page).toHaveURL(/\/dashboard\/review$/);
-  await expect(page.getByRole("heading", { name: "3 items waiting" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "4 items waiting" })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await expectAccessible(page);
 
   await page.getByRole("button", { name: "Publish Accra Fashion Week Livestream" }).click();
   await expect(page.getByRole("status")).toHaveText("Published “Accra Fashion Week Livestream”. It is live on the website now.");
-  await expect(page.getByRole("heading", { name: "2 items waiting" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "3 items waiting" })).toBeVisible();
 
   await page.getByRole("button", { name: "Send back Live Streaming" }).click();
   await page.getByLabel("What needs changing?").fill("Add the camera list, please.");
   await page.getByRole("button", { name: "Send back to draft (Live Streaming)" }).click();
   await expect(page.getByRole("status")).toHaveText("Sent “Live Streaming” back as a draft.");
-  await expect(page.getByRole("heading", { name: "1 item waiting" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "2 items waiting" })).toBeVisible();
   errors.expectClean();
 });
 

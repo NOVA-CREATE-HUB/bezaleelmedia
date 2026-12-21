@@ -196,7 +196,7 @@ export default function Review({ loaderData, actionData }: Route.ComponentProps)
 
       <p className="text-sm text-fg-2">
         Looking for something else?{" "}
-        {(["projects", "services", "pages", "testimonials"] as const).map((t, i, all) => (
+        {(["projects", "services", "pages", "posts", "testimonials"] as const).map((t, i, all) => (
           <span key={t}>
             <Link to={`/dashboard/content/${t}?status=in_review`} className="underline underline-offset-4">
               {TYPES[t].plural}

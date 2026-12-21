@@ -5,11 +5,12 @@ import type { Route } from "./+types/preview";
 import { Blocks } from "~/components/page/Blocks";
 import { PageHero } from "~/components/page/PageHero";
 import { apiUrl } from "~/lib/api/client.server";
-import { cmsPageSchema, homeSchema, projectDetailSchema, serviceDetailSchema } from "~/lib/api/schemas";
+import { cmsPageSchema, homeSchema, postDetailSchema, projectDetailSchema, serviceDetailSchema } from "~/lib/api/schemas";
 import { env } from "~/lib/env.server";
 import { siteFromMatches } from "~/lib/root-data";
 
 import Home from "./home";
+import Post from "./post";
 import Project from "./project";
 import Service from "./service";
 
@@ -23,7 +24,7 @@ import Service from "./service";
 
 export const handle = { navTone: "dark" };
 
-const KNOWN = ["portfolio.project", "services.service", "pages.page", "common.homepage"] as const;
+const KNOWN = ["portfolio.project", "services.service", "pages.page", "blog.post", "common.homepage"] as const;
 type Known = (typeof KNOWN)[number];
 
 const previewMeta = z.object({ preview: z.object({ status: z.string().optional() }).optional() }).passthrough();
@@ -32,12 +33,13 @@ const previewMeta = z.object({ preview: z.object({ status: z.string().optional()
  * React Router hands a route's component its data from the route that is
  * showing, so the public views below read the preview's own loader data.
  * That data therefore uses their names: `project`, `service` and `others`,
- * `home`.
+ * `post` and `more`, `home`.
  */
 type Loaded =
   | { kind: "portfolio.project"; status: string; title: string; project: z.infer<typeof projectDetailSchema> }
   | { kind: "services.service"; status: string; title: string; service: z.infer<typeof serviceDetailSchema>; others: [] }
   | { kind: "pages.page"; status: string; title: string; page: z.infer<typeof cmsPageSchema> }
+  | { kind: "blog.post"; status: string; title: string; post: z.infer<typeof postDetailSchema>; more: [] }
   | { kind: "common.homepage"; status: string; title: string; home: z.infer<typeof homeSchema> }
   | { kind: "problem"; status: string; title: string; message: string };
 
@@ -92,6 +94,13 @@ export async function loader({ request }: Route.LoaderArgs) {
     if (!parsed.success) return fail(parsed.error);
     return data<Loaded>({ kind, status, title: parsed.data.title, page: parsed.data }, { headers });
   }
+  if (kind === "blog.post") {
+    // A draft has no publishing date yet: the preview shows today's.
+    const parsed = postDetailSchema.extend({ published_at: z.string().nullable() }).safeParse(body);
+    if (!parsed.success) return fail(parsed.error);
+    const post = { ...parsed.data, published_at: parsed.data.published_at ?? new Date().toISOString() };
+    return data<Loaded>({ kind, status, title: post.title, post, more: [] }, { headers });
+  }
   const parsed = homeSchema.safeParse(body);
   if (!parsed.success) return fail(parsed.error);
   return data<Loaded>({ kind, status, title: "Homepage", home: parsed.data }, { headers });
@@ -119,7 +128,7 @@ function Banner({ status }: { status: string }) {
 
 // The public views read their data from the preview's loader (see Loaded).
 type Props<T> = T extends (props: infer P) => unknown ? P : never;
-const fromRoute = {} as Props<typeof Project> & Props<typeof Service> & Props<typeof Home>;
+const fromRoute = {} as Props<typeof Project> & Props<typeof Service> & Props<typeof Post> & Props<typeof Home>;
 
 export default function Preview({ loaderData }: Route.ComponentProps) {
   const loaded = loaderData as Loaded;
@@ -136,6 +145,8 @@ export default function Preview({ loaderData }: Route.ComponentProps) {
     page = <Project {...fromRoute} />;
   } else if (loaded.kind === "services.service") {
     page = <Service {...fromRoute} />;
+  } else if (loaded.kind === "blog.post") {
+    page = <Post {...fromRoute} />;
   } else if (loaded.kind === "common.homepage") {
     page = <Home {...fromRoute} />;
   } else {
