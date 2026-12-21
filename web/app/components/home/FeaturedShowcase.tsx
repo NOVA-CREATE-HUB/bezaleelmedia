@@ -61,7 +61,6 @@ export function FeaturedShowcase({
               {kind ? <span className="feat-kind">{kind}</span> : null}
               <span className="feat-cta">View the story</span>
             </span>
-            {project.is_demo ? <span className="demo-tag">Demo</span> : null}
           </Link>
 
           <span className="feat-phone" aria-hidden="true">

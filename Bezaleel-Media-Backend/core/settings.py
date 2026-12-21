@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.clients",
     "apps.portfolio",
     "apps.pages",
+    "apps.enquiries",
 ]
 
 MIDDLEWARE = [
@@ -147,6 +148,8 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.StandardPagination",
     "PAGE_SIZE": 12,
     "EXCEPTION_HANDLER": "apps.common.exceptions.handler",
+    # JSON only; frees ?format= for the enquiry export (csv / xlsx).
+    "URL_FORMAT_OVERRIDE": None,
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.SearchFilter",
@@ -180,6 +183,12 @@ SPECTACULAR_SETTINGS = {
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_PERMISSIONS": ["rest_framework.permissions.AllowAny"],
     "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "PublishStatusEnum": "apps.common.models.Publishable.Status",
+        "MediaKindEnum": "apps.media_library.models.MediaAsset.Kind",
+        "EnquiryKindEnum": "apps.enquiries.models.Enquiry.Kind",
+        "EnquiryStatusEnum": "apps.enquiries.models.Enquiry.Status",
+    },
 }
 
 # Email (Django 6.1+ MAILERS; EMAIL_BACKEND is deprecated). Console backend locally;
@@ -190,6 +199,8 @@ MAILERS = {
     }
 }
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@localhost")
+# Fallback staff recipients for new enquiries (site settings take precedence).
+ENQUIRY_NOTIFY_EMAILS = env.list("ENQUIRY_NOTIFY_EMAILS", default=[])
 
 # Production hardening
 if not DEBUG:
