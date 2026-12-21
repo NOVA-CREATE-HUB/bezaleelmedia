@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "apps.pages",
     "apps.enquiries",
     "apps.customers",
+    "apps.analytics",
 ]
 
 MIDDLEWARE = [
@@ -189,6 +190,8 @@ SPECTACULAR_SETTINGS = {
         "MediaKindEnum": "apps.media_library.models.MediaAsset.Kind",
         "EnquiryKindEnum": "apps.enquiries.models.Enquiry.Kind",
         "EnquiryStatusEnum": "apps.enquiries.models.Enquiry.Status",
+        "TrafficChannelEnum": "apps.analytics.models.Channel",
+        "DeviceClassEnum": "apps.analytics.models.Device",
     },
 }
 
