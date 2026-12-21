@@ -81,11 +81,22 @@ async function readJson(req) {
 }
 
 async function auth(req, res, path) {
-  if (req.method === "POST" && path === "/dashboard/auth/login/") {
+  // Like the real backend: the staff login refuses client accounts with a
+  // 403, and clients sign in at the portal's own login.
+  const isLogin = path === "/dashboard/auth/login/" || path === "/account/auth/login/";
+  if (req.method === "POST" && isLogin) {
     const { email, password } = await readJson(req);
     const user = USERS.find((u) => u.email === String(email ?? "").trim().toLowerCase());
     if (!user || password !== PASSWORD) {
       return send(res, 400, { non_field_errors: ["Email or password is incorrect."] });
+    }
+    const staffDoor = path.startsWith("/dashboard/");
+    if (staffDoor !== (user.role !== "customer")) {
+      return send(res, 403, {
+        detail: staffDoor
+          ? "This account doesn't have dashboard access. Customers sign in on the website."
+          : "Staff sign in to the dashboard.",
+      });
     }
     return send(res, 200, { access: token("access", user), refresh: token("refresh", user), user });
   }
@@ -110,7 +121,7 @@ const server = createServer(async (req, res) => {
   const url = new URL(req.url ?? "/", `http://localhost:${PORT}`);
   const path = url.pathname.replace(/^\/api\/v1/, "");
 
-  if (path.startsWith("/dashboard/")) {
+  if (path.startsWith("/dashboard/") || path.startsWith("/account/")) {
     if ((await auth(req, res, path)) === false) send(res, 404, { detail: "Not found." });
     return;
   }

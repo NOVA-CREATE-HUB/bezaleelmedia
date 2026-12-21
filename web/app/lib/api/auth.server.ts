@@ -7,11 +7,18 @@ import { env } from "~/lib/env.server";
 import { apiUrl } from "./client.server";
 
 /*
- * Sign-in calls (dashboard-api.md §2). Staff and clients share one login
- * endpoint; the role in the reply decides where they go (portal plan M5C.2).
+ * Sign-in calls (dashboard-api.md §2). One sign-in form for everyone: staff
+ * first, then clients; the role in the reply decides where they go.
  */
 
-const LOGIN = "/dashboard/auth/login/";
+/*
+ * The backend's staff login refuses client accounts with a 403 ("Customers
+ * sign in on the website"), so a 403 there means "try the client login". The
+ * client endpoint is in the portal plan (M5C) but not built yet; its path is
+ * set here so it is one line to change when it lands.
+ */
+const STAFF_LOGIN = "/dashboard/auth/login/";
+const CUSTOMER_LOGIN = "/account/auth/login/";
 const LOGOUT = "/dashboard/auth/logout/";
 
 const loginReplySchema = z.object({
@@ -44,9 +51,17 @@ function firstMessage(body: unknown): string | null {
 }
 
 export async function login(email: string, password: string): Promise<LoginResult> {
+  const staff = await attempt(STAFF_LOGIN, email, password);
+  if (staff !== "not-staff") return staff;
+  const client = await attempt(CUSTOMER_LOGIN, email, password);
+  if (client === "not-staff") return { ok: false, message: UNREACHABLE };
+  return client;
+}
+
+async function attempt(path: string, email: string, password: string): Promise<LoginResult | "not-staff"> {
   let response: Response;
   try {
-    response = await fetch(apiUrl(LOGIN), {
+    response = await fetch(apiUrl(path), {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
@@ -61,6 +76,11 @@ export async function login(email: string, password: string): Promise<LoginResul
 
   if (response.status === 429) {
     return { ok: false, message: firstMessage(body) ?? "Too many sign-in attempts. Please wait a minute and try again." };
+  }
+  // Right password, but a client account at the staff door.
+  if (response.status === 403 && path === STAFF_LOGIN) return "not-staff";
+  if (response.status === 404 && path === CUSTOMER_LOGIN) {
+    return { ok: false, message: "Client accounts aren't open yet. Please contact the Bezaleel team about your booking." };
   }
   if (response.status === 400 || response.status === 401) {
     return { ok: false, message: firstMessage(body) ?? "Email or password is incorrect." };
