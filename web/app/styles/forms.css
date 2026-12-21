@@ -904,6 +904,166 @@
       transition: none;
     }
   }
+  /* ---------- Home: "In their words" testimonial showcase ---------- */
+  .quote-count {
+    margin-right: 8px;
+    font: 400 13px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    color: var(--color-fg-2);
+  }
+  .quote-stage {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(
+        120% 90% at 100% 0%,
+        rgb(197 244 94 / 0.08),
+        transparent 55%
+      ),
+      linear-gradient(160deg, var(--color-forest), var(--color-ink) 70%);
+    color: #fff;
+    box-shadow: 0 30px 60px -30px rgb(10 17 12 / 0.45);
+  }
+  .quote-slide {
+    display: grid;
+    gap: clamp(24px, 3.4vw, 56px);
+    padding: clamp(20px, 2.8vw, 40px);
+    animation: story-in 0.7s var(--ease-soft);
+  }
+  .quote-portrait {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: calc(var(--radius-card) - 8px);
+    background: linear-gradient(140deg, #2a4a31, var(--color-forest));
+  }
+  .quote-monogram {
+    font: 500 clamp(72px, 9vw, 140px) / 1 var(--font-editorial);
+    color: var(--color-lime);
+    letter-spacing: -0.02em;
+  }
+  .quote-company {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 2;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: rgb(10 17 12 / 0.6);
+    backdrop-filter: blur(8px);
+    font: 400 12px/1.2 var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+  .quote-body {
+    display: grid;
+    align-content: center;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .quote-mark {
+    height: 0.5em;
+    font: 500 clamp(96px, 10vw, 160px) / 0.8 var(--font-editorial);
+    color: var(--color-lime);
+  }
+  .quote-text,
+  .quote-text p {
+    font: 500 clamp(22px, 2.6vw, 40px) / 1.18 var(--font-sans);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .quote-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding-top: clamp(16px, 2vw, 24px);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .quote-foot {
+    display: grid;
+    gap: 18px;
+    padding: 0 clamp(20px, 2.8vw, 40px) clamp(20px, 2.8vw, 32px);
+  }
+  .quote-progress {
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.12);
+  }
+  .quote-progress-bar {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
+    background: var(--color-lime);
+  }
+  .quote-progress-bar[data-moving] {
+    animation: quote-progress linear forwards;
+  }
+  .quote-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .quote-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    color: var(--color-d-fg-2);
+    font-size: 14px;
+    opacity: 0.75;
+    transition:
+      opacity 0.2s,
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .quote-person:hover,
+  .quote-person:focus-visible {
+    opacity: 1;
+  }
+  .quote-person[aria-current] {
+    opacity: 1;
+    border-color: var(--color-lime);
+    background: rgb(197 244 94 / 0.1);
+    color: #fff;
+  }
+  .quote-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-forest);
+    color: var(--color-lime);
+    font: 600 12px/1 var(--font-mono);
+  }
+  @media (min-width: 768px) {
+    .quote-slide {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .quote-portrait {
+      aspect-ratio: 4 / 5;
+    }
+  }
+  @keyframes quote-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quote-slide {
+      animation: none;
+    }
+  }
   .post-row {
     display: grid;
     gap: 14px;
