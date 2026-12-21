@@ -18,6 +18,11 @@
       "value": "<p>Portraits, events and campaigns shot with an editorial eye and edited by the same person who took them. We light for skin first, so every complexion reads true, from a studio headshot to a midday durbar.</p><p>You get a private gallery within 48 hours for events and a final, retouched selection within a week.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:fashion"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

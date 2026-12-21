@@ -33,7 +33,9 @@
   "gallery": [
     "@photo:produce"
   ],
-  "videos": [],
+  "videos": [
+    "@video:city"
+  ],
   "credits": [
     {
       "role": "Producer",

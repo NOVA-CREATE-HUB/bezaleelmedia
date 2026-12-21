@@ -18,6 +18,11 @@
       "value": "<p>Weddings, funerals, festivals, conferences and ceremonies, covered from the first guest to the last dance. We arrive early, learn the order of service, and stay out of the way of the moment while still getting it.</p><p>Same-day highlight edits are available for most events.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:wedding"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

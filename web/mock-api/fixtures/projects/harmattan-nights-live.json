@@ -59,6 +59,7 @@
     "@photo:gimbal"
   ],
   "videos": [
+    "@video:concert",
     {
       "id": 101,
       "title": "Harmattan Nights, live from the stage (demo film)",

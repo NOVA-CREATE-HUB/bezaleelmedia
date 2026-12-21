@@ -14,6 +14,11 @@
       "value": "<p>We spent six days in Makola market and came back with forty hours of footage. The finished documentary runs nine minutes. This is how it got there, and what it cost to leave out.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:market"
+    },
+    {
       "id": "c2",
       "type": "image",
       "value": {

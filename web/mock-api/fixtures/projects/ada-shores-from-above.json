@@ -41,6 +41,7 @@
     "@photo:gimbal"
   ],
   "videos": [
+    "@video:aerial",
     {
       "id": 105,
       "title": "Ada Shores from above (demo film)",

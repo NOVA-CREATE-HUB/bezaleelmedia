@@ -25,5 +25,8 @@
     "embed_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Drone_or_view_of_a_Mudhouse_House_01.webm/Drone_or_view_of_a_Mudhouse_House_01.webm.1080p.vp9.webm",
     "poster": "@photo:aerial",
     "duration_seconds": 13
-  }
+  },
+  "@video:aerial",
+  "@video:city",
+  "@video:choir"
 ]

@@ -52,6 +52,7 @@
     "@photo:gimbal"
   ],
   "videos": [
+    "@video:market",
     {
       "id": 103,
       "title": "A day in Makola (demo film)",

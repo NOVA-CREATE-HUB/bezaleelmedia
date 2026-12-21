@@ -42,7 +42,9 @@
     "@photo:wedding",
     "@photo:festival"
   ],
-  "videos": [],
+  "videos": [
+    "@video:fashion"
+  ],
   "credits": [
     {
       "role": "Lead photographer",

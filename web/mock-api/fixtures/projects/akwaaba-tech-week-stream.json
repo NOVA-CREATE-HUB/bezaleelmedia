@@ -33,7 +33,9 @@
   "gallery": [
     "@photo:tech"
   ],
-  "videos": [],
+  "videos": [
+    "@video:sport"
+  ],
   "credits": [
     {
       "role": "Technical director",

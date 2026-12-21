@@ -48,7 +48,9 @@
     "@photo:market",
     "@photo:wedding"
   ],
-  "videos": [],
+  "videos": [
+    "@video:festival"
+  ],
   "credits": [
     {
       "role": "Lead photographer",

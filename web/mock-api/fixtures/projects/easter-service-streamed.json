@@ -54,6 +54,7 @@
     "@photo:gimbal"
   ],
   "videos": [
+    "@video:choir",
     {
       "id": 108,
       "title": "Easter service, streamed (demo film)",

@@ -18,6 +18,11 @@
       "value": "<p>For public figures, artists and candidates: how you are seen is shaped one image at a time. We plan a visual identity, run portrait and campaign shoots, and produce short films that hold up under scrutiny.</p><p>We work discreetly and sign confidentiality agreements as standard.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:interview"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

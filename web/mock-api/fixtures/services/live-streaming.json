@@ -18,6 +18,11 @@
       "value": "<p>Multi-camera broadcasts to YouTube, Facebook, your website or a private link. We bring the cameras, the vision mixer, the graphics and two separate internet lines, so a dropped connection never ends your stream.</p><p>A rehearsal the day before is part of every booking, not an extra.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:sport"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

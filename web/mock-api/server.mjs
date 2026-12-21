@@ -122,6 +122,7 @@ async function auth(req, res, path) {
  * Photos: any string "@photo:NAME" in a fixture becomes the image object
  * stored under NAME in fixtures/_photos.json (null if there is none yet;
  * inside a list it is dropped), so fixtures never repeat image objects.
+ * "@video:NAME" works the same way from fixtures/_videos.json.
  */
 const PAGE_SIZE = 9;
 const PAGINATED = new Set(["projects", "posts"]);
@@ -136,13 +137,18 @@ async function readFixture(name) {
   }
 }
 
-function withPhotos(value, photos) {
-  if (typeof value === "string" && value.startsWith("@photo:")) return photos[value.slice(7)] ?? null;
+function withPhotos(value, media) {
+  if (typeof value === "string" && value.startsWith("@photo:")) return media.photos[value.slice(7)] ?? null;
+  if (typeof value === "string" && value.startsWith("@video:")) return media.videos[value.slice(7)] ?? null;
   if (Array.isArray(value)) {
-    return value.map((v) => withPhotos(v, photos)).filter((v, i) => !(v === null && typeof value[i] === "string"));
+    return value
+      .map((v) => withPhotos(v, media))
+      .filter((v, i) => !(v === null && typeof value[i] === "string"))
+      // A video block whose clip isn't in the library yet is left out.
+      .filter((v) => !(v && typeof v === "object" && v.type === "video" && v.value === null));
   }
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withPhotos(v, photos)]));
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withPhotos(v, media)]));
   }
   return value;
 }
@@ -229,7 +235,10 @@ const server = createServer(async (req, res) => {
     const name = fixtureName(path, url.searchParams);
     let body = name ? await readFixture(name) : undefined;
     if (body === undefined) return send(res, 404, { detail: "Not found." });
-    body = withPhotos(body, (await readFixture("_photos.json")) ?? {});
+    body = withPhotos(body, {
+      photos: (await readFixture("_photos.json")) ?? {},
+      videos: (await readFixture("_videos.json")) ?? {},
+    });
 
     const list = path.split("/").filter(Boolean);
     if (list.length === 1 && PAGINATED.has(list[0])) {

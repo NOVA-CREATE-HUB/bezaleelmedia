@@ -18,6 +18,11 @@
       "value": "<p>Long-form stories that take weeks, sometimes months. We research before we film, earn trust before we point a camera, and cut with the people in the story in mind.</p><p>We have filmed in markets, farms, hospitals and palaces across all sixteen regions.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:market"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

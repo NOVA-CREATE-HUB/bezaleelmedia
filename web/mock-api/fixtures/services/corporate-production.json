@@ -18,6 +18,11 @@
       "value": "<p>Launch films, leadership interviews, training videos and annual report photography for companies, NGOs and public bodies. We work to your brand guide and your approval chain, and keep to the dates in the quote.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:conference"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

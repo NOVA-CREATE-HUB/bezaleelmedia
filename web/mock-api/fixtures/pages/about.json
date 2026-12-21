@@ -17,6 +17,11 @@
       "value": "<p>Bezaleel was the craftsman trusted to build with skill, understanding and care. We took the name as a standard to work to, not a slogan.</p><p>The studio began with one camera and a wedding in Kumasi. Today we are a team of directors, photographers, editors and broadcast engineers working across Ghana and West Africa, and we still treat every booking like that first one.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:behind"
+    },
+    {
       "id": "a3",
       "type": "image",
       "value": {

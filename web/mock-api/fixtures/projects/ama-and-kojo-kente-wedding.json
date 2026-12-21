@@ -58,6 +58,7 @@
     "@photo:gimbal"
   ],
   "videos": [
+    "@video:wedding",
     {
       "id": 100,
       "title": "Ama and Kojo, a kente wedding (demo film)",

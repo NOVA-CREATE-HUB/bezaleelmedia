@@ -42,7 +42,9 @@
     "@photo:photographer",
     "@photo:suit"
   ],
-  "videos": [],
+  "videos": [
+    "@video:interview"
+  ],
   "credits": [
     {
       "role": "Lead photographer",

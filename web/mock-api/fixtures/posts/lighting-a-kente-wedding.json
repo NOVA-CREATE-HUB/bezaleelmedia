@@ -14,6 +14,11 @@
       "value": "<p>Kente is woven to be seen from across a courtyard. Bright golds, deep greens and that unmistakable red. On camera it can turn on you: the gold clips to white, the red bleeds, and the pattern turns to mush the moment the sun drops behind the canopy.</p><p>Here is how we keep it true at the hour every couple asks for.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:wedding"
+    },
+    {
       "id": "a2",
       "type": "heading",
       "value": {

@@ -18,6 +18,11 @@
       "value": "<p>Every film starts with a page, not a camera. We write a short treatment with you, scout the location, then shoot on cinema cameras with a crew sized to the job: two people for an interview, twelve for a commercial.</p><p>Everything is edited and graded in our Accra suite, so the look you approve on day one is the look you get at delivery.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:behind"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

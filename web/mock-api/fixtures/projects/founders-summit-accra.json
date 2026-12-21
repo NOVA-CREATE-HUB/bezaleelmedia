@@ -55,6 +55,7 @@
     "@photo:suit"
   ],
   "videos": [
+    "@video:conference",
     {
       "id": 102,
       "title": "Founders Summit Accra (demo film)",

@@ -18,6 +18,11 @@
       "value": "<p>Not ready to shoot? We help you plan first. Scripts, budgets, crew, kit and schedules, or a review of the media team you already have. Many clients start here and save money on the production that follows.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:city"
+    },
+    {
       "id": "b3",
       "type": "heading",
       "value": {

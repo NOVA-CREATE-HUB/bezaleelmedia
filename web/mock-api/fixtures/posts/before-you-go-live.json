@@ -14,6 +14,11 @@
       "value": "<p>A recording can be fixed in the edit. A live stream cannot. Everything that goes wrong goes wrong in front of everyone, so we settle five things before any broadcast, whether it is a church service in Tema or a summit streamed to three continents.</p>"
     },
     {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:concert"
+    },
+    {
       "id": "b2",
       "type": "heading",
       "value": {
