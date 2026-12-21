@@ -1,0 +1,11 @@
+Demo photos used on the Bezaleel hackathon site (third-party declaration).
+Every photo here is demonstration content and is labelled "Demo" on the site.
+Renditions made with web/scripts/renditions.py.
+
+videographer-gimbal-*.webp, media/hero/rec-tile-*.webp
+  Videographer with a camera on a gimbal.
+  Supplied by the team. Source and licence: TO CONFIRM (Unsplash/Pexels link).
+
+client-portrait-suit-*.webp
+  Portrait of a man in a navy suit (used as a demo testimonial).
+  Supplied by the team. Source and licence: TO CONFIRM (Unsplash/Pexels link).

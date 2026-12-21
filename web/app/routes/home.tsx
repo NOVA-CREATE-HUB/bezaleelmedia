@@ -3,6 +3,8 @@ import { Fragment, type CSSProperties } from "react";
 import type { Route } from "./+types/home";
 import { FeaturedShowcase } from "~/components/home/FeaturedShowcase";
 import { HangingTiles } from "~/components/home/HangingTiles";
+import { TestimonialFeature } from "~/components/home/TestimonialFeature";
+import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { SmartLink } from "~/components/layout/SmartLink";
 import { apiGet } from "~/lib/api/client.server";
 import { homeSchema } from "~/lib/api/schemas";
@@ -22,7 +24,7 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { hero, headings, featured_services, featured_projects } = loaderData.home;
+  const { hero, headings, featured_services, featured_projects, testimonials } = loaderData.home;
   const words = hero.heading.split(/\s+/);
 
   return (
@@ -77,21 +79,42 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {featured_services.map((service, i) => (
               <li key={service.slug} className={i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : undefined}>
-                <SmartLink
-                  to={`/services/${service.slug}`}
-                  className="card group flex h-full min-h-[clamp(180px,20vw,260px)] flex-col justify-between gap-8 p-[clamp(20px,2.4vw,32px)] transition-colors duration-300 hover:bg-line"
-                >
-                  <span className="eb">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="grid gap-3">
-                    <span className="h3">{service.title}</span>
-                    <span className="text-fg-2">{service.summary}</span>
-                  </span>
-                </SmartLink>
+                {service.cover ? (
+                  // A service with a cover photo shows it full bleed, text over a scrim.
+                  <SmartLink
+                    to={`/services/${service.slug}`}
+                    className="card photo-card group flex h-full min-h-[clamp(320px,42vw,560px)] flex-col justify-between gap-8 p-[clamp(20px,2.4vw,32px)]"
+                  >
+                    <ResponsiveImage
+                      image={service.cover}
+                      sizes="(min-width: 1024px) 460px, (min-width: 640px) 92vw, 100vw"
+                      className="photo-card-img"
+                    />
+                    <span className="eb relative z-10 !text-white/80">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="relative z-10 grid gap-3 text-white">
+                      <span className="h3">{service.title}</span>
+                      <span className="text-white/80">{service.summary}</span>
+                    </span>
+                  </SmartLink>
+                ) : (
+                  <SmartLink
+                    to={`/services/${service.slug}`}
+                    className="card group flex h-full min-h-[clamp(180px,20vw,260px)] flex-col justify-between gap-8 p-[clamp(20px,2.4vw,32px)] transition-colors duration-300 hover:bg-line"
+                  >
+                    <span className="eb">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="grid gap-3">
+                      <span className="h3">{service.title}</span>
+                      <span className="text-fg-2">{service.summary}</span>
+                    </span>
+                  </SmartLink>
+                )}
               </li>
             ))}
           </ul>
         </section>
       ) : null}
+
+      {testimonials[0] ? <TestimonialFeature testimonial={testimonials[0]} heading={headings.testimonials} /> : null}
 
       <section className="w mt-(--gap)" aria-labelledby="booking-heading">
         <div className="hero !min-h-0 rounded-[var(--radius-sheet)] !py-[clamp(64px,9vw,140px)]">
