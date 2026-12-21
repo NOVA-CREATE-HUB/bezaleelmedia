@@ -3,12 +3,16 @@
 from django.urls import include, path
 
 from apps.clients import urls as clients
+from apps.common import urls as common
 from apps.common.preview import PreviewView
 from apps.media_library.urls import dashboard_urlpatterns as media_dashboard
+from apps.pages import urls as pages
 from apps.portfolio import urls as portfolio
 from apps.services import urls as services
 
 public = [
+    *common.public_urlpatterns,
+    *pages.public_urlpatterns,
     *services.public_urlpatterns,
     *portfolio.public_urlpatterns,
     *clients.public_urlpatterns,
@@ -17,7 +21,9 @@ public = [
 
 dashboard = [
     path("", include("apps.authentication.urls")),
+    *common.dashboard_urlpatterns,
     *media_dashboard,
+    *pages.dashboard_urlpatterns,
     *services.dashboard_urlpatterns,
     *portfolio.dashboard_urlpatterns,
     *clients.dashboard_urlpatterns,
