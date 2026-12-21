@@ -4,7 +4,27 @@ import { Form, Link, NavLink, useLocation } from "react-router";
 import { Logo } from "~/components/layout/Logo";
 import { homeFor, ROLE_LABELS, type StaffRole } from "~/lib/auth/roles";
 
-import { IconAccount, IconExternal, IconInbox, IconMenu, IconOverview, IconSignOut } from "./icons";
+import {
+  IconAccount,
+  IconBudget,
+  IconClients,
+  IconCustomers,
+  IconExternal,
+  IconHome,
+  IconImage,
+  IconInbox,
+  IconMenu,
+  IconMenus,
+  IconOverview,
+  IconPage,
+  IconProjects,
+  IconQuote,
+  IconReview,
+  IconServices,
+  IconSettings,
+  IconSignOut,
+  IconVideo,
+} from "./icons";
 
 /*
  * The studio dashboard's frame, after the reference dashboard: a quiet
@@ -12,42 +32,93 @@ import { IconAccount, IconExternal, IconInbox, IconMenu, IconOverview, IconSignO
  * page as an outlined pill), and a grey work area for white cards. Below
  * 1024px the sidebar becomes a top bar with a menu.
  *
- * The links shown are the screens that exist. Each new screen (projects,
- * media, enquiries...) adds one line to `links`, with the permission that
- * opens it.
+ * The links shown are the screens each role can open (see `groups`).
  */
 
 export type ShellViewer = { name: string; email: string; role: StaffRole };
 
-function links(role: ShellViewer["role"]) {
+type NavItem = { to: string; label: string; icon: () => React.JSX.Element; end?: boolean };
+type NavGroup = { label: string | null; items: NavItem[] };
+
+/*
+ * The screens each role can use, in groups. The server still enforces every
+ * rule; this only keeps a role's menu to what it can open. Publishers and
+ * Administrators review and edit the site; only Administrators run settings.
+ */
+function groups(role: ShellViewer["role"]): NavGroup[] {
+  const publisher = role === "publisher" || role === "administrator";
+  const admin = role === "administrator";
+  const site: NavItem[] = [
+    ...(publisher ? [{ to: "/dashboard/home", label: "Homepage", icon: IconHome }] : []),
+    { to: "/dashboard/menus", label: "Menus", icon: IconMenus },
+    ...(publisher ? [{ to: "/dashboard/customers", label: "Customers", icon: IconCustomers }] : []),
+    ...(admin
+      ? [
+          { to: "/dashboard/settings", label: "Settings", icon: IconSettings },
+          { to: "/dashboard/budget-bands", label: "Budget bands", icon: IconBudget },
+        ]
+      : []),
+  ];
   return [
-    { to: homeFor(role), label: "Overview", icon: IconOverview, end: true },
-    // Every staff role handles enquiries; exporting is checked on the page.
-    { to: "/dashboard/enquiries", label: "Enquiries", icon: IconInbox, end: false },
-    { to: "/dashboard/account", label: "Account", icon: IconAccount, end: true },
+    {
+      label: null,
+      items: [
+        { to: homeFor(role), label: "Overview", icon: IconOverview, end: true },
+        { to: "/dashboard/enquiries", label: "Enquiries", icon: IconInbox },
+        ...(publisher ? [{ to: "/dashboard/review", label: "Review queue", icon: IconReview }] : []),
+      ],
+    },
+    {
+      label: "Content",
+      items: [
+        { to: "/dashboard/content/projects", label: "Projects", icon: IconProjects },
+        { to: "/dashboard/content/services", label: "Services", icon: IconServices },
+        { to: "/dashboard/content/pages", label: "Pages", icon: IconPage },
+        { to: "/dashboard/content/testimonials", label: "Testimonials", icon: IconQuote },
+        { to: "/dashboard/content/clients", label: "Clients", icon: IconClients },
+      ],
+    },
+    {
+      label: "Library",
+      items: [
+        { to: "/dashboard/media", label: "Media", icon: IconImage },
+        { to: "/dashboard/videos", label: "Videos", icon: IconVideo },
+      ],
+    },
+    { label: "Site", items: site },
+    { label: null, items: [{ to: "/dashboard/account", label: "Account", icon: IconAccount, end: true }] },
   ];
 }
 
 function NavList({ role }: { role: ShellViewer["role"] }) {
   return (
-    <ul className="dash-nav">
-      {links(role).map(({ to, label, icon: Icon, end }) => (
-        <li key={to}>
-          <NavLink to={to} end={end}>
-            <Icon />
-            <span>{label}</span>
-          </NavLink>
-        </li>
+    <div className="dash-nav-groups">
+      {groups(role).map((group, i) => (
+        <div key={group.label ?? `group-${i}`} className="dash-nav-group">
+          {group.label ? <p className="dash-nav-label">{group.label}</p> : null}
+          <ul className="dash-nav">
+            {group.items.map(({ to, label, icon: Icon, end }) => (
+              <li key={to}>
+                <NavLink to={to} end={end ?? false}>
+                  <Icon />
+                  <span>{label}</span>
+                </NavLink>
+              </li>
+            ))}
+            {i === 0 ? (
+              <li>
+                <a href="/" target="_blank" rel="noopener">
+                  <IconExternal />
+                  <span>
+                    View website<span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </a>
+              </li>
+            ) : null}
+          </ul>
+        </div>
       ))}
-      <li>
-        <a href="/" target="_blank" rel="noopener">
-          <IconExternal />
-          <span>
-            View website<span className="sr-only"> (opens in a new tab)</span>
-          </span>
-        </a>
-      </li>
-    </ul>
+    </div>
   );
 }
 

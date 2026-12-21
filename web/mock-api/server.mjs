@@ -8,6 +8,8 @@ import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { AREAS } from "./areas/index.mjs";
+
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
 
@@ -112,8 +114,15 @@ async function auth(req, res, path) {
   if (req.method === "POST" && path === "/dashboard/auth/logout/") {
     return send(res, 204);
   }
-  // Everything below needs a signed-in member of staff.
   const user = userFromToken((req.headers.authorization ?? "").replace(/^Bearer\s+/i, ""), "access");
+  // The screen areas (areas/*.mjs) answer first and check roles themselves;
+  // the portal's area is the one that serves customers.
+  const url = new URL(req.url ?? "/", "http://mock");
+  const ctx = { req, res, path, url, user, send, readJson, USERS, PASSWORD, token, userFromToken };
+  for (const area of AREAS) {
+    if ((await area(ctx)) !== false) return true;
+  }
+  // Everything below needs a signed-in member of staff.
   if (!user) return send(res, 401, { detail: "Given token not valid for any token type" });
   if (user.role === "customer") return send(res, 403, { detail: "This area is for Bezaleel staff only." });
 

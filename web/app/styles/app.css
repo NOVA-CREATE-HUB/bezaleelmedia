@@ -18,6 +18,12 @@
 @import "./studio.css";
 @import "./forms.css";
 
+/* Dashboard and portal screens, one file per area (each wraps its rules in @layer components). */
+@import "./dash-content.css";
+@import "./dash-media.css";
+@import "./dash-site.css";
+@import "./portal.css";
+
 @theme {
   /* Light surfaces */
   --color-floor: #f5f5f5;
@@ -979,6 +985,9 @@
     display: grid;
     gap: 16px;
     padding: 12px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border-radius: 24px;
     background: var(--color-sheet);
     box-shadow:
@@ -1018,10 +1027,34 @@
     .dash-side .dash-me {
       margin-top: auto;
     }
+    /* The menu scrolls inside the sidebar on short screens; the account stays put. */
+    .dash-side > nav {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0 -6px;
+      padding: 0 6px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .dash-side .dash-nav a {
+      min-height: 40px;
+    }
   }
   .dash-nav {
     display: grid;
     gap: 4px;
+  }
+  .dash-nav-groups {
+    display: grid;
+    gap: 18px;
+  }
+  .dash-nav-label {
+    padding: 0 14px 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-fg-2);
   }
   .dash-nav a,
   .dash-signout {
