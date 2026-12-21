@@ -22,7 +22,7 @@ export function TestimonialFeature({ testimonial, heading }: { testimonial: Test
           </div>
         ) : null}
         <div className="grid gap-[clamp(20px,2.6vw,40px)] pb-2">
-          <blockquote className="editorial text-[clamp(30px,4.2vw,64px)] leading-[1.05] text-balance">
+          <blockquote className="text-[clamp(26px,3.4vw,52px)] leading-[1.12] font-medium tracking-[-0.035em] text-balance">
             <p>“{quote}”</p>
           </blockquote>
           <figcaption className="grid gap-1">
