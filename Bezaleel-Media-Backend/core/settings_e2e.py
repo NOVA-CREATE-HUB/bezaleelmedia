@@ -7,14 +7,14 @@ Never use these settings in production.
 import os
 
 # settings.py requires SECRET_KEY; provide a test-only value before importing it.
-os.environ.setdefault("SECRET_KEY", "e2e-only-not-secret")
+os.environ.setdefault("SECRET_KEY", "e2e-only-not-secret-padded-to-32-plus-bytes")
 
 from .settings import *  # noqa: E402, F403
 from .settings import BASE_DIR, REST_FRAMEWORK, env  # noqa: E402
 
 E2E_MODE = True
 DEBUG = True
-SECRET_KEY = "e2e-only-not-secret"
+SECRET_KEY = "e2e-only-not-secret-padded-to-32-plus-bytes"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
 
 # settings.py enables production hardening when DEBUG is off in the environment;
@@ -43,5 +43,11 @@ E2E_PASSWORD = env("E2E_PASSWORD", default="Bezaleel-e2e-2026!")
 
 REST_FRAMEWORK = {
     **REST_FRAMEWORK,
-    "DEFAULT_THROTTLE_RATES": {"anon": "10000/hour", "enquiries": "1000/hour", "login": "1000/min"},
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "10000/hour",
+        "enquiries": "1000/hour",
+        "login": "1000/min",
+        "account": "1000/hour",
+        "events": "10000/min",
+    },
 }

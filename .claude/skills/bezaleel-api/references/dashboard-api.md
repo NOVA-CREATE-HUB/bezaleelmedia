@@ -22,7 +22,7 @@ The CMS is 25 marks. Judges will log in as different roles and try things, so ev
 
 `setup_roles` creates the groups **Editor**, **Publisher** and **Administrator**. It grants Django model permissions (add/change/view/delete on the content models, per the table) plus the custom `core.*` permissions from `models.md` §1. Each user has exactly one role, and `role` is derived from their group. Superusers are treated as Administrator.
 
-## 2. Auth (`apps/accounts`)
+## 2. Auth (`apps/authentication`)
 
 | Method | Path | Notes |
 |---|---|---|
@@ -47,7 +47,7 @@ SIMPLE_JWT = {
 
 Deactivated users (`is_active=False`) can't log in, and their existing tokens fail. SimpleJWT checks `is_active` on each request by default.
 
-## 3. Permission classes (`apps/core/permissions.py`)
+## 3. Permission classes (`apps/common/permissions.py`)
 
 ```python
 class StaffModelPermissions(permissions.DjangoModelPermissions):

@@ -19,7 +19,7 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])   # only for the fallback Django admin
 E2E_MODE = False
 
-AUTH_USER_MODEL = "accounts.User"          # create before the first migrate
+AUTH_USER_MODEL = "authentication.User"          # create before the first migrate
 TIME_ZONE = "Africa/Accra"
 USE_TZ = True
 LANGUAGE_CODE = "en-gb"
@@ -43,19 +43,19 @@ ADMIN_URL = env("ADMIN_URL", default="django-admin/")
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework_simplejwt.authentication.JWTAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "DEFAULT_PAGINATION_CLASS": "apps.core.pagination.StandardPagination",   # page_size 12, max 50
+    "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.StandardPagination",   # page_size 12, max 50
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend",
                                 "rest_framework.filters.SearchFilter",
                                 "rest_framework.filters.OrderingFilter"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "DEFAULT_THROTTLE_CLASSES": ["apps.core.throttling.ClientAnonRateThrottle"],
+    "DEFAULT_THROTTLE_CLASSES": ["apps.common.throttling.ClientAnonRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"anon": "600/hour", "enquiries": "5/hour", "login": "5/min"},
-    "EXCEPTION_HANDLER": "apps.core.exceptions.handler",   # converts IntegrityError/ProtectedError → 400/409 human messages
+    "EXCEPTION_HANDLER": "apps.common.exceptions.handler",   # converts IntegrityError/ProtectedError → 400/409 human messages
 }
 SPECTACULAR_SETTINGS = {"TITLE": "Bezaleel Media API", "VERSION": "1.0.0",
                         "SERVE_INCLUDE_SCHEMA": False, "COMPONENT_SPLIT_REQUEST": True}
 
-EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+MAILERS = {"default": {"BACKEND": env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")}}  # Django 6.1: MAILERS replaces EMAIL_BACKEND
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@localhost")
 
 if not DEBUG:
@@ -76,7 +76,7 @@ Don't install `django-cors-headers` for the API: the browser never calls Django.
 Every request comes from the frontend server's IP, so a plain per-IP throttle would make all visitors share one bucket. The frontend sends `X-Client-IP` + `X-Frontend-Secret`. Trust the IP only when the secret matches.
 
 ```python
-# apps/core/throttling.py
+# apps/common/throttling.py
 import hmac, ipaddress
 from django.conf import settings
 from rest_framework.throttling import AnonRateThrottle, ScopedRateThrottle, SimpleRateThrottle
@@ -176,7 +176,7 @@ python manage.py createcachetable
 python manage.py setup_roles
 python manage.py seed_demo          # idempotent; drop once real content replaces demo
 ```
-Start command: `gunicorn config.wsgi --workers 3 --timeout 60 --access-logfile -`. The 60s timeout leaves room for `process_image` on big photos.
+Start command: `gunicorn core.wsgi --workers 3 --timeout 60 --access-logfile -`. The 60s timeout leaves room for `process_image` on big photos.
 
 Service settings:
 - Root directory `Bezaleel-Media-Backend`
