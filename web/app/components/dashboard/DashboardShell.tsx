@@ -93,7 +93,9 @@ function groups(role: ShellViewer["role"]): NavGroup[] {
 function NavList({ role }: { role: ShellViewer["role"] }) {
   return (
     <div className="dash-nav-groups">
-      {groups(role).map((group, i) => (
+      {groups(role)
+        .filter((group) => group.items.length > 0)
+        .map((group, i) => (
         <div key={group.label ?? `group-${i}`} className="dash-nav-group">
           {group.label ? <p className="dash-nav-label">{group.label}</p> : null}
           <ul className="dash-nav">
