@@ -42,6 +42,9 @@ test("the inbox lists, filters and searches enquiries", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "3 enquiries" })).toBeVisible();
 
   await page.getByRole("link", { name: "Clear" }).click();
+  await expect(page).toHaveURL(/\/dashboard\/enquiries$/);
+  await expect(page.getByRole("heading", { name: "6 enquiries" })).toBeVisible();
+  await expect(page.getByLabel("Status")).toHaveValue("");
   await page.getByLabel("Search").fill("cocoa");
   await page.getByRole("button", { name: "Show" }).click();
   await expect(page.getByRole("heading", { name: "1 enquiry" })).toBeVisible();
