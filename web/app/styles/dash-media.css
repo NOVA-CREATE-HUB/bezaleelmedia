@@ -1,3 +1,321 @@
 /* Styles for the media library, uploads, focal point and videos. */
 @layer components {
+  /* An image without alt text: amber, so it reads as "to do", not as an error. */
+  .status-chip[data-status="missing_alt"] {
+    background: #fff4d6;
+    color: #7a4b00;
+  }
+
+  .media-alt-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    padding: 14px 16px 14px 20px;
+    border-radius: 20px;
+    background: #fff4d6;
+    color: #5c3900;
+    font-weight: 500;
+  }
+
+  /* Filters: search wide, the rest beside it from tablet up. */
+  .media-filters {
+    display: grid;
+    gap: 14px;
+  }
+  .media-filters-check {
+    align-self: end;
+    min-height: 52px;
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .media-filters {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+  @media (min-width: 80rem) {
+    .media-filters {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    }
+    .media-video-filters {
+      grid-template-columns: minmax(0, 2fr) auto auto;
+    }
+  }
+
+  /* Checkbox rows with a label beside the box. */
+  .media-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .media-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-fg);
+  }
+
+  .media-file {
+    height: auto;
+    padding-block: 12px;
+  }
+  .media-file::file-selector-button {
+    margin-right: 14px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-fg);
+    color: var(--color-sheet);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .media-textarea-short {
+    min-height: 88px;
+  }
+  .media-textarea-short[readonly] {
+    color: var(--color-fg-2);
+    background: var(--color-floor);
+  }
+
+  /* Two fields side by side from tablet up. */
+  .media-pair {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 40rem) {
+    .media-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Upload, folded away once the library has files. */
+  .media-upload > summary {
+    list-style: none;
+  }
+  .media-upload > summary::-webkit-details-marker {
+    display: none;
+  }
+  .media-upload-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .media-upload-summary::after {
+    content: "+";
+    margin-left: auto;
+    font: 400 24px/1 var(--font-sans);
+  }
+  .media-upload[open] .media-upload-summary::after {
+    content: "−";
+  }
+  .media-upload-summary:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+
+  /* The library grid: two tiles on a phone, up to six on a large screen. */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+    gap: clamp(10px, 1.2vw, 18px);
+  }
+  @media (min-width: 64rem) {
+    .media-grid {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+  .media-card {
+    display: grid;
+    gap: 10px;
+    height: 100%;
+    padding: 8px 8px 12px;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition:
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+  .media-card:hover {
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
+  }
+  .media-card:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+  .media-card-body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    padding: 0 6px;
+  }
+  .media-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    object-fit: cover;
+    background-color: var(--color-panel);
+    background-size: cover;
+  }
+  .media-thumb-file {
+    display: grid;
+    place-items: center;
+    color: var(--color-fg-2);
+  }
+
+  /* One file: the picture and its details side by side on a laptop. */
+  .media-item-grid {
+    display: grid;
+    gap: clamp(12px, 1.4vw, 20px);
+  }
+  @media (min-width: 64rem) {
+    .media-item-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .media-preview {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    border-radius: 16px;
+    background: var(--color-ink);
+  }
+
+  /* The focal point picker. */
+  .media-focal-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--color-panel);
+  }
+  .media-focal-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    user-select: none;
+  }
+  .media-focal-target {
+    position: absolute;
+    inset: 0;
+    cursor: crosshair;
+  }
+  .media-focal-target:focus-visible {
+    outline: 3px solid var(--color-lime, #c5f45e);
+    outline-offset: -3px;
+  }
+  .media-focal-dot {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 999px;
+    border: 3px solid #fff;
+    background: rgb(10 17 12 / 0.35);
+    box-shadow:
+      0 0 0 2px rgb(10 17 12 / 0.7),
+      0 6px 18px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+    transition:
+      left 0.15s,
+      top 0.15s;
+  }
+  .media-focal-dot[data-unset] {
+    border-style: dashed;
+    opacity: 0.7;
+  }
+  .media-focal-crops {
+    display: grid;
+    grid-template-columns: 0.6fr 1.6fr 1fr;
+    gap: 10px;
+    align-items: end;
+  }
+  .media-focal-crop {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--color-panel);
+  }
+  .media-focal-crop-tall {
+    aspect-ratio: 9 / 16;
+  }
+  .media-focal-crop-wide {
+    aspect-ratio: 16 / 7;
+  }
+  .media-focal-crop-square {
+    aspect-ratio: 1;
+  }
+
+  /* Collections: rename in place. */
+  .media-collection-row {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .media-collection-rename,
+  .media-collection-add {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 18rem;
+  }
+  .media-collection-rename .input,
+  .media-collection-add .field {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  /* Deleting: quiet outline in lists, solid red where it is the point of the panel. */
+  .media-btn-quiet-danger {
+    color: #9b1c12;
+  }
+  .media-btn-delete {
+    background: #b42318;
+    color: #fff;
+  }
+  .media-btn-delete:hover {
+    background: #912018;
+  }
+
+  /* Showreel order. */
+  .media-reel-row {
+    gap: 12px;
+  }
+  .media-reel-move {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Embedded players keep 16:9. */
+  .media-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--color-ink);
+  }
+  .media-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
 }
