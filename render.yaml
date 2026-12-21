@@ -1,0 +1,53 @@
+# Render blueprint for the Bezaleel Media API (Django + Postgres).
+# Secrets marked "sync: false" are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: bezaleel-api
+    runtime: python
+    rootDir: Bezaleel-Media-Backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn core.wsgi --workers 3 --timeout 60 --access-logfile -
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.0"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bezaleel-db
+          property: connectionString
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: FRONTEND_SHARED_SECRET
+        sync: false
+      - key: ADMIN_URL
+        sync: false
+      - key: USE_S3
+        value: "True"
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
+      - key: AWS_S3_ENDPOINT_URL
+        sync: false
+      - key: AWS_S3_CUSTOM_DOMAIN
+        sync: false
+      - key: EMAIL_BACKEND
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: ENQUIRY_NOTIFY_EMAILS
+        sync: false
+
+databases:
+  - name: bezaleel-db
+    plan: free
