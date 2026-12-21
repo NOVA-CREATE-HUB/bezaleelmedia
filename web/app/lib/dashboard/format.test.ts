@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { firstName, greeting, when } from "./format";
+import { firstName, greeting, when, whenAt } from "./format";
 
 const NOW = new Date("2026-12-21T15:30:00Z");
 
@@ -17,6 +17,15 @@ describe("when", () => {
 
   it("is empty for a date it can't read", () => {
     expect(when("not a date", NOW)).toBe("");
+  });
+});
+
+describe("whenAt", () => {
+  it("always gives the time", () => {
+    expect(whenAt("2026-12-21T09:05:00Z", NOW)).toBe("Today, 09:05");
+    expect(whenAt("2026-12-03T10:00:00Z", NOW)).toBe("3 Dec, 10:00");
+    expect(whenAt("2025-11-30T07:15:00Z", NOW)).toBe("30 Nov 2025, 07:15");
+    expect(whenAt("nope", NOW)).toBe("");
   });
 });
 

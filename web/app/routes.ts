@@ -72,12 +72,15 @@ export default [
       route("media/:id", "routes/dashboard/media-item.tsx"),
       route("videos", "routes/dashboard/videos.tsx"),
       route("videos/:id", "routes/dashboard/video.tsx"),
-      // The site itself: homepage, menus, settings, budget bands, customers.
+      // The site itself: homepage, menus, settings, budget bands, customers, staff.
       route("home", "routes/dashboard/home-editor.tsx"),
       route("menus", "routes/dashboard/menus.tsx"),
       route("settings", "routes/dashboard/settings.tsx"),
       route("budget-bands", "routes/dashboard/budget-bands.tsx"),
       route("customers", "routes/dashboard/customers.tsx"),
+      // Administrators only: staff accounts and the activity log.
+      route("users", "routes/dashboard/users.tsx"),
+      route("activity", "routes/dashboard/activity.tsx"),
       route("account", "routes/dashboard/account.tsx"),
       route("*", "routes/dashboard/not-found.tsx"),
     ]),

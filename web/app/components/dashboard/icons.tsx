@@ -220,3 +220,22 @@ export function IconCustomers() {
     </Svg>
   );
 }
+
+export function IconStaff() {
+  return (
+    <Svg>
+      <rect x="4" y="3.5" width="16" height="17" rx="2.5" />
+      <circle cx="12" cy="10" r="2.8" />
+      <path d="M7.5 17c.7-2 2.4-3.2 4.5-3.2s3.8 1.2 4.5 3.2" />
+    </Svg>
+  );
+}
+
+export function IconActivity() {
+  return (
+    <Svg>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </Svg>
+  );
+}
