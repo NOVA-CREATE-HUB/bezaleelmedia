@@ -4,7 +4,7 @@ from django.core.management import CommandError, call_command
 from django.urls import reverse
 
 from apps.blog.models import Post
-from apps.clients.models import Testimonial
+from apps.clients.models import Testimonial as Quote
 from apps.common.models import MenuItem
 from apps.enquiries.models import BudgetRange
 from apps.pages.models import Page
@@ -13,7 +13,7 @@ from apps.services.models import Service
 
 pytestmark = pytest.mark.django_db
 
-MODELS = [Service, Project, Testimonial, Page, Post, MenuItem, BudgetRange]
+MODELS = [Service, Project, Quote, Page, Post, MenuItem, BudgetRange]
 
 
 def counts():
@@ -27,7 +27,7 @@ def test_seed_is_idempotent_and_flagged():
     assert counts() == first
     assert first["Service"] == 8 and first["Project"] == 8
     assert not Project.objects.filter(is_demo=False).exists()
-    assert all("(demo)" in t.author_name for t in Testimonial.objects.all())
+    assert all("(demo)" in t.author_name for t in Quote.objects.all())
     assert set(Project.objects.values_list("status", flat=True)) == {
         "published", "draft", "in_review",
     }  # fmt: skip
