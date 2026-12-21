@@ -63,10 +63,10 @@ export function BookingBand({
           <div className="grid justify-items-start gap-5">
             {text ? <p className="max-w-[36ch] text-[clamp(16px,1.3vw,19px)] leading-normal text-white/80">{text}</p> : null}
             <p className="flex flex-wrap gap-3">
-              <SmartLink to={BOOKING_CTA.href} className="btn btn-lg btn-lime">
+              <SmartLink to={BOOKING_CTA.href} className="btn btn-lg btn-lime" data-track="cta" data-track-location="booking-band">
                 {BOOKING_CTA.label}
               </SmartLink>
-              <SmartLink to="/portfolio" className="btn btn-lg book-band-ghost">
+              <SmartLink to="/portfolio" className="btn btn-lg book-band-ghost" data-track="cta" data-track-location="booking-band">
                 See the work
               </SmartLink>
             </p>

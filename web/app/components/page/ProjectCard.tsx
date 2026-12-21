@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import type { ProjectCard as Project } from "~/lib/api/schemas";
 import { MEDIUMS } from "~/lib/api/schemas";
+import { trackCard } from "~/lib/analytics/events";
 
 export const mediumLabel = (value: string) => MEDIUMS.find((m) => m.value === value)?.label ?? value;
 
@@ -16,6 +17,7 @@ export function ProjectCard({ project, sizes, tall = false }: { project: Project
   return (
     <Link
       to={`/portfolio/${project.slug}`}
+      {...trackCard("project", project.id)}
       className={`card photo-card pcard group ${tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}
     >
       {project.cover ? <ResponsiveImage image={project.cover} sizes={sizes} className="photo-card-img" /> : null}

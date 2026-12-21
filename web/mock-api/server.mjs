@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { AREAS } from "./areas/index.mjs";
+import { AREAS, PUBLIC_AREAS } from "./areas/index.mjs";
 
 const PORT = Number(process.env.MOCK_API_PORT ?? 4010);
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
@@ -308,6 +308,11 @@ const server = createServer(async (req, res) => {
   if (path.startsWith("/dashboard/") || path.startsWith("/account/")) {
     if ((await auth(req, res, path)) === false) send(res, 404, { detail: "Not found." });
     return;
+  }
+  if (path.startsWith("/analytics/") || path.startsWith("/__test/")) {
+    const ctx = { req, res, path, url, send, readJson };
+    for (const area of PUBLIC_AREAS) if ((await area(ctx)) !== false) return;
+    return send(res, 404, { detail: "Not found." });
   }
   if (req.method === "POST" && path === "/enquiries/") return postEnquiry(req, res);
   if (req.method !== "GET") return send(res, 405, { detail: "Method not allowed." });

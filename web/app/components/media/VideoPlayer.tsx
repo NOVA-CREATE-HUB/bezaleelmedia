@@ -23,7 +23,7 @@ export function VideoPlayer({ video, sizes = "(min-width: 1400px) 1300px, 100vw"
     return (
       <div className="vplayer">
         {video.provider === "file" ? (
-          <video src={video.url} controls autoPlay playsInline className="vplayer-media" poster={video.poster?.renditions.at(-1)?.url}>
+          <video data-track-video={video.id} src={video.url} controls autoPlay playsInline className="vplayer-media" poster={video.poster?.renditions.at(-1)?.url}>
             <track kind="captions" />
           </video>
         ) : (
@@ -40,7 +40,7 @@ export function VideoPlayer({ video, sizes = "(min-width: 1400px) 1300px, 100vw"
   }
 
   return (
-    <button type="button" className="vplayer vplayer-cover group" onClick={() => setPlaying(true)}>
+    <button type="button" className="vplayer vplayer-cover group" data-track="video" data-track-video={video.id} onClick={() => setPlaying(true)}>
       {video.poster ? <ResponsiveImage image={{ ...video.poster, alt: "" }} sizes={sizes} priority={priority} className="vplayer-media object-cover" /> : null}
       <span className="vplayer-play" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22">

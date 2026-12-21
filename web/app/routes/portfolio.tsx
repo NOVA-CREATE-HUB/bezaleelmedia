@@ -97,13 +97,16 @@ export default function Portfolio({ loaderData }: Route.ComponentProps) {
             <div className="work-filters-row">
               <p className="eb">Medium</p>
               <div className="seg">
-                <Link to={href(filters, { medium: "" })} aria-current={!filters.medium ? "page" : undefined} preventScrollReset>
+                <Link to={href(filters, { medium: "" })} data-track="filter" data-track-filter="medium" aria-current={!filters.medium ? "page" : undefined} preventScrollReset>
                   All
                 </Link>
                 {MEDIUMS.map((m) => (
                   <Link
                     key={m.value}
                     to={href(filters, { medium: m.value })}
+                    data-track="filter"
+                    data-track-filter="medium"
+                    data-track-value={m.value}
                     aria-current={filters.medium === m.value ? "page" : undefined}
                     preventScrollReset
                   >
@@ -116,7 +119,7 @@ export default function Portfolio({ loaderData }: Route.ComponentProps) {
               <p className="eb">Service</p>
               <ul className="work-chips">
                 <li>
-                  <Link to={href(filters, { service: "" })} aria-current={!filters.service ? "page" : undefined} preventScrollReset>
+                  <Link to={href(filters, { service: "" })} data-track="filter" data-track-filter="service" aria-current={!filters.service ? "page" : undefined} preventScrollReset>
                     Every service
                   </Link>
                 </li>
@@ -124,6 +127,9 @@ export default function Portfolio({ loaderData }: Route.ComponentProps) {
                   <li key={s.slug}>
                     <Link
                       to={href(filters, { service: s.slug })}
+                      data-track="filter"
+                      data-track-filter="service"
+                      data-track-value={s.slug}
                       aria-current={filters.service === s.slug ? "page" : undefined}
                       preventScrollReset
                     >

@@ -10,6 +10,7 @@ import { servicesSchema } from "~/lib/api/schemas";
 import { BOOKING_CTA } from "~/lib/nav";
 import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
+import { trackCard } from "~/lib/analytics/events";
 
 export const handle = { navTone: "dark" };
 
@@ -75,7 +76,7 @@ export default function Services({ loaderData }: Route.ComponentProps) {
         <ol className="svc-list">
           {services.map((service, i) => (
             <li key={service.slug}>
-              <Link to={`/services/${service.slug}`} className="svc-row group">
+              <Link to={`/services/${service.slug}`} className="svc-row group" {...trackCard("service", service.id, i)}>
                 <span className="eb">{String(i + 1).padStart(2, "0")}</span>
                 <span className="svc-row-title">{service.title}</span>
                 <span className="svc-row-text">{service.summary}</span>

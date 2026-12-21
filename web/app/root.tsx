@@ -16,6 +16,9 @@ import { SiteFooter } from "~/components/layout/SiteFooter";
 import { SiteHeader } from "~/components/layout/SiteHeader";
 import { apiGet } from "~/lib/api/client.server";
 import { siteSchema, type Site } from "~/lib/api/schemas";
+import { Tracker } from "~/components/layout/Tracker";
+import { recordPageView } from "~/lib/analytics/collect.server";
+import { isStaff } from "~/lib/auth/roles";
 import { getViewer } from "~/lib/auth/session.server";
 
 /**
@@ -27,6 +30,8 @@ export async function loader({ request }: Route.LoaderArgs) {
   // Only the name and role reach the page, for the header's account link.
   const viewer = await getViewer(request);
   const signedIn = viewer ? { name: viewer.name, role: viewer.role } : null;
+  // Not awaited: the page never waits for analytics.
+  recordPageView(request, viewer);
   try {
     return { site: await apiGet("/site/", siteSchema), viewer: signedIn };
   } catch (error) {
@@ -41,6 +46,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // The dashboard has its own frame (sidebar, top bar), not the public site's.
   const path = useLocation().pathname;
   const dashboard = path === "/dashboard" || path.startsWith("/dashboard/");
+  const staff = root?.viewer ? isStaff(root.viewer.role) : false;
 
   return (
     <html lang="en-GH">
@@ -64,6 +70,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               {children}
             </main>
             <SiteFooter site={site} />
+            {/* Staff browsing the site are never counted. */}
+            {staff ? null : <Tracker />}
           </>
         )}
         <ScrollRestoration />
