@@ -115,4 +115,5 @@ class Command(BaseCommand):
             group, _ = Group.objects.get_or_create(name=name)
             perms = resolve(set(perm_strings))
             group.permissions.set(perms)
-            self.stdout.write(f"{name}: {len(perms)} permissions")
+            if options.get("verbosity", 1):
+                self.stdout.write(f"{name}: {len(perms)} permissions")
