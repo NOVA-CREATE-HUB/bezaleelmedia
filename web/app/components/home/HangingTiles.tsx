@@ -3,10 +3,10 @@ import type { CSSProperties, PointerEvent, ReactNode } from "react";
 /*
  * Five tiles hanging on strings above the hero headline, each a small piece
  * of what Bezaleel does: a camera rolling, a booked quote, the monogram, a
- * live stream, the showreel. On arrival they are lowered in one after
- * another and swing to rest (CSS: drop, settle); pointing at one gives it a
- * nudge. Purely decorative, so hidden from screen readers; all of it stops
- * for people who ask for reduced motion.
+ * live stream, the showreel. On arrival they are lowered in slowly, one
+ * after another, and swing gently to rest (CSS: drop, settle); pointing at
+ * one gives it a soft nudge. Purely decorative, so hidden from screen
+ * readers; all of it stops for people who ask for reduced motion.
  *
  * Positions are in hanging units (--u): x from the centre, l string length,
  * s size, a resting angle, t sway duration, w sway width.
@@ -81,8 +81,8 @@ function nudge(event: PointerEvent<HTMLDivElement>) {
   const box = event.currentTarget.getBoundingClientRect();
   const away = event.clientX < box.left + box.width / 2 ? -1 : 1;
   string.animate(
-    [0, 11, -6, 3, -1, 0].map((deg) => ({ rotate: `${deg * away}deg` })),
-    { duration: 1400, easing: "ease-out", composite: "add" },
+    [0, 6, -3, 1.5, -0.5, 0].map((deg) => ({ rotate: `${deg * away}deg` })),
+    { duration: 2200, easing: "ease-in-out", composite: "add" },
   );
 }
 

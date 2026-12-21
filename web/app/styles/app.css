@@ -43,8 +43,8 @@
 
   --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
-  /* A weighted drop that overshoots a little before it settles. */
-  --ease-drop: cubic-bezier(0.34, 1.32, 0.5, 1);
+  /* A slow, soft lowering that eases into place with no bounce. */
+  --ease-drop: cubic-bezier(0.16, 1, 0.3, 1);
 
   --breakpoint-3xl: 120rem;
 }
@@ -390,17 +390,17 @@
     left: calc(var(--x) * var(--u));
     transform-origin: 50% 0;
     /*
-     * The opening: each tile is lowered in on its string, one after another,
-     * overshoots a little, swings to rest, then sways as before. Three
+     * The opening: each tile is lowered in slowly on its string, one after
+     * another, eases into place, swings gently to rest, then sways as before. Three
      * animations on three properties (translate, rotate, transform), so they
      * add up instead of replacing each other.
      */
     --drop: calc(var(--l) * var(--u) + var(--hb) + var(--s) * var(--u) + 80px);
-    --delay: calc(var(--n) * 120ms + 150ms);
+    --delay: calc(var(--n) * 220ms + 200ms);
     animation:
-      drop 1.1s var(--ease-drop) var(--delay) both,
-      settle 2.6s ease-out calc(var(--delay) + 0.75s) both,
-      sway var(--t) ease-in-out calc(var(--delay) + 0.75s) infinite alternate;
+      drop 2.4s var(--ease-drop) var(--delay) both,
+      settle 3.6s ease-in-out calc(var(--delay) + 1.2s) both,
+      sway var(--t) ease-in-out calc(var(--delay) + 1.2s) infinite alternate;
   }
   .hang .ch::before {
     content: "";
@@ -583,22 +583,19 @@
     translate: 0 0;
   }
 }
-/* A pendulum coming to rest after the drop, each tile its own way (--k). */
+/* A gentle pendulum coming to rest after the drop, each tile its own way (--k). */
 @keyframes settle {
   0% {
     rotate: 0deg;
   }
-  18% {
-    rotate: calc(var(--k) * 9deg);
+  25% {
+    rotate: calc(var(--k) * 4deg);
   }
-  40% {
-    rotate: calc(var(--k) * -5deg);
+  55% {
+    rotate: calc(var(--k) * -2deg);
   }
-  62% {
-    rotate: calc(var(--k) * 2.5deg);
-  }
-  82% {
-    rotate: calc(var(--k) * -1deg);
+  80% {
+    rotate: calc(var(--k) * 0.8deg);
   }
   100% {
     rotate: 0deg;
