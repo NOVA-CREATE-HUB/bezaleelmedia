@@ -201,6 +201,16 @@ export default function Login({ actionData }: Route.ComponentProps) {
       </div>
 
       <aside className="auth-art" aria-hidden="true">
+        {/* A crew on set fills the lower panel (demo photo, credited in public/demo/CREDITS.txt). */}
+        <img
+          className="auth-art-photo"
+          src="/demo/crew-1200.webp"
+          srcSet="/demo/crew-800.webp 800w, /demo/crew-1200.webp 1200w, /demo/crew-1600.webp 1600w"
+          sizes="50vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
         <HangingTiles />
         <p className="auth-art-copy">
           <span className="h3 block">Every booking, in one place.</span>

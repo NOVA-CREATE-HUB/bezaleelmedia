@@ -9,6 +9,7 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import InvalidToken
 
+from apps.analytics.collect import attribute_enquiry
 from apps.common.models import SiteSettings
 from apps.common.public import PublicAPIView
 from apps.common.roles import role_of
@@ -32,6 +33,7 @@ def create_enquiry(data, request, customer=None) -> Enquiry:
         client_ip=forwarded_client_ip(request) or None,
         customer=customer,
     )
+    attribute_enquiry(enquiry, request)
     transaction.on_commit(lambda: notify_new_enquiry(enquiry))
     return enquiry
 

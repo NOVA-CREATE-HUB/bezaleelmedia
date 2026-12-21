@@ -49,3 +49,39 @@ conference-*.webp
 market-*.webp
   Traders and shoppers on the busy street outside Makola Market in Accra, with goods piled on the pavement
   Benggriff, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Street_Outside_Makola_Market,_Accra,_Ghana.JPG
+
+aerial-*.webp
+  Aerial drone view of Anyako, a town on the Keta Lagoon in the Volta Region of Ghana, with tin roofs and the water beyond
+  Zoomgh, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Aerial_Anyako_004.jpg
+
+festival-*.webp
+  Chiefs and queen mothers in kente and traditional cloth seated under a canopy at the Akuapim festival durbar in 2022
+  Sbbpoole69, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Akuapim_Festival_2022.jpg
+
+choir-*.webp
+  Newly graduated nurses in white gowns and green kente stoles holding bouquets at a graduation ceremony in northern Ghana
+  Sir Amugi, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Graduation_ceremony_of_nurses_in_northern_Ghana_01.jpg
+
+produce-*.webp
+  A farmer tending rows of young vegetable plants on a farm in Ghana
+  Amuzujoe, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Farmer_07.jpg
+
+photographer-*.webp
+  A photographer in a cap framing a shot through a telephoto lens, surrounded by green leaves
+  Chandrakumarkma, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:A_man_with_a_camera.jpg
+
+grading-*.webp
+  A video editing desk lit in blue and orange, with two monitors, studio speakers, a reference screen and a control panel
+  Mb429, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Schnittplatz_ems_TV.jpg
+
+fashion-*.webp
+  A model in a red off-shoulder dress posing on a bench in front of a colourful painted mural in Ghana
+  Fquasie, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ghanaian_model_2.jpg
+
+portrait-*.webp
+  Studio portrait of a man in a navy check suit and grey tie against a rust-red backdrop
+  Kojo Soboh, CC0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kojo_Soboh.jpg
+
+tech-*.webp
+  Participants with laptops following a presentation at the Language Diversity Conference 2026 in Accra
+  Mammysou17, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Session_at_the_Language_Diversity_Conference_2026_in_Accra,_Ghana.jpg

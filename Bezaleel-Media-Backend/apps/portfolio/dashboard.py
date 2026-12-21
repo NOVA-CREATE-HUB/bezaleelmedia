@@ -1,6 +1,7 @@
 from django.db import transaction
 from rest_framework import serializers
 
+from apps.analytics.fields import ItemStatsField
 from apps.common.blocks import BlocksField
 from apps.common.content_serializers import WORKFLOW_FIELDS, ContentSerializer, image_field
 from apps.common.dashboard import WorkflowViewSet, dashboard_schema
@@ -27,6 +28,7 @@ class ProjectEditSerializer(ContentSerializer):
     videos = serializers.PrimaryKeyRelatedField(
         queryset=Video.objects.all(), many=True, required=False
     )
+    stats = ItemStatsField("project")
 
     class Meta:
         model = Project
@@ -50,6 +52,7 @@ class ProjectEditSerializer(ContentSerializer):
             "is_featured",
             "featured_order",
             "seo",
+            "stats",
             *WORKFLOW_FIELDS,
         ]
         read_only_fields = WORKFLOW_FIELDS

@@ -455,5 +455,156 @@
     "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JZwC90A8KC5LdPUV/HpegAM1TpLmncyfbVtTXDKsDG9vMiX9oWJrrA0iF44hZzJ3MKASkOlhq33lX5JySZsrAAAA=",
     "caption": null,
     "credit": "Photo supplied by the team; source to confirm"
+  },
+  "fashion": {
+    "id": 216,
+    "alt": "A model in a red off-shoulder dress posing on a bench in front of a colourful painted mural",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/fashion-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/fashion-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/fashion-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/fashion-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JbACdMoR4GB/p8oeewckoAP5TGZAwcmOiKgYTnfqPMxnBr0VLpQDZHFZhrDnxOSdJdkGY5KhP/DiLa+9ANjcZ9TDxsJrTb4gUnc6h+iYIs+498u/lBf/qAAAAAA==",
+    "caption": null,
+    "credit": "Fquasie, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "portrait": {
+    "id": 217,
+    "alt": "Studio portrait of a man in a navy check suit and grey tie against a rust-red backdrop",
+    "width": 1600,
+    "height": 2400,
+    "focal_point": {
+      "x": 0.45,
+      "y": 0.3
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/portrait-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/portrait-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/portrait-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/portrait-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBQCdASoYACQAPtlgo02oJiMiNVv8AQAbCWYAnTN2xeAhnHXKCEBevuOlaivfc6gX1fXjBCAA/uNJ7OvjxJHpKdCY3VPX5Pk7Tggo77bUE7xUkx/KEVYEV/hKyG+KrstZ5/rGLlF9OCqK8rfMo/D4h3d44m+2bCjj/VuriXn2knc2oVMNCwpZN0bX3n6CpULbx4pe/EqAAA==",
+    "caption": null,
+    "credit": "Kojo Soboh, CC0, Wikimedia Commons"
+  },
+  "tech": {
+    "id": 218,
+    "alt": "Participants with laptops following a presentation at a conference in Accra",
+    "width": 1600,
+    "height": 1186,
+    "focal_point": {
+      "x": 0.4,
+      "y": 0.5
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/tech-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/tech-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/tech-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/tech-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASoYABIAPu1srVCppiQiqAqpMB2JYwC98FdBgZbDlsTJ8d245TWPKgwqqoukAPx1jbp0d+fYwMKDsulBbgWlPqnNZwFscVkyrxQn1iJXQywAMxOvm6gv8BOIEAbNV1U3GuQgMLcC+yii4TOIjLOyAAAA",
+    "caption": null,
+    "credit": "Mammysou17, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "rally": {
+    "id": 219,
+    "alt": "Studio portrait of a man in a navy check suit and grey tie against a rust-red backdrop",
+    "width": 1600,
+    "height": 2400,
+    "focal_point": {
+      "x": 0.45,
+      "y": 0.3
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/portrait-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/portrait-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/portrait-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/portrait-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBQCdASoYACQAPtlgo02oJiMiNVv8AQAbCWYAnTN2xeAhnHXKCEBevuOlaivfc6gX1fXjBCAA/uNJ7OvjxJHpKdCY3VPX5Pk7Tggo77bUE7xUkx/KEVYEV/hKyG+KrstZ5/rGLlF9OCqK8rfMo/D4h3d44m+2bCjj/VuriXn2knc2oVMNCwpZN0bX3n6CpULbx4pe/EqAAA==",
+    "caption": null,
+    "credit": "Kojo Soboh, CC0, Wikimedia Commons"
+  },
+  "office": {
+    "id": 220,
+    "alt": "Portrait of a smiling man in a navy suit, arms folded",
+    "width": 1200,
+    "height": 1197,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.32
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/client-portrait-suit-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/client-portrait-suit-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/client-portrait-suit-1200.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoYABgAPu1qr1CppaQiqAqpMB2JZQDDrARn47UgYeUSvPQ9spcI8AAAQEQjUvxe4CfFA4fFpUGq4dY3s5wjPGlwVw9FIYzG00ramNDtj7Mrm1VAAAA=",
+    "caption": null,
+    "credit": "Demo photo supplied by the team; source to confirm"
   }
 }
