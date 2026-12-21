@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "apps.portfolio",
     "apps.pages",
     "apps.enquiries",
+    "apps.customers",
 ]
 
 MIDDLEWARE = [

@@ -2,12 +2,16 @@ import uuid
 
 from django.db import transaction
 from django.utils import timezone
+from drf_spectacular.contrib.rest_framework_simplejwt import SimpleJWTScheme
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.response import Response
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework_simplejwt.exceptions import InvalidToken
 
 from apps.common.models import SiteSettings
 from apps.common.public import PublicAPIView
+from apps.common.roles import role_of
 from apps.common.throttling import ClientScopedRateThrottle, forwarded_client_ip
 from apps.services.models import Service
 
@@ -26,10 +30,27 @@ def create_enquiry(data, request, customer=None) -> Enquiry:
     enquiry = Enquiry.objects.create(
         **data,
         client_ip=forwarded_client_ip(request) or None,
-        **({"customer": customer} if customer is not None else {}),
+        customer=customer,
     )
     transaction.on_commit(lambda: notify_new_enquiry(enquiry))
     return enquiry
+
+
+class OptionalJWTAuthentication(JWTAuthentication):
+    """A stale or broken token must never stop a visitor from booking: treat it as a guest."""
+
+    def authenticate(self, request):
+        try:
+            return super().authenticate(request)
+        except InvalidToken:
+            return None
+
+
+class OptionalJWTScheme(SimpleJWTScheme):
+    """Documents the optional token like the normal bearer token."""
+
+    target_class = OptionalJWTAuthentication
+    name = "optionalJwtAuth"
 
 
 @extend_schema(
@@ -40,6 +61,8 @@ class EnquiryCreateView(PublicAPIView):
 
     throttle_classes = [ClientScopedRateThrottle]
     throttle_scope = "enquiries"
+    # A signed-in customer's token (sent by the frontend server) links the booking to them.
+    authentication_classes = [OptionalJWTAuthentication]
 
     def throttled(self, request, wait):
         from rest_framework.exceptions import Throttled
@@ -59,7 +82,8 @@ class EnquiryCreateView(PublicAPIView):
         return Response({"reference": enquiry.reference}, status=status.HTTP_201_CREATED)
 
     def customer(self, request):
-        return None
+        user = request.user
+        return user if user.is_authenticated and role_of(user) == "customer" else None
 
 
 @extend_schema(tags=["public"], responses=EnquiryOptionsSerializer)
