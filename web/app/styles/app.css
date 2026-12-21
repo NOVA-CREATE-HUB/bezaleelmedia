@@ -803,6 +803,11 @@
   }
 
   @media (min-width: 1024px) {
+    /* The title stays clear of the phone in the corner. */
+    .feat-title {
+      padding-right: calc(4% + clamp(150px, 17%, 260px) + 24px);
+      padding-left: calc(4% + 24px);
+    }
     .feat-phone {
       position: absolute;
       z-index: 4;

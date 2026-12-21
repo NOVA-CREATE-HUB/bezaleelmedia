@@ -211,5 +211,222 @@
     "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JQBadBDvalXR7bk87IAD+0xO3dwZRJ7M0UHOEcMWySKmCP9lPlmzfEzIxRwy3qDv/1zd59ud3fNUulAAAAA==",
     "caption": null,
     "credit": "MohammedT10, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "market": {
+    "id": 206,
+    "alt": "Traders and shoppers on the busy street outside Makola Market in Accra, with goods piled on the pavement",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.4,
+      "y": 0.5
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/market-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/market-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/market-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/market-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYABAAPu1orU2ppqSiMAgBMB2JQBYdhEAwfVMle9ZY9l4AAPx1dJHY70wEtBQlvBxAKvfEc69Xk9lhJGmUJ49NyScqN7pNfV4/W8hsBD5jCkAA",
+    "caption": null,
+    "credit": "Benggriff, CC BY-SA 3.0, Wikimedia Commons"
+  },
+  "aerial": {
+    "id": 207,
+    "alt": "Aerial drone view of Anyako, a town on the Keta Lagoon in the Volta Region of Ghana, with tin roofs and the water beyond",
+    "width": 1600,
+    "height": 1116,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.55
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/aerial-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/aerial-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/aerial-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/aerial-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQBACdASoYABEAPu1mqk4ppaQiMAgBMB2JZQDG9CHehi9x/E+ePGhGhLOhSJgA/sStXqUnwKEPUtK1H4IpjTCVTDPlUrqrm8wAL8h8WFqmeR+Q5AAAAA==",
+    "caption": null,
+    "credit": "Zoomgh, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "festival": {
+    "id": 208,
+    "alt": "Chiefs and queen mothers in kente and traditional cloth seated under a canopy at the Akuapim festival durbar in 2022",
+    "width": 1600,
+    "height": 1200,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.55
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/festival-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/festival-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/festival-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/festival-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoYABIAPu1oqk2ppiQiMAgBMB2JZQC7AB6HSlIDCup0LebBeBgwAPJSiiLh93bl0uB5kbCnRiWzcNSm6As/FGhW5b0f4O10VtLK0ecV8f4EpFGJu5VZUnZ3J4AAAA==",
+    "caption": null,
+    "credit": "Sbbpoole69, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "choir": {
+    "id": 209,
+    "alt": "Newly graduated nurses in white gowns and green kente stoles holding bouquets at a graduation ceremony in northern Ghana",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.4,
+      "y": 0.45
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/choir-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/choir-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/choir-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/choir-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JagCsIDZC6ps/baqb06QAAPKiiwP/i9LOxKxWv8HqnE6geSIn9+c6bKCKsGQ3IW3y6Vnv0Icq3cFgd+tLJnOI8xDcRg9qszJE+VuPRAAAAA==",
+    "caption": null,
+    "credit": "Sir Amugi, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "produce": {
+    "id": 210,
+    "alt": "A farmer tending rows of young vegetable plants on a farm in Ghana",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.45,
+      "y": 0.55
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/produce-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/produce-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/produce-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/produce-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JYgCdABcUxqP4lVClg8wA4fp9ojjW8PEM7rcuNpQYCPZyF76lKS3+DWUB5TTqkLnkBNn7RAA=",
+    "caption": null,
+    "credit": "Amuzujoe, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "photographer": {
+    "id": 211,
+    "alt": "A photographer in a cap framing a shot through a telephoto lens, surrounded by green leaves",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.55,
+      "y": 0.45
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/photographer-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/photographer-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/photographer-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/photographer-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBACdASoYABAAPu1mqk4ppaOiMAgBMB2JbACdMoR4GCku4QAtywHw1Qqw4AD+60tXyb9OFxidcYYqoF1YU12KHp4jf3ZGqO4ERF3cLxWqH3OWqVbtvu5Adyxk1/J1vT9ilFaHrED69mA6OLwjq4AA",
+    "caption": null,
+    "credit": "Chandrakumarkma, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "grading": {
+    "id": 212,
+    "alt": "A video editing desk lit in blue and orange, with two monitors, studio speakers, a reference screen and a control panel",
+    "width": 1600,
+    "height": 1200,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/grading-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/grading-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/grading-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/grading-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBQCdASoYABIAPu1oqU8ppiOiMBgIATAdiWwAnTMcdIaAAfO65t5dbu3XLseJvuJ0AP7sOuiYdBuAIbs1D7zZuj2i8TAchSOiwwcgVHoXf99lWlTfdzRezIPvFleS3Dwf7032ycnOPMpWHt9Kgyy7njJtA35W1obcRVxAAAA=",
+    "caption": null,
+    "credit": "Mb429, CC BY-SA 4.0, Wikimedia Commons"
   }
 }
