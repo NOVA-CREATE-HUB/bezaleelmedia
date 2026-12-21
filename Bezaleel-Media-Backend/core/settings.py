@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.clients",
     "apps.portfolio",
     "apps.pages",
+    "apps.blog",
     "apps.enquiries",
     "apps.customers",
     "apps.analytics",
