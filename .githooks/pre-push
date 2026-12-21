@@ -15,8 +15,8 @@ if [ -f "$root/Bezaleel-Media-Backend/manage.py" ]; then
   cd "$root/Bezaleel-Media-Backend"
   "$PY" -m ruff check .
   "$PY" -m ruff format --check .
-  "$PY" manage.py makemigrations --check --dry-run --settings=config.settings_e2e
-  "$PY" manage.py spectacular --validate --fail-on-warn --file .schema-check.yml --settings=config.settings_e2e
+  "$PY" manage.py makemigrations --check --dry-run --settings=core.settings_e2e
+  "$PY" manage.py spectacular --validate --fail-on-warn --file .schema-check.yml --settings=core.settings_e2e
   rm -f .schema-check.yml
   "$PY" -m pytest
 fi
