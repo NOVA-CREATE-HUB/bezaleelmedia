@@ -2,7 +2,7 @@
 
 Contents: 1. Conventions · 2. Shared shapes · 3. Endpoints · 4. Enquiries · 5. Preview · 6. Implementation patterns
 
-This is the starting point for `cms/docs/API.md`. The live authority is `/api/schema/` (the partner generates TypeScript from it) and `/api/docs/`.
+This is the starting point for `Bezaleel-Media-Backend/docs/API.md`. The live authority is `/api/schema/` (the partner generates TypeScript from it) and `/api/docs/`.
 
 ## 1. Conventions
 

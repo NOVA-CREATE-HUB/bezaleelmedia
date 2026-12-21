@@ -59,26 +59,31 @@ Browser ──> React Router 7 server (Vercel) ──server-to-server──> Dja
 
 Starter files: `assets/requirements.txt`, `assets/requirements-dev.txt`, `assets/env.example`.
 
-## Repo layout (monorepo, as agreed)
+## Repo layout (one repo, rooted at `VibeCodingHackathon/`)
+
+The Git root is the hackathon folder itself (remote `NOVA-CREATE-HUB/bezaleelmedia`). Backend and frontend live side by side in it. All backend paths in this skill are relative to `Bezaleel-Media-Backend/`.
 
 ```
-web/                       # partner: React Router 7 (public site + dashboard)
-cms/                       # you: Django
-  manage.py
-  config/  settings.py  settings_e2e.py  urls.py  wsgi.py
-  apps/
-    core/          mixins, SiteSettings, Menu, HomePage, ActivityLog, roles, preview, throttling, seed_demo, e2e_server
-    accounts/      dashboard auth endpoints, user management
-    media_library/ MediaAsset, Collection, Video, renditions, presigned uploads
-    pages/         Page (block body)
-    services/      Service
-    portfolio/     Project, ProjectImage, ProjectVideo
-    clients/       Client, Testimonial
-    blog/          Post
-    enquiries/     Enquiry, BudgetRange, exports
-  docs/  API.md  CMS_GUIDE.md  THIRD_PARTY.md  DEMO_SCRIPT.md
-  pyproject.toml (ruff + pytest config)  .env.example  requirements*.txt  README.md
-.githooks/pre-push         # shared gate for both halves
+VibeCodingHackathon/                 # git root
+  .claude/skills/bezaleel-api/       # this skill
+  .githooks/pre-push                 # shared gate for both halves
+  docs/                              # shared: THIRD_PARTY.md, DEMO_SCRIPT.md
+  web/                               # partner: React Router 7 (public site + dashboard); rename here and in testing.md if their folder differs
+  Bezaleel-Media-Backend/            # you: Django
+    manage.py
+    config/  settings.py  settings_e2e.py  urls.py  wsgi.py
+    apps/
+      core/          mixins, SiteSettings, Menu, HomePage, ActivityLog, roles, preview, throttling, seed_demo, e2e_server
+      accounts/      dashboard auth endpoints, user management
+      media_library/ MediaAsset, Collection, Video, renditions, presigned uploads
+      pages/         Page (block body)
+      services/      Service
+      portfolio/     Project, ProjectImage, ProjectVideo
+      clients/       Client, Testimonial
+      blog/          Post
+      enquiries/     Enquiry, BudgetRange, exports
+    docs/  API.md  CMS_GUIDE.md
+    pyproject.toml (ruff + pytest config)  .env.example  requirements*.txt  README.md
 ```
 
 Each app has `models.py`, `serializers.py` (public), `dashboard_serializers.py`, `views.py`, `dashboard_views.py`, `urls.py`, `filters.py` and `tests/`. Keeping public and dashboard serializers separate stops draft fields or staff notes leaking into the public API.

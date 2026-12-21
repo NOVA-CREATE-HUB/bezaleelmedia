@@ -6,15 +6,15 @@ Contents: 1. What the brief requires · 2. README · 3. CMS user guide · 4. Thi
 
 Deployed site URL, **CMS (dashboard) URL**, secure judging access, Git repository, technical documentation, **CMS user guide**, design files where applicable, and a **declaration of third-party assets and tools**. Plus a live demo of a content change being published.
 
-The backend owner writes `cms/README.md`, `cms/docs/API.md`, `cms/docs/CMS_GUIDE.md` (with the partner, since it describes their screens), `docs/THIRD_PARTY.md` (shared) and `docs/DEMO_SCRIPT.md`. Start these in the afternoon, not at the deadline.
+The backend owner writes `Bezaleel-Media-Backend/README.md`, `Bezaleel-Media-Backend/docs/API.md`, `Bezaleel-Media-Backend/docs/CMS_GUIDE.md` (with the partner, since it describes their screens), `docs/THIRD_PARTY.md` (shared) and `docs/DEMO_SCRIPT.md`. Start these in the afternoon, not at the deadline.
 
-## 2. `cms/README.md`
+## 2. `Bezaleel-Media-Backend/README.md`
 
 1. **What this is:** one paragraph, plus the architecture diagram from SKILL.md
 2. **Stack and versions:** from `pip freeze` of the deployed build
 3. **Local setup** (copy-pasteable, tested on Windows and macOS):
    ```
-   cd cms
+   cd Bezaleel-Media-Backend
    python -m venv .venv
    .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
    pip install -r requirements.txt -r requirements-dev.txt
@@ -35,7 +35,7 @@ The backend owner writes `cms/README.md`, `cms/docs/API.md`, `cms/docs/CMS_GUIDE
 10. **Deployment:** build and start commands, services used
 11. **Known limitations:** stated honestly, e.g. "published items are edited in place; no revision history"
 
-## 3. `cms/docs/CMS_GUIDE.md` (for a non-technical Bezaleel staff member)
+## 3. `Bezaleel-Media-Backend/docs/CMS_GUIDE.md` (for a non-technical Bezaleel staff member)
 
 Write task-first, in plain words, with a screenshot per task once the dashboard exists:
 - Logging in, and what each role can do

@@ -165,7 +165,7 @@ Media keys are UUID-based and never overwritten, so the year-long immutable cach
 
 ## 5. Deploy (Render or Railway; both work the same way)
 
-`cms/build.sh`:
+`Bezaleel-Media-Backend/build.sh`:
 ```sh
 #!/usr/bin/env bash
 set -o errexit
@@ -179,7 +179,7 @@ python manage.py seed_demo          # idempotent; drop once real content replace
 Start command: `gunicorn config.wsgi --workers 3 --timeout 60 --access-logfile -`. The 60s timeout leaves room for `process_image` on big photos.
 
 Service settings:
-- Root directory `cms`
+- Root directory `Bezaleel-Media-Backend`
 - Python version pinned (`PYTHON_VERSION` env var or `.python-version`)
 - Managed Postgres attached via `DATABASE_URL`
 - Every variable from `.env.example` set in the dashboard
