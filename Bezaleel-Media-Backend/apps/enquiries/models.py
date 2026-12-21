@@ -104,6 +104,14 @@ class Enquiry(TimeStamped):
     description = models.TextField(max_length=3000)
     consent = models.BooleanField(default=False)
 
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="bookings",
+        help_text="The customer account, if the enquiry belongs to one.",
+    )
     status = models.CharField(
         max_length=12, choices=Status.choices, default=Status.NEW, db_index=True
     )

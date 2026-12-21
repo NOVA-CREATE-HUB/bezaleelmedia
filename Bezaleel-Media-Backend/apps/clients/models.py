@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 from apps.common.models import Publishable, TimeStamped
@@ -49,6 +50,17 @@ class Testimonial(Publishable):
     )
     is_featured = models.BooleanField(default=False)
     order = models.PositiveIntegerField(default=0)
+    submitted_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Set when a customer wrote it from their account.",
+    )
+    enquiry = models.ForeignKey(
+        "enquiries.Enquiry", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
 
     class Meta:
         ordering = ["order", "-created_at"]

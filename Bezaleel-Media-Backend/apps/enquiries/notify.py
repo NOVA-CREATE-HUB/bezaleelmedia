@@ -1,6 +1,6 @@
 from django.conf import settings
-from django.core.mail import send_mail
 
+from apps.common.mail import frontend, send
 from apps.common.models import SiteSettings
 
 
@@ -27,12 +27,10 @@ def notify_new_enquiry(enquiry) -> None:
         "",
         enquiry.description,
         "",
-        f"Open the dashboard: {settings.FRONTEND_URL.rstrip('/')}/dashboard/enquiries",
+        f"Open the dashboard: {frontend('/dashboard/enquiries')}",
     ]
-    send_mail(
-        subject=f"New {enquiry.get_kind_display().lower()} enquiry {enquiry.reference}",
-        message="\n".join(lines),
-        from_email=None,
-        recipient_list=recipients,
-        fail_silently=True,
+    send(
+        f"New {enquiry.get_kind_display().lower()} enquiry {enquiry.reference}",
+        "\n".join(lines),
+        recipients,
     )
