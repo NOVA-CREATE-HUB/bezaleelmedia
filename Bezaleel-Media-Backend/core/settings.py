@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     # Project apps
     "apps.authentication",
     "apps.common",
+    "apps.media_library",
 ]
 
 MIDDLEWARE = [
