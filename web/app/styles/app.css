@@ -1139,6 +1139,94 @@
     font-weight: 500;
   }
 
+  /* Enquiry statuses: text names the status, colour only supports it. */
+  .status-chip[data-status="new"] {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .status-chip[data-status="in_progress"] {
+    background: #fff1cc;
+    color: #6b4200;
+  }
+  .status-chip[data-status="quoted"] {
+    background: #e4ebff;
+    color: #233f8c;
+  }
+  .status-chip[data-status="booked"] {
+    background: #e3f3cb;
+    color: #2b5000;
+  }
+  .status-chip[data-status="spam"] {
+    background: #fdecea;
+    color: #9b1c12;
+  }
+
+  /* A row that opens something: the whole row is the link. */
+  .work-link {
+    margin-inline: -12px;
+    padding-inline: 12px;
+    border-radius: 14px;
+    transition: background 0.15s;
+  }
+  .work-link:hover {
+    background: var(--color-floor);
+  }
+  li + li > .work-row.work-link {
+    border-top: 1px solid var(--color-line);
+  }
+  li:first-child > .work-row.work-link {
+    border-top: 0;
+  }
+  .ref {
+    margin-left: 6px;
+    font: 500 12px/1 var(--font-mono);
+    color: var(--color-fg-2);
+    white-space: nowrap;
+  }
+  .dash-demo {
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    margin-left: 8px;
+    padding: 0 8px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
+    font: 500 11px/1 var(--font-mono);
+    color: var(--color-fg);
+    vertical-align: 2px;
+  }
+  .inbox-filters {
+    display: grid;
+    gap: 14px;
+  }
+  @media (min-width: 48rem) {
+    .inbox-filters {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      align-items: end;
+    }
+  }
+  .textarea {
+    height: auto;
+    min-height: 140px;
+    padding: 14px 18px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--color-floor);
+  }
+  .back-link {
+    font-weight: 500;
+    color: var(--color-fg-2);
+  }
+  .back-link:hover {
+    color: var(--color-fg);
+  }
+
   /* Label and value rows inside a card, like the reference's settings. */
   .field-row {
     display: grid;

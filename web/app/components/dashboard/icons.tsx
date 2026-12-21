@@ -70,3 +70,12 @@ export function IconMenu() {
     </Svg>
   );
 }
+
+export function IconInbox() {
+  return (
+    <Svg>
+      <path d="M3.5 13.5 6 5.5a2 2 0 0 1 1.9-1.4h8.2A2 2 0 0 1 18 5.5l2.5 8" />
+      <path d="M3.5 13.5V18a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4.5h-5a3 3 0 0 1-6 0z" />
+    </Svg>
+  );
+}

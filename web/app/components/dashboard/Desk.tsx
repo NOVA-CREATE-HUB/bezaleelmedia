@@ -1,5 +1,8 @@
+import { Link } from "react-router";
+
 import { ROLE_CAN, ROLE_LABELS, type StaffRole } from "~/lib/auth/roles";
-import type { Desk, SiteDetails, Status, WorkList } from "~/lib/dashboard/desk.server";
+import type { Desk, DeskEnquiries, SiteDetails, Status, WorkList } from "~/lib/dashboard/desk.server";
+import { statusLabel } from "~/lib/dashboard/enquiry-labels";
 
 /*
  * Each role's overview. They share the pieces but not the order: an Editor
@@ -133,6 +136,57 @@ function WorkSection({ list, title, empty, id }: { list: WorkList; title: string
   );
 }
 
+function EnquiriesCard({ enquiries }: { enquiries: DeskEnquiries }) {
+  return (
+    <section className="panel grid content-start gap-2" aria-labelledby="new-enquiries">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="new-enquiries" className="dash-h2">
+          New enquiries
+        </h2>
+        {enquiries ? <span className="eb">{enquiries.stats.new}</span> : null}
+      </div>
+      {enquiries ? (
+        <>
+          <p className="text-sm text-fg-2">
+            {enquiries.stats.in_progress} in progress · {enquiries.stats.this_week} received this week
+          </p>
+          {enquiries.newest.length ? (
+            <ul>
+              {enquiries.newest.map((e) => (
+                <li key={e.id}>
+                  <Link to={`/dashboard/enquiries/${e.id}`} className="work-row work-link">
+                    <span className="min-w-0">
+                      <span className="block font-medium break-words">
+                        {e.name} <span className="ref">{e.reference}</span>
+                      </span>
+                      <span className="block text-sm text-fg-2">
+                        {e.about}
+                        {e.received ? ` · Received ${e.received}` : ""}
+                      </span>
+                    </span>
+                    <span className="status-chip" data-status={e.status}>
+                      {statusLabel(e.status)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="dash-empty">No new enquiries. New bookings and messages land here first.</p>
+          )}
+          <p className="pt-2">
+            <Link to="/dashboard/enquiries" className="btn btn-ghost">
+              Open the inbox
+            </Link>
+          </p>
+        </>
+      ) : (
+        <p className="dash-note">Couldn't load enquiries just now. Refresh the page to try again.</p>
+      )}
+    </section>
+  );
+}
+
 function SiteCard({ site }: { site: SiteDetails }) {
   const rows: [string, string][] = [
     ["Site name", site.site_name],
@@ -216,6 +270,7 @@ export function DeskView({
             empty={section.empty}
           />
         ))}
+        <EnquiriesCard enquiries={desk.enquiries} />
         {desk.site ? <SiteCard site={desk.site} /> : null}
         <RoleCard role={role} />
       </div>

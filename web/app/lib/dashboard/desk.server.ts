@@ -3,6 +3,7 @@ import { z } from "zod";
 import { staffGet } from "~/lib/api/staff.server";
 import type { Staff } from "~/lib/auth/session.server";
 
+import { enquiryStats, newestEnquiries, type EnquiryStats } from "./enquiries.server";
 import { when } from "./format";
 
 /*
@@ -125,21 +126,55 @@ async function siteDetails(staff: Staff): Promise<SiteDetails | null> {
   }
 }
 
+export type EnquiryRow = {
+  id: number;
+  reference: string;
+  name: string;
+  about: string;
+  status: string;
+  received: string;
+};
+
+/** New enquiries for the overview: the inbox's numbers and the newest few. Null if they didn't load. */
+export type DeskEnquiries = { stats: EnquiryStats; newest: EnquiryRow[] } | null;
+
+async function deskEnquiries(staff: Staff, now: Date): Promise<DeskEnquiries> {
+  try {
+    const [stats, newest] = await Promise.all([enquiryStats(staff), newestEnquiries(staff)]);
+    return {
+      stats,
+      newest: newest.results.map((e) => ({
+        id: e.id,
+        reference: e.reference,
+        name: e.name,
+        about: e.service_title || e.kind_label || "Enquiry",
+        status: e.status,
+        received: when(e.created_at, now),
+      })),
+    };
+  } catch (error) {
+    console.error("[dashboard] enquiries failed:", error);
+    return null;
+  }
+}
+
 export type Desk = {
   draft: WorkList;
   in_review: WorkList;
   published: WorkList;
   missingAlt: number | null;
   site: SiteDetails | null;
+  enquiries: DeskEnquiries;
 };
 
 export async function loadDesk(staff: Staff, now = new Date()): Promise<Desk> {
-  const [draft, inReview, published, alt, site] = await Promise.all([
+  const [draft, inReview, published, alt, site, enquiries] = await Promise.all([
     byStatus(staff, "draft", now),
     byStatus(staff, "in_review", now),
     byStatus(staff, "published", now),
     missingAlt(staff),
     siteDetails(staff),
+    deskEnquiries(staff, now),
   ]);
-  return { draft, in_review: inReview, published, missingAlt: alt, site };
+  return { draft, in_review: inReview, published, missingAlt: alt, site, enquiries };
 }

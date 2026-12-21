@@ -4,7 +4,7 @@ import { Form, Link, NavLink, useLocation } from "react-router";
 import { Logo } from "~/components/layout/Logo";
 import { homeFor, ROLE_LABELS, type StaffRole } from "~/lib/auth/roles";
 
-import { IconAccount, IconExternal, IconMenu, IconOverview, IconSignOut } from "./icons";
+import { IconAccount, IconExternal, IconInbox, IconMenu, IconOverview, IconSignOut } from "./icons";
 
 /*
  * The studio dashboard's frame, after the reference dashboard: a quiet
@@ -21,17 +21,19 @@ export type ShellViewer = { name: string; email: string; role: StaffRole };
 
 function links(role: ShellViewer["role"]) {
   return [
-    { to: homeFor(role), label: "Overview", icon: IconOverview },
-    { to: "/dashboard/account", label: "Account", icon: IconAccount },
+    { to: homeFor(role), label: "Overview", icon: IconOverview, end: true },
+    // Every staff role handles enquiries; exporting is checked on the page.
+    { to: "/dashboard/enquiries", label: "Enquiries", icon: IconInbox, end: false },
+    { to: "/dashboard/account", label: "Account", icon: IconAccount, end: true },
   ];
 }
 
 function NavList({ role }: { role: ShellViewer["role"] }) {
   return (
     <ul className="dash-nav">
-      {links(role).map(({ to, label, icon: Icon }) => (
+      {links(role).map(({ to, label, icon: Icon, end }) => (
         <li key={to}>
-          <NavLink to={to} end>
+          <NavLink to={to} end={end}>
             <Icon />
             <span>{label}</span>
           </NavLink>
