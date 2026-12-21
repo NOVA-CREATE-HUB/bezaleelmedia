@@ -90,6 +90,52 @@ class SiteSettings(TimeStamped):
 
     site_name = models.CharField(max_length=120, default="Bezaleel Media Production")
     tagline = models.CharField(max_length=200, blank=True)
+    logo = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    logo_dark = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    favicon = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    contact_email = models.EmailField(blank=True)
+    contact_phone = models.CharField(max_length=30, blank=True)
+    whatsapp_number = models.CharField(max_length=30, blank=True)
+    address = models.CharField(max_length=300, blank=True)
+    map_url = models.URLField(max_length=500, blank=True)
+    instagram_url = models.URLField(blank=True)
+    youtube_url = models.URLField(blank=True)
+    facebook_url = models.URLField(blank=True)
+    x_url = models.URLField(blank=True)
+    tiktok_url = models.URLField(blank=True)
+    linkedin_url = models.URLField(blank=True)
+    vimeo_url = models.URLField(blank=True)
+    default_seo_title = models.CharField(max_length=70, blank=True)
+    default_seo_description = models.CharField(max_length=160, blank=True)
+    default_share_image = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    booking_intro = models.TextField(blank=True)
+    enquiry_notification_emails = models.CharField(
+        max_length=500, blank=True, help_text="Comma-separated staff addresses"
+    )
 
     class Meta:
         verbose_name = "site settings"

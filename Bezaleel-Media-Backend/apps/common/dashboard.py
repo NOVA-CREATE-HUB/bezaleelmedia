@@ -3,11 +3,14 @@
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 
+from . import roles, workflow
 from .activity import log
 from .pagination import DashboardPagination
-from .permissions import IsStaffMember, StaffModelPermissions
+from .permissions import IsStaffMember, StaffModelPermissions, staff
+from .preview import PreviewLinkSerializer, make_link
 
 
 class ReorderSerializer(serializers.Serializer):
@@ -73,3 +76,69 @@ def dashboard_schema(tag):
             )
         }
     )
+
+
+class RejectSerializer(serializers.Serializer):
+    note = serializers.CharField(max_length=1000, allow_blank=True, required=False, default="")
+
+
+class WorkflowViewSet(DashboardModelViewSet):
+    """Dashboard CRUD for publishable content, with the publishing workflow actions.
+
+    New items are always drafts. Editors may only edit drafts and items in review;
+    publishing, unpublishing, rejecting and editing live items need a Publisher.
+    """
+
+    preview_content_type = None  # e.g. "portfolio.project"
+
+    def perform_create(self, serializer):
+        user = self.request.user
+        obj = serializer.save(status="draft", created_by=user, updated_by=user)
+        log(user, "created", obj)
+
+    def perform_update(self, serializer):
+        obj = serializer.instance
+        if obj.status == "published" and not self.request.user.has_perm(roles.PUBLISH):
+            raise PermissionDenied(
+                "Published items can only be edited by a Publisher. "
+                "Ask a Publisher or unpublish it first."
+            )
+        obj = serializer.save(updated_by=self.request.user)
+        log(self.request.user, "updated", obj)
+
+    def _respond(self, obj):
+        return Response(self.get_serializer(self.get_queryset().get(pk=obj.pk)).data)
+
+    @extend_schema(request=None)
+    @action(detail=True, methods=["post"], permission_classes=staff())
+    def submit(self, request, pk=None):
+        return self._respond(workflow.submit(self.get_object(), request.user))
+
+    @extend_schema(request=None)
+    @action(detail=True, methods=["post"], permission_classes=staff(roles.PUBLISH))
+    def publish(self, request, pk=None):
+        return self._respond(workflow.publish(self.get_object(), request.user))
+
+    @extend_schema(request=None)
+    @action(detail=True, methods=["post"], permission_classes=staff(roles.PUBLISH))
+    def unpublish(self, request, pk=None):
+        return self._respond(workflow.unpublish(self.get_object(), request.user))
+
+    @extend_schema(request=RejectSerializer)
+    @action(detail=True, methods=["post"], permission_classes=staff(roles.PUBLISH))
+    def reject(self, request, pk=None):
+        data = RejectSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        obj = workflow.reject(self.get_object(), request.user, data.validated_data["note"])
+        return self._respond(obj)
+
+    @extend_schema(request=None, responses=PreviewLinkSerializer)
+    @action(detail=True, methods=["post"], url_path="preview-link", permission_classes=staff())
+    def preview_link(self, request, pk=None):
+        if not self.preview_content_type:
+            return Response(
+                {"detail": "This content has no public page to preview."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        obj = self.get_object()
+        return Response(PreviewLinkSerializer(make_link(self.preview_content_type, obj.pk)).data)
