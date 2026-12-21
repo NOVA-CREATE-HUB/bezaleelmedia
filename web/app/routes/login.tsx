@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Form, redirect, useNavigation, useSearchParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Form, Link, redirect, useNavigation, useSearchParams } from "react-router";
 
 import type { Route } from "./+types/login";
+import { HangingTiles } from "~/components/home/HangingTiles";
 import { login } from "~/lib/api/auth.server";
 import { afterSignIn, homeFor } from "~/lib/auth/roles";
 import { getViewer, signIn } from "~/lib/auth/session.server";
@@ -12,8 +13,6 @@ import { buildMeta } from "~/lib/seo";
  * One sign-in for everyone: clients following a booking, and Bezaleel staff.
  * Nobody picks a role here; the account's role decides where they land.
  */
-
-export const handle = { navTone: "dark" };
 
 export async function loader({ request }: Route.LoaderArgs) {
   const viewer = await getViewer(request);
@@ -93,24 +92,20 @@ export default function Login({ actionData }: Route.ComponentProps) {
   const describe = (id: string, message?: string) => (message ? `${id}-error` : undefined);
 
   return (
-    <section className="auth" data-nav-tone="dark" aria-labelledby="login-heading">
-      <div className="w grid items-center gap-[clamp(40px,6vw,96px)] lg:grid-cols-[1.1fr_1fr]">
-        <div className="grid justify-items-start gap-[clamp(16px,2vw,28px)] text-left">
-          <p className="eb !text-d-fg-2">Sign in</p>
-          <h1 id="login-heading" className="h1 rise max-w-[10ch]">
-            <span style={{ "--i": 0 } as CSSProperties}>Welcome</span>{" "}
-            <span style={{ "--i": 1 } as CSSProperties}>back.</span>
+    <section className="w page-top auth-split" aria-labelledby="login-heading">
+      <div className="auth-form">
+        <header className="grid gap-2">
+          <h1 id="login-heading" className="auth-title">
+            Welcome back
           </h1>
-          <p className="sub max-w-[34ch]">
-            Follow your booking, or pick up where you left off in the studio. We'll take you to the right place.
-          </p>
-        </div>
+          <p className="text-fg-2">Sign in to follow your booking, or to open the studio if you work with us.</p>
+        </header>
 
         <Form
           ref={form}
           method="post"
           noValidate
-          className="auth-card"
+          className="grid gap-5"
           aria-describedby={error ? "login-error" : notice ? "login-notice" : undefined}
         >
           <input type="hidden" name="next" value={params.get("next") ?? ""} />
@@ -135,6 +130,7 @@ export default function Login({ actionData }: Route.ComponentProps) {
               inputMode="email"
               autoCapitalize="none"
               spellCheck={false}
+              placeholder="you@example.com"
               required
               defaultValue={actionData?.email ?? ""}
               aria-invalid={fields.email || error ? true : undefined}
@@ -150,7 +146,7 @@ export default function Login({ actionData }: Route.ComponentProps) {
 
           <div className="field">
             <label htmlFor="password">Password</label>
-            <div className="input-wrap">
+            <div className="relative">
               <input
                 id="password"
                 name="password"
@@ -159,11 +155,12 @@ export default function Login({ actionData }: Route.ComponentProps) {
                 required
                 aria-invalid={fields.password || error ? true : undefined}
                 aria-describedby={describe("password", fields.password)}
-                className="input"
+                className="input pr-20"
               />
               <button
                 type="button"
-                className="input-action"
+                className="auth-peek"
+                aria-controls="password"
                 aria-pressed={showPassword}
                 onClick={() => setShowPassword((v) => !v)}
               >
@@ -178,7 +175,7 @@ export default function Login({ actionData }: Route.ComponentProps) {
             ) : null}
           </div>
 
-          <button type="submit" className="btn btn-lg btn-ink w-full" disabled={busy}>
+          <button type="submit" className="btn btn-lg btn-ink mt-1 w-full" disabled={busy}>
             {busy ? "Signing in…" : "Sign in"}
           </button>
 
@@ -186,7 +183,22 @@ export default function Login({ actionData }: Route.ComponentProps) {
             Forgot your password? Staff can ask an Administrator to reset it. Clients can contact the Bezaleel team.
           </p>
         </Form>
+
+        <p className="text-center text-sm text-fg-2">
+          New to Bezaleel?{" "}
+          <Link to="/book" className="font-medium text-fg underline-offset-4 hover:underline">
+            Book a project
+          </Link>
+        </p>
       </div>
+
+      <aside className="auth-art" aria-hidden="true">
+        <HangingTiles />
+        <p className="auth-art-copy">
+          <span className="h3 block">Every booking, in one place.</span>
+          <span className="mt-3 block text-d-fg-2">Quotes, shoot dates and deliveries for clients. The studio for our team.</span>
+        </p>
+      </aside>
     </section>
   );
 }

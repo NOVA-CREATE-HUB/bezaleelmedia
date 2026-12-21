@@ -1,0 +1,63 @@
+{
+  "services": [
+    {
+      "slug": "videography",
+      "title": "Videography and cinematography"
+    },
+    {
+      "slug": "photography",
+      "title": "Photography"
+    },
+    {
+      "slug": "live-streaming",
+      "title": "Live streaming"
+    },
+    {
+      "slug": "documentaries",
+      "title": "Documentaries"
+    },
+    {
+      "slug": "corporate-production",
+      "title": "Corporate production"
+    },
+    {
+      "slug": "event-coverage",
+      "title": "Event coverage"
+    },
+    {
+      "slug": "branding",
+      "title": "Celebrity and political branding"
+    },
+    {
+      "slug": "consultancy",
+      "title": "Media consultancy"
+    }
+  ],
+  "budget_ranges": [
+    {
+      "id": 1,
+      "label": "Under GH₵ 5,000"
+    },
+    {
+      "id": 2,
+      "label": "GH₵ 5,000 to 15,000"
+    },
+    {
+      "id": 3,
+      "label": "GH₵ 15,000 to 40,000"
+    },
+    {
+      "id": 4,
+      "label": "GH₵ 40,000 to 100,000"
+    },
+    {
+      "id": 5,
+      "label": "Over GH₵ 100,000"
+    },
+    {
+      "id": 6,
+      "label": "Not sure yet"
+    }
+  ],
+  "booking_intro": "Tell us what you are planning. We reply within one working day with questions, a plan and a quote."
+}

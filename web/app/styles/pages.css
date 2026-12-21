@@ -1,0 +1,295 @@
+/*
+ * Inner pages, laid out like the reference site's product pages: a dark
+ * hero with something hanging over its edge, alternating split sections,
+ * ruled lists, grey panels and a centred close. Tokens come from app.css.
+ */
+@layer components {
+  /* Dark opening of an inner page. */
+  .phero {
+    --over: clamp(120px, 16vw, 260px);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+    background: var(--color-ink);
+    color: #fff;
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    padding-top: calc(var(--nav-top) + var(--nav-h) + clamp(56px, 8vw, 120px));
+    padding-bottom: clamp(72px, 9vw, 128px);
+  }
+  .phero[data-over] {
+    padding-bottom: calc(var(--over) + clamp(40px, 5vw, 72px));
+  }
+  .phero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -30%;
+    width: 1100px;
+    height: 680px;
+    translate: -50%;
+    border-radius: 50%;
+    background: #aedd46;
+    opacity: 0.12;
+    filter: blur(140px);
+    pointer-events: none;
+  }
+  .phero .sub {
+    color: hsl(0 0% 100% / 0.65);
+  }
+  .phero :focus-visible {
+    outline-color: #fff;
+  }
+  .phero-title {
+    margin-top: clamp(14px, 1.6vw, 22px);
+    max-width: 16ch;
+    font: 500 clamp(40px, min(7vw, 12vh), 104px) / 0.98 var(--font-sans);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  /* What hangs over the hero's bottom edge. */
+  .phero-over {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(var(--over, clamp(120px, 16vw, 260px)) * -1);
+    max-width: 1240px;
+  }
+  .phero-over[data-width="narrow"] {
+    max-width: 1000px;
+  }
+
+  /* A white frame around a photo or player, floating on a soft shadow. */
+  .frame {
+    padding: clamp(8px, 1vw, 14px);
+    border-radius: calc(var(--radius-card) + 6px);
+    background: var(--color-sheet);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.04),
+      0 50px 100px -40px rgb(10 17 12 / 0.45);
+  }
+  .frame > * {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  /* Two-column section. */
+  .split {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .split {
+      grid-template-columns: 1fr 1.15fr;
+    }
+    .split[data-flip] .split-copy {
+      order: 2;
+    }
+  }
+  .split-copy {
+    display: grid;
+    gap: clamp(14px, 1.6vw, 22px);
+    align-content: center;
+  }
+  .split-visual {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: clamp(300px, 34vw, 480px);
+    padding: clamp(20px, 3vw, 48px);
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+  }
+  .split-visual[data-tone="ink"] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .split-visual[data-tone="bare"] {
+    padding: 0;
+    background: none;
+  }
+
+  /* A list ruled by hairlines. */
+  .ticks {
+    display: grid;
+    max-width: 44ch;
+    margin-top: 8px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .ticks > * {
+    padding: 13px 0;
+    border-top: 1px solid var(--color-line);
+    font-size: 15px;
+  }
+
+  /* A quiet grey pill button for the light sheet. */
+  .btn-soft {
+    background: var(--color-panel);
+    color: var(--color-fg);
+  }
+  .btn-soft:hover {
+    background: var(--color-line);
+  }
+
+  /* Segmented filter, like the reference site's layout switcher. */
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--color-panel);
+  }
+  .seg a,
+  .seg button {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: 500 14px/1 var(--font-sans);
+    color: var(--color-fg-2);
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg a:hover,
+  .seg button:hover {
+    color: var(--color-fg);
+  }
+  .seg [aria-current="page"],
+  .seg [aria-pressed="true"] {
+    background: var(--color-sheet);
+    color: var(--color-fg);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  }
+
+  /* Round arrow in the corner of a link card. */
+  .go {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-sheet);
+    transition: translate 0.3s var(--ease-soft);
+  }
+  .group:hover .go {
+    translate: 3px 0;
+  }
+
+  /* Project card. */
+  .pcard {
+    display: flex;
+    flex-direction: column;
+  }
+  .pcard-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.16);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    font: 400 12px/1 var(--font-mono);
+    color: #fff;
+  }
+
+  /* Click-to-play video. */
+  .vplayer {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    color: #fff;
+    text-align: left;
+  }
+  .vplayer-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .vplayer-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(10 17 12 / 0.75), transparent 45%);
+  }
+  .vplayer-play {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 6vw, 76px);
+    height: clamp(56px, 6vw, 76px);
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--color-lime);
+    color: var(--color-ink);
+    box-shadow: 0 12px 40px -10px rgb(197 244 94 / 0.6);
+    transition: scale 0.3s var(--ease-soft);
+  }
+  .vplayer-cover:hover .vplayer-play {
+    scale: 1.08;
+  }
+  .vplayer-meta {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(14px, 2vw, 28px);
+    font-weight: 500;
+  }
+
+  /* CMS body in a readable column; media steps out wider. */
+  .blocks {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+    max-width: 720px;
+    margin-inline: auto;
+  }
+  .blocks-wide {
+    width: min(1000px, 100%);
+    justify-self: center;
+  }
+  @media (min-width: 1100px) {
+    .blocks-wide {
+      width: 1000px;
+      max-width: none;
+      margin-inline: -140px;
+    }
+  }
+  .prose-b {
+    display: grid;
+    gap: 1em;
+    font-size: clamp(17px, 1.3vw, 19px);
+    line-height: 1.65;
+    color: #2b2b2b;
+  }
+  .prose-b a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-b ul,
+  .prose-b ol {
+    padding-left: 1.2em;
+    list-style: revert;
+  }
+  .prose-b strong {
+    font-weight: 600;
+  }
+}

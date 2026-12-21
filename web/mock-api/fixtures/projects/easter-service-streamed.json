@@ -1,0 +1,166 @@
+{
+  "slug": "easter-service-streamed",
+  "title": "Easter service, streamed",
+  "client": {
+    "name": "Nkabom Choir",
+    "logo": null
+  },
+  "client_name": "Nkabom Choir",
+  "services": [
+    {
+      "slug": "live-streaming",
+      "title": "Live streaming"
+    },
+    {
+      "slug": "event-coverage",
+      "title": "Event coverage"
+    }
+  ],
+  "medium": "mixed",
+  "year": 2025,
+  "location": "Tema",
+  "cover": "@photo:choir",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "An Easter service streamed live for a congregation at home and abroad, with a choir recording and photographs of the day.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "The brief",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>We streamed the full service with two cameras and dedicated choir microphones, then mixed a separate recording of the choir for release. A photographer covered the morning for the church's archive.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "quote",
+      "value": {
+        "text": "Members watching from London said it sounded like they were in the pews.",
+        "attribution": "Choir director, Nkabom Choir"
+      }
+    }
+  ],
+  "gallery": [
+    "@photo:choir",
+    "@photo:broadcast",
+    "@photo:crew",
+    "@photo:festival",
+    "@photo:gimbal"
+  ],
+  "videos": [
+    "@video:choir",
+    {
+      "id": 108,
+      "title": "Easter service, streamed (demo film)",
+      "provider": "file",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Drone_or_view_of_a_Mudhouse_House_01.webm/Drone_or_view_of_a_Mudhouse_House_01.webm.1080p.vp9.webm",
+      "embed_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Drone_or_view_of_a_Mudhouse_House_01.webm/Drone_or_view_of_a_Mudhouse_House_01.webm.1080p.vp9.webm",
+      "poster": "@photo:aerial",
+      "duration_seconds": 13
+    }
+  ],
+  "credits": [
+    {
+      "role": "Director",
+      "name": "Nana Yaw Ofori (demo)"
+    },
+    {
+      "role": "Lead photographer",
+      "name": "Akosua Asare (demo)"
+    },
+    {
+      "role": "Editor",
+      "name": "Abena Quaye (demo)"
+    },
+    {
+      "role": "Producer",
+      "name": "Bezaleel Media"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "founders-summit-accra",
+      "title": "Founders Summit Accra",
+      "client": {
+        "name": "Asante Founders Network",
+        "logo": null
+      },
+      "client_name": "Asante Founders Network",
+      "services": [
+        {
+          "slug": "corporate-production",
+          "title": "Corporate production"
+        },
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:conference",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Easter service, streamed",
+    "description": "An Easter service streamed live for a congregation at home and abroad, with a choir recording and photographs of the day.",
+    "share_image": "@photo:choir"
+  }
+}

@@ -1,0 +1,246 @@
+/* Work, project and showreel pages. */
+@layer components {
+  /* The filter card hanging over the hero's edge. */
+  .work-filters {
+    display: grid;
+    gap: 18px;
+    padding: clamp(18px, 2.4vw, 32px);
+    border-radius: var(--radius-card);
+    background: var(--color-sheet);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.04),
+      0 50px 100px -40px rgb(10 17 12 / 0.45);
+  }
+  .work-filters-row {
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 768px) {
+    .work-filters-row {
+      grid-template-columns: 96px 1fr;
+      align-items: start;
+    }
+    .work-filters-row > .eb {
+      padding-top: 12px;
+    }
+  }
+  .work-filters .seg {
+    justify-self: start;
+  }
+  .work-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .work-chips a {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
+    font: 500 14px/1 var(--font-sans);
+    color: var(--color-fg-2);
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .work-chips a:hover {
+    color: var(--color-fg);
+    box-shadow: inset 0 0 0 1px var(--color-fg);
+  }
+  .work-chips a[aria-current="page"] {
+    background: var(--color-fg);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  /* The project grid: first card big, last card stretched to end on a full row. */
+  .work-grid {
+    display: grid;
+    gap: 12px;
+    grid-auto-rows: clamp(260px, 70vw, 360px);
+  }
+  @media (min-width: 640px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: clamp(240px, 30vw, 340px);
+    }
+    .work-grid > [data-big],
+    .work-grid > [data-sm="wide"] {
+      grid-column: span 2;
+    }
+  }
+  @media (min-width: 1024px) {
+    .work-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: clamp(240px, 22vw, 380px);
+    }
+    .work-grid > [data-big] {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .work-grid > [data-sm="wide"] {
+      grid-column: auto;
+    }
+    .work-grid > [data-lg="wide"] {
+      grid-column: span 2;
+    }
+    .work-grid > [data-lg="full"] {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* Cards fill their grid cell (outside the layers, so it wins over the card's aspect ratio). */
+.work-grid > li > .pcard,
+.work-fill > .pcard {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/*
+ * A project with no cover photo yet: the dark studio surface with a soft
+ * lime glow instead of a grey box. (Shared ProjectCard; could move to
+ * pages.css.)
+ */
+.pcard:not(:has(.photo-card-img)) {
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgb(174 221 70 / 0.22), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgb(38 48 42 / 0.9), transparent 70%),
+    var(--color-ink);
+}
+.pcard:not(:has(.photo-card-img))::after {
+  background: none;
+}
+
+@layer components {
+  /* Gallery: columns, each photo at its own proportions. */
+  .work-gallery {
+    columns: 1;
+    column-gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .work-gallery {
+      columns: 2;
+    }
+  }
+  @media (min-width: 1024px) {
+    .work-gallery {
+      columns: 3;
+    }
+  }
+  .work-gallery > li {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .work-gallery-item {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    cursor: zoom-in;
+  }
+  .work-gallery-item img {
+    transition: scale 0.8s var(--ease-soft);
+  }
+  .work-gallery-item:hover img {
+    scale: 1.03;
+  }
+  .work-lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: clamp(12px, 3vw, 40px);
+    background: rgb(10 17 12 / 0.96);
+    border: 0;
+  }
+  .work-lightbox::backdrop {
+    background: rgb(10 17 12 / 0.6);
+  }
+  .work-lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .work-lightbox-figure {
+    display: grid;
+    gap: 14px;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .work-lightbox-img {
+    max-width: 100%;
+    max-height: calc(100dvh - 120px);
+    width: auto;
+    height: auto;
+    margin-inline: auto;
+    border-radius: 14px;
+    object-fit: contain;
+  }
+  .work-lightbox :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Facts about a project, ruled like the reference site's detail grid. */
+  .work-facts {
+    display: grid;
+    gap: 0 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 1024px) {
+    .work-facts {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .work-facts > div {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .work-facts dd {
+    font-weight: 500;
+  }
+  .work-facts a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-2);
+    text-underline-offset: 4px;
+  }
+  .work-facts a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* A quote in a dark panel. */
+  .work-quote {
+    display: grid;
+    align-content: space-between;
+    gap: 28px;
+    padding: clamp(24px, 3.4vw, 48px);
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Reels side by side: the player sets the height, both columns weigh the same. */
+  .split[id^="reel-"] .split-visual {
+    min-height: 0;
+  }
+  @media (min-width: 1024px) {
+    .split[id^="reel-"] {
+      grid-template-columns: 1fr 1.4fr;
+    }
+    .split[id^="reel-"][data-flip] {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+}
+
+/* A player with no poster yet: the studio surface, not a flat black box. */
+.vplayer-cover:not(:has(img)) {
+  background:
+    radial-gradient(100% 90% at 80% 0%, rgb(174 221 70 / 0.2), transparent 60%),
+    var(--color-ink);
+}

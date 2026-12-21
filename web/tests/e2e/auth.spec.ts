@@ -19,7 +19,7 @@ test("the home page has a Log in button that opens the sign-in page", async ({ p
   await page.goto("/");
   await page.getByRole("link", { name: "Log in" }).click();
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Welcome back");
 });
 
 test("a client signs in and lands in their account", async ({ page }) => {

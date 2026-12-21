@@ -1,0 +1,145 @@
+{
+  "slug": "akwasidae-durbar",
+  "title": "The Akwasidae durbar",
+  "client": null,
+  "client_name": null,
+  "services": [
+    {
+      "slug": "event-coverage",
+      "title": "Event coverage"
+    },
+    {
+      "slug": "photography",
+      "title": "Photography"
+    }
+  ],
+  "medium": "photo",
+  "year": 2025,
+  "location": "Kumasi",
+  "cover": "@photo:festival",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "Photographs of the Akwasidae durbar in Kumasi: the procession, the drums and the court in full regalia.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "The brief",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>A durbar is a day of protocol as much as celebration. We worked with the palace in advance so the photographers knew where they could stand and when to step back.</p>"
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<p>The set of sixty photographs was delivered for the palace archive and for the press.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:festival",
+    "@photo:portrait",
+    "@photo:photographer",
+    "@photo:choir",
+    "@photo:market",
+    "@photo:wedding"
+  ],
+  "videos": [
+    "@video:festival"
+  ],
+  "credits": [
+    {
+      "role": "Lead photographer",
+      "name": "Akosua Asare (demo)"
+    },
+    {
+      "role": "Second photographer",
+      "name": "Kofi Amankwah (demo)"
+    },
+    {
+      "role": "Retouching",
+      "name": "Bezaleel post team"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "portraits-for-a-candidate",
+      "title": "Portraits for a candidate",
+      "client": null,
+      "client_name": "A parliamentary candidate",
+      "services": [
+        {
+          "slug": "branding",
+          "title": "Celebrity and political branding"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2024,
+      "location": "Cape Coast",
+      "cover": "@photo:rally",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "The Akwasidae durbar",
+    "description": "Photographs of the Akwasidae durbar in Kumasi: the procession, the drums and the court in full regalia.",
+    "share_image": "@photo:festival"
+  }
+}
