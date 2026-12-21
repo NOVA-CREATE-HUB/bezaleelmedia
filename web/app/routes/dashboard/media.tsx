@@ -1,4 +1,5 @@
 import { data, Form, Link, useNavigation, useSearchParams } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/media";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -180,6 +181,7 @@ export function meta() {
 
 export default function MediaPage({ loaderData, actionData }: Route.ComponentProps) {
   const { filters, count, pageSize, pages, items, collections, missing, canDelete } = loaderData;
+  const liveSearch = useLiveSearch(filters.q);
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const loading = navigation.state === "loading" && navigation.location?.pathname === "/dashboard/media";
@@ -228,7 +230,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
       <UploadPanel collections={collections} open={count === 0 && !filtered} last={uploadResult} />
 
       <Form
-        key={`${filters.q}|${filters.kind}|${filters.collection}|${filters.missingAlt}`}
+        key={`${filters.kind}|${filters.collection}|${filters.missingAlt}`}
         method="get"
         className="media-filters"
         role="search"
@@ -238,7 +240,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
           <label htmlFor="q" className="sr-only">
             Search
           </label>
-          <input id="q" name="q" type="search" defaultValue={filters.q} placeholder="Search titles, alt text, tags or credits" className="input" />
+          <input id="q" name="q" type="search" defaultValue={filters.q} {...liveSearch} placeholder="Search titles, alt text, tags or credits" className="input" />
         </div>
         <fieldset className="media-chips">
           <legend className="sr-only">Type</legend>

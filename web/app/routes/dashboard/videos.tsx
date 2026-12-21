@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { data, Form, Link, redirect, useNavigation, useSearchParams } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/videos";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -103,6 +104,7 @@ export function meta() {
 
 export default function VideosPage({ loaderData, actionData }: Route.ComponentProps) {
   const { q, showreelOnly, count, videos, reel, images, files } = loaderData;
+  const liveSearch = useLiveSearch(q);
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const busy = navigation.state === "submitting";
@@ -210,12 +212,12 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
         </section>
       </div>
 
-      <Form key={`${q}|${showreelOnly}`} method="get" className="media-filters" role="search" aria-label="Filter videos">
+      <Form key={String(showreelOnly)} method="get" className="media-filters" role="search" aria-label="Filter videos">
         <div className="field media-filter-search">
           <label htmlFor="q" className="sr-only">
             Search
           </label>
-          <input id="q" name="q" type="search" defaultValue={q} placeholder="Video title" className="input" />
+          <input id="q" name="q" type="search" defaultValue={q} {...liveSearch} placeholder="Video title" className="input" />
         </div>
         <label className="media-check media-filters-check">
           <input type="checkbox" name="showreel" value="true" defaultChecked={showreelOnly} />

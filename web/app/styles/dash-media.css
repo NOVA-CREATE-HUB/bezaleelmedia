@@ -37,12 +37,13 @@
   .media-filters .input {
     height: 44px;
   }
-  .media-filters-check {
+  .media-filters .media-filters-check {
+    display: inline-flex;
     align-items: center;
     min-height: 44px;
     font-size: 14px;
   }
-  .media-filters-check input {
+  .media-filters .media-filters-check input {
     margin-top: 0;
   }
   .media-filter-btn {
@@ -132,7 +133,7 @@
     list-style: none;
   }
   .media-upload:not([open]) {
-    padding-block: 10px;
+    padding-block: 14px;
   }
   .media-upload > summary::-webkit-details-marker {
     display: none;
@@ -140,7 +141,7 @@
   .media-upload-summary {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 6px 16px;
     min-height: 44px;

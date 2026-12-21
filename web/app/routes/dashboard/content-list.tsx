@@ -1,4 +1,5 @@
 import { data, Form, Link, redirect, useNavigation } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/content-list";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -63,6 +64,7 @@ function link(type: string, status: string, q: string, page = 1): string {
 
 export default function ContentList({ loaderData }: Route.ComponentProps) {
   const { type, filters, counts, count, rows, hasNext, hasPrevious, deleted } = loaderData;
+  const liveSearch = useLiveSearch(filters.q);
   const def = TYPES[type];
   const navigation = useNavigation();
   const loading = navigation.state === "loading" && navigation.location.pathname === `/dashboard/content/${type}`;
@@ -110,12 +112,12 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
         </nav>
       ) : null}
 
-      <Form key={filters.q} method="get" className="content-search" role="search" aria-label={`Search ${def.plural.toLowerCase()}`}>
+      <Form method="get" className="content-search" role="search" aria-label={`Search ${def.plural.toLowerCase()}`}>
         {filters.status ? <input type="hidden" name="status" value={filters.status} /> : null}
         <label htmlFor="q" className="sr-only">
           Search
         </label>
-        <input id="q" name="q" type="search" defaultValue={filters.q} className="input" placeholder={`Search ${def.plural.toLowerCase()}`} />
+        <input id="q" name="q" type="search" defaultValue={filters.q} {...liveSearch} className="input" placeholder={`Search ${def.plural.toLowerCase()}`} />
         <button type="submit" className="btn btn-secondary">
           Search
         </button>

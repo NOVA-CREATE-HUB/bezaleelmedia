@@ -1,4 +1,5 @@
 import { data, Form, Link, redirect, useNavigation } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/enquiries";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -76,6 +77,7 @@ function pageLink(filters: Route.ComponentProps["loaderData"]["filters"], page: 
 
 export default function Enquiries({ loaderData }: Route.ComponentProps) {
   const { filters, count, rows, hasNext, hasPrevious, canExport, exportQuery } = loaderData;
+  const liveSearch = useLiveSearch(filters.q);
   const navigation = useNavigation();
   const loading = navigation.state === "loading" && navigation.location.pathname === "/dashboard/enquiries";
   const filtered = Boolean(filters.status || filters.kind || filters.q);
@@ -102,9 +104,9 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
         ) : null}
       </header>
 
-      {/* Keyed by the filters, so "Clear" and the back button reset the fields too. */}
+      {/* Keyed by the menus, so "Clear" and the back button reset them; the search box follows the URL itself. */}
       <Form
-        key={`${filters.status}|${filters.kind}|${filters.q}`}
+        key={`${filters.status}|${filters.kind}`}
         method="get"
         className="panel inbox-filters"
         role="search"
@@ -117,6 +119,7 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
             name="q"
             type="search"
             defaultValue={filters.q}
+            {...liveSearch}
             placeholder="Name, email, phone or reference"
             className="input"
           />
