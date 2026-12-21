@@ -71,10 +71,10 @@ VibeCodingHackathon/                 # git root
   web/                               # partner: React Router 7 (public site + dashboard); rename here and in testing.md if their folder differs
   Bezaleel-Media-Backend/            # you: Django
     manage.py
-    config/  settings.py  settings_e2e.py  urls.py  wsgi.py
+    core/    settings.py  settings_e2e.py  urls.py  wsgi.py
     apps/
-      core/          mixins, SiteSettings, Menu, HomePage, ActivityLog, roles, preview, throttling, seed_demo, e2e_server
-      accounts/      dashboard auth endpoints, user management
+      common/        mixins, SiteSettings, Menu, HomePage, ActivityLog, roles, preview, throttling, seed_demo, e2e_server
+      authentication/ User model, dashboard auth endpoints, user management
       media_library/ MediaAsset, Collection, Video, renditions, presigned uploads
       pages/         Page (block body)
       services/      Service
@@ -91,7 +91,7 @@ Each app has `models.py`, `serializers.py` (public), `dashboard_serializers.py`,
 ## Build order (stay demo-able at every step)
 
 1. **Skeleton + deploy (first hour).** Env settings, spectacular, WhiteNoise, Postgres, `TIME_ZONE="Africa/Accra"`. Deploy, then give the partner the live `/api/docs/` URL.
-2. **Core + accounts + roles.** Mixins, the `setup_roles` command, dashboard login/refresh/logout/me, ActivityLog. The partner can start the dashboard shell now.
+2. **Common + authentication + roles.** Mixins, the `setup_roles` command, dashboard login/refresh/logout/me, ActivityLog. The partner can start the dashboard shell now.
 3. **Media library.** Presigned upload → confirm → renditions, placeholder, focal point, and the Image/Video serializers that every other endpoint uses.
 4. **Portfolio spine.** Service, Project, Video/showreel, Client, Testimonial. Public endpoints first, then dashboard CRUD + submit/publish/unpublish + preview link.
 5. **Site, home and menus.** Public `/site/` and `/home/` plus their dashboard editors.

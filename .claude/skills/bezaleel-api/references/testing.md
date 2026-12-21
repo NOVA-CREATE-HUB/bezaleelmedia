@@ -14,12 +14,12 @@ Agreed with the partner: **nothing reaches GitHub unless both gates pass.** Thei
 
 ```
 cd Bezaleel-Media-Backend
-python manage.py e2e_server --settings=config.settings_e2e --port 8099
+python manage.py e2e_server --settings=core.settings_e2e --port 8099
 ```
 
 `--settings` works the same in PowerShell, cmd, bash and Playwright's `webServer.command`. The partner's `playwright.config.ts` can point at it with `cwd: "../Bezaleel-Media-Backend"` and `url: "http://127.0.0.1:8099/api/health/"`.
 
-## 2. `config/settings_e2e.py`
+## 2. `core/settings_e2e.py`
 
 ```python
 from .settings import *  # noqa: F401,F403
@@ -37,7 +37,7 @@ STORAGES = {
 MEDIA_ROOT = BASE_DIR / "e2e_media"
 MEDIA_URL = "/media/"
 USE_S3 = False                                   # media/upload-url returns {"method": "direct"}
-EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]   # fast; test only
 FRONTEND_SHARED_SECRET = "e2e-shared-secret"
 E2E_PASSWORD = env("E2E_PASSWORD", default="Bezaleel-e2e-2026!")
@@ -49,7 +49,7 @@ Serve media in e2e by adding `static(settings.MEDIA_URL, document_root=settings.
 
 `.gitignore`: `e2e.sqlite3`, `e2e_media/`, `.schema-check.yml`.
 
-## 3. `apps/core/management/commands/e2e_server.py`
+## 3. `apps/common/management/commands/e2e_server.py`
 
 ```python
 import shutil
@@ -69,7 +69,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, port, no_serve, **options):
         if not getattr(settings, "E2E_MODE", False):
-            raise CommandError("Refusing to run: use --settings=config.settings_e2e")
+            raise CommandError("Refusing to run: use --settings=core.settings_e2e")
         connections.close_all()                       # Windows can't delete an open SQLite file
         Path(settings.DATABASES["default"]["NAME"]).unlink(missing_ok=True)
         shutil.rmtree(settings.MEDIA_ROOT, ignore_errors=True)
@@ -98,7 +98,7 @@ The `.test` TLD can never be real. These accounts never exist in production, bec
 `pyproject.toml`:
 ```toml
 [tool.pytest.ini_options]
-DJANGO_SETTINGS_MODULE = "config.settings_e2e"
+DJANGO_SETTINGS_MODULE = "core.settings_e2e"
 python_files = ["test_*.py"]
 addopts = "-q --strict-markers"
 ```
@@ -134,7 +134,7 @@ ignore = ["DJ001"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "S105", "S106"]
-"config/settings_e2e.py" = ["S105", "F405"]
+"core/settings_e2e.py" = ["S105", "F405"]
 ```
 
 ## 7. Shared pre-push hook (`.githooks/pre-push` at the repo root)
@@ -152,8 +152,8 @@ echo "== Backend gate =="
 cd "$root/Bezaleel-Media-Backend"
 "$PY" -m ruff check .
 "$PY" -m ruff format --check .
-"$PY" manage.py makemigrations --check --dry-run --settings=config.settings_e2e
-"$PY" manage.py spectacular --validate --fail-on-warn --file .schema-check.yml --settings=config.settings_e2e
+"$PY" manage.py makemigrations --check --dry-run --settings=core.settings_e2e
+"$PY" manage.py spectacular --validate --fail-on-warn --file .schema-check.yml --settings=core.settings_e2e
 rm -f .schema-check.yml
 "$PY" -m pytest
 

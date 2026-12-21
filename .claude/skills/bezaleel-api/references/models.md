@@ -4,7 +4,7 @@ Contents: 1. Core mixins and workflow · 2. Site-wide content · 3. Media librar
 
 These are target shapes. If you rename anything, update `public-api.md` / `dashboard-api.md` and tell the frontend partner.
 
-## 1. Core mixins and workflow (`apps/core/models.py`)
+## 1. Core mixins and workflow (`apps/common/models.py`)
 
 ```python
 from django.conf import settings
@@ -58,7 +58,7 @@ class SEOFields(models.Model):
 
 Serialised as `"seo": {"title", "description", "share_image"}`. Empty values fall back to the defaults in `SiteSettings`, and **the backend does that fallback**, so the frontend always gets a complete block.
 
-**Workflow transitions.** These are service functions in `apps/core/workflow.py`, never raw status edits from a serializer:
+**Workflow transitions.** These are service functions in `apps/common/workflow.py`, never raw status edits from a serializer:
 
 | Action | From | To | Who |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Each transition checks the role, validates required fields for going live (cover
 **Permissions.** These are custom global permissions declared on `SiteSettings.Meta.permissions`, assigned to groups by `setup_roles`:
 `publish_content`, `manage_settings`, `manage_menus`, `manage_users`, `export_enquiries`, `view_activity`. Check them as `user.has_perm("core.publish_content")`. Use one permission per capability, not one per model: per-model codenames collide in `has_perm("app.publish")` checks.
 
-## 2. Site-wide content (`apps/core`)
+## 2. Site-wide content (`apps/common`)
 
 **SiteSettings** (singleton: `save()` forces `pk=1`; `load()` → `get_or_create(pk=1)`)
 - `site_name`, `tagline`
@@ -151,7 +151,7 @@ Run this synchronously in the "confirm upload" request. A 4000px JPEG takes abou
 - `title`, `provider` (`youtube` | `vimeo` | `file`), `url`, `file` FK MediaAsset (null, for `file`), `poster` FK MediaAsset, `duration_seconds`, `is_showreel`, `showreel_order`, `is_main_showreel` (saving one clears the others), `is_demo`
 - `provider` and the embed ID are parsed from `url` in `clean()`. `embed_url` uses `youtube-nocookie.com/embed/<id>` or `player.vimeo.com/video/<id>`. Reject unknown hosts with a human message.
 
-## 4. Block bodies (`apps/core/blocks.py`)
+## 4. Block bodies (`apps/common/blocks.py`)
 
 Pages, services, projects and posts store `body = JSONField(default=list)`, a list of `{id, type, value}`. The DB stores **references** (image IDs). The public serializer **expands** them into full Image/Video objects.
 
@@ -205,11 +205,11 @@ All are `Publishable` + `SEOFields` with `slug = SlugField(unique=True)` (auto-s
 - `reference` (CharField, unique): set in `save()` once the pk exists → `f"BZL-{created_at.year}-{pk:04d}"`
 - Booking requires `service` and `budget`. Contact requires neither. Both require name, email, description and consent.
 
-## 7. ActivityLog (`apps/core`)
+## 7. ActivityLog (`apps/common`)
 
 `actor` FK User (null), `action` (`created`, `updated`, `submitted`, `published`, `unpublished`, `rejected`, `deleted`, `exported`, `logged_in`, `uploaded`), `content_type` FK ContentType (null), `object_id`, `object_label`, `note`, `created_at`. Write it from the dashboard views and workflow functions (explicit calls, not signals), so seed scripts don't flood it.
 
-## 8. Seed data (`apps/core/management/commands/seed_demo.py`)
+## 8. Seed data (`apps/common/management/commands/seed_demo.py`)
 
 - **Deterministic.** Fixed slugs, fixed `published_at` dates, no randomness, `update_or_create` keyed on slug or path. The partner's Playwright tests assert on this data, so changing seeded titles breaks their suite. Treat seed changes like API changes.
 - Contents: SiteSettings, `main` + `footer` menus, HomePage headings, 8 services with specific copy, 9 projects (3 per `medium`, spread across services, 3 featured), 1 main showreel + 2 reels, 6 clients, 4 testimonials, 3 posts, an About page, budget ranges, plus 1 draft and 1 in-review project (for the workflow demo).
