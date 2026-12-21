@@ -53,6 +53,7 @@ App responsibilities:
 | `pages` | Page (path-addressed, block body) |
 | `blog` | Post |
 | `enquiries` | Enquiry, BudgetRange, export |
+| `customers` | CustomerProfile, customer sign-up, email verification, password reset, "My bookings", booking messages, quotes, reference files, review submission |
 
 ## 4. Milestones
 
@@ -131,6 +132,34 @@ Estimates are focused hours for one developer. The deadline isn't confirmed yet 
 
 **Handoff:** Book a Project and Contact pages, the dashboard inbox and export. The partner's frontend server must forward `X-Client-IP` + `X-Frontend-Secret` on the POST.
 
+### M5C: Customer accounts and portal (Should, ~4h; added so customers take part, not just browse)
+
+Customers get their own accounts so they can follow and shape their project after booking. **Booking stays open to guests**: an account is offered, never forced, because a sign-up wall in front of the booking form would cost enquiries and UX marks.
+
+**Design rules**
+- One `User` model, with customers in a **Customer** group and no staff groups. Every `/dashboard/` endpoint rejects customers (`403`), and every `/account/` endpoint shows only the signed-in customer's own records (object-level checks, tested).
+- **Verify the email before linking past bookings.** Guest enquiries with the same email are attached to the account only after the customer clicks the verification link. Otherwise anyone could register with someone else's email and read their bookings.
+- Same login flow as staff (JWT through the frontend server), with separate, rate-limited sign-up and password-reset endpoints, and no account enumeration.
+- Customer emails (verification, password reset, status updates, new messages) need a real mail provider in production, which makes open question 6 a blocker for this milestone.
+
+| # | Task | Priority | Done when |
+|---|---|---|---|
+| M5C.1 | `customers` app: `CustomerProfile` (phone, organisation, marketing consent), Customer group in `setup_roles`; `Enquiry.customer` FK (null for guests) | Must | Migrations committed |
+| M5C.2 | `account/register/` (name, email, phone, password), `account/verify-email/` (signed token), `account/password-reset/` + `account/password-reset/confirm/` (Django token generator); login reuses `auth/login/`, and `/me/` returns `role: "customer"` | Must | Unverified customers can sign in but see no linked guest bookings; reset tokens single-use and time-limited |
+| M5C.3 | Booking while signed in: `POST /enquiries/` attaches `customer` automatically and pre-fills name/email/phone; on verification, link earlier guest enquiries with the same email | Must | Tests: a verified account sees its guest bookings; an unverified one doesn't |
+| M5C.4 | `account/bookings/` list + detail: reference, service, dates, budget, a **status timeline** (received → in progress → quoted → booked → completed) and customer-safe notes. Staff internal notes and IP never appear | Must | Customer A gets `404` for customer B's booking |
+| M5C.5 | **Booking messages**: `EnquiryMessage` (author, body, created_at, `is_internal`). Customer reads and posts on their booking; staff reply from the dashboard inbox; internal staff notes stay hidden; email notification each way | Must | Thread visible to both sides; internal messages never reach the customer API |
+| M5C.6 | **Quotes**: `Quote` (enquiry, amount in GHS, description, optional PDF, valid until, status sent/accepted/declined). Publisher+ sends from the dashboard; the customer accepts or declines in the portal; accepting moves the enquiry to `booked` and logs it | Should | Status changes logged; expired quote can't be accepted |
+| M5C.7 | **Reference files**: customer uploads briefs, mood boards and scripts to their booking (presigned upload, same limits as the media library, private: not in the public media library) | Should | Files visible only to that customer and staff |
+| M5C.8 | **Leave a review**: once a booking is `completed`, the customer submits a testimonial (quote, role, consent to publish). It enters the **review queue as in_review**; a Publisher approves it before it appears on the site | Should | Never auto-published; real customer reviews are flagged `is_demo=False` |
+| M5C.9 | Account management: edit profile, change password, delete account (anonymises their enquiries and messages instead of deleting staff records) | Should | Deletion test: bookings kept for staff, personal data removed |
+| M5C.10 | Dashboard side: customer column and filter in the enquiry inbox, message thread with reply box, "send quote" action, customer list (Administrator) | Must | Staff can run a whole booking conversation from the dashboard |
+| M5C.11 | Test-mode login `customer@e2e.test` with two seeded bookings (one with a message thread and a sent quote) | Must | Partner's e2e suite can sign in as a customer |
+
+**Could (only if everything above is done):** private **client delivery galleries**, where Bezaleel uploads final photos and video previews to a booking and the customer views, favourites and downloads them. It's the most useful feature for a media company, and also the largest, so it's left until last.
+
+**Handoff:** the partner builds `/account` (sign up, sign in, verify, reset, my bookings, booking detail with timeline, messages, quote response, review form) and adds the thread and quote screens to the dashboard inbox.
+
 ### M6: Pages + journal (Should, ~1.5h)
 
 | # | Task | Done when |
@@ -176,15 +205,17 @@ Estimates are focused hours for one developer. The deadline isn't confirmed yet 
 | M3 | Build portfolio/services/showreel + editors + preview route | `/preview` route on their side |
 | M4 | Replace mock `/site/` and `/home/` | — |
 | M5 | Build booking/contact + inbox | `X-Client-IP` + `X-Frontend-Secret` forwarding; the shared secret set on both hosts |
+| M5C | Build the `/account` customer portal and the dashboard's message, quote and customer screens | The frontend URLs for the email links (verify, reset, booking) |
 | M8 | Run e2e against the real backend | Their Playwright `webServer` config |
 
 ## 6. Cut list (in order, if time runs short)
 
 1. M7.3 activity list endpoint (keep the log itself; the overview still shows recent activity)
-2. M6 journal (posts). Keep pages, because About is in the brief's page list.
-3. Reject action (keep submit/publish/unpublish)
-4. Presigned upload in production (fall back to direct multipart for small images, and say so in the CMS guide)
-5. XLSX export (keep CSV, which the brief accepts)
+2. M5C "Could" delivery galleries, then M5C.9 account deletion UI (keep the anonymising logic), M5C.7 reference files and M5C.6 quotes, in that order. Keep accounts, my bookings, messages and reviews: they're what makes customers part of the project.
+3. M6 journal (posts). Keep pages, because About is in the brief's page list.
+4. Reject action (keep submit/publish/unpublish)
+5. Presigned upload in production (fall back to direct multipart for small images, and say so in the CMS guide)
+6. XLSX export (keep CSV, which the brief accepts)
 
 **Never cut:** roles enforced server-side, publish/unpublish + preview, media alt text, enquiries + export, seed/test mode, the live demo path.
 
@@ -204,8 +235,9 @@ Estimates are focused hours for one developer. The deadline isn't confirmed yet 
 | ★3 | Bucket: Cloudflare R2 or S3, and its public domain | You | M2.3, M2.6 |
 | 4 | GHS budget bands for the enquiry form | You + partner (+ client) | M5 seed |
 | 5 | Which real Bezaleel photos, footage and logo we may use, and who supplies them | Client | M8.2, design marks |
-| 6 | Mail provider for enquiry notifications (or console for the demo) | You | M9.2 |
-| 7 | Frontend production URL | Partner | `FRONTEND_URL`, bucket CORS, preview links |
+| ★6 | Mail provider for enquiry and customer emails (verification, password reset, updates) | You | M5C, M9.2 |
+| 7 | Frontend production URL | Partner | `FRONTEND_URL`, bucket CORS, preview links, customer email links |
+| 8 | Should customers also be able to sign in with Google, or is email + password enough? | You + partner | M5C.2 |
 
 ## 9. Risks
 
@@ -216,4 +248,5 @@ Estimates are focused hours for one developer. The deadline isn't confirmed yet 
 | Large photo uploads fail through serverless | Presigned direct-to-bucket uploads (M2.3) |
 | All visitors share one IP behind the frontend server | Real-IP throttles with the shared secret (M1.4) |
 | Hook line endings on Windows | `.gitattributes` (M0.2) |
+| Customer accounts expose other people's bookings | Verified email before linking guest bookings; object-level permission tests on every `/account/` endpoint |
 | Time | Milestones end demo-able; cut list in §6 |
