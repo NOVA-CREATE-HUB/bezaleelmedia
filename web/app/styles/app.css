@@ -60,6 +60,13 @@
   --hb: clamp(96px, 30vw, 128px);
 }
 
+/* The string's stretch while a tile is pulled; registered so it can ease back. */
+@property --ext {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 @layer base {
   html {
     background: var(--color-floor);
@@ -101,7 +108,9 @@
     }
     /* The tiles simply hang in place: no drop, no swing, no delay. */
     .hang .ch,
-    .hang .tile {
+    .hang .arm,
+    .hang .tile,
+    .hang .tile * {
       animation: none !important;
     }
   }
@@ -391,29 +400,54 @@
     transform-origin: 50% 0;
     /*
      * The opening: each tile is lowered in slowly on its string, one after
-     * another, eases into place, swings gently to rest, then sways as before. Three
-     * animations on three properties (translate, rotate, transform), so they
-     * add up instead of replacing each other.
+     * another, eases into place, then sways (here, on translate and
+     * transform). The arm inside swings it to rest and then leans toward the
+     * pointer or follows a grab (on rotate). Separate properties, so all of
+     * it adds up instead of one replacing another.
      */
     --drop: calc(var(--l) * var(--u) + var(--hb) + var(--s) * var(--u) + 80px);
     --delay: calc(var(--n) * 220ms + 200ms);
     animation:
       drop 2.4s var(--ease-drop) var(--delay) both,
-      settle 3.6s ease-in-out calc(var(--delay) + 1.2s) both,
       sway var(--t) ease-in-out calc(var(--delay) + 1.2s) infinite alternate;
   }
-  .hang .ch::before {
+  /* Held tiles stop swaying, so they follow the hand exactly. */
+  .hang .ch.held {
+    z-index: 5;
+    animation-name: drop, none;
+  }
+  .hang .arm {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    /* Lean toward the pointer: longer strings lean further. */
+    rotate: calc(var(--mx, 0) * (-2.5deg - var(--l) * 3deg));
+    transition:
+      rotate 1.6s var(--ease-soft),
+      --ext 0.9s var(--ease-drop);
+    animation: settle 3.6s ease-in-out calc(var(--delay) + 1.2s) backwards;
+    /* The settling swing adds to the lean instead of replacing it. */
+    animation-composition: add;
+  }
+  .hang .held .arm {
+    transition: none;
+  }
+  .hang .arm::before {
     content: "";
     position: absolute;
     left: -0.75px;
     top: 0;
     width: 1.5px;
-    height: calc(var(--l) * var(--u) + var(--hb) - 4px);
+    height: calc(var(--l) * var(--u) + var(--hb) + var(--ext) - 4px);
     background: linear-gradient(transparent, hsl(0 0% 100% / 0.5) 45%);
   }
   .hang .tile {
     position: absolute;
-    top: calc(var(--l) * var(--u) + var(--hb));
+    top: calc(var(--l) * var(--u) + var(--hb) + var(--ext));
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
     left: 0;
     width: calc(var(--s) * var(--u));
     aspect-ratio: 1;
@@ -426,9 +460,53 @@
     pointer-events: auto;
     transition: scale 0.5s var(--ease-soft);
   }
-  /* A tile you point at lifts a touch (the nudge itself is in HangingTiles). */
+  /* A tile you point at lifts a touch; a held one lifts further. */
   .hang .tile:hover {
-    scale: 1.06;
+    scale: 1.05;
+  }
+  .hang .held .tile {
+    cursor: grabbing;
+    scale: 1.08;
+    animation: none;
+    filter: drop-shadow(0 30px 34px rgb(0 0 0 / 0.65));
+  }
+
+  /*
+   * What happens inside the tiles, on loops. Each element's own style is its
+   * finished state (booked, full audience), which is what reduced motion shows.
+   */
+  .hang .t-sent {
+    opacity: 0;
+    animation: t-sent 6s ease infinite;
+  }
+  .hang .t-booked {
+    animation: t-booked 6s var(--ease-soft) infinite;
+  }
+  .hang .t-pop {
+    display: inline-block;
+    animation: t-pop 2.8s var(--ease-soft) infinite;
+  }
+  .hang .t-live {
+    animation: t-live 1.8s ease-in-out infinite alternate;
+  }
+  .hang .t-count {
+    display: block;
+    height: 1.15em;
+    overflow: hidden;
+    line-height: 1.15em;
+  }
+  .hang .t-count > span {
+    display: grid;
+    translate: 0 -3.45em;
+    animation: t-roll 9.6s var(--ease-io) infinite;
+  }
+  .hang .t-play {
+    animation: t-press 3.4s var(--ease-soft) infinite;
+  }
+  .hang .t-bar > i {
+    transform-origin: 0 50%;
+    scale: 0.42 1;
+    animation: t-bar 7s linear infinite;
   }
   .hang .tile::before {
     content: "";
@@ -599,6 +677,93 @@
   }
   100% {
     rotate: 0deg;
+  }
+}
+@keyframes t-sent {
+  0%,
+  58% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes t-booked {
+  0%,
+  60% {
+    opacity: 0;
+    scale: 0.8;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  80%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes t-pop {
+  0%,
+  70% {
+    scale: 1;
+  }
+  78% {
+    scale: 1.16;
+  }
+  86% {
+    scale: 0.96;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes t-live {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes t-roll {
+  0%,
+  19% {
+    translate: 0 0;
+  }
+  25%,
+  44% {
+    translate: 0 -1.15em;
+  }
+  50%,
+  69% {
+    translate: 0 -2.3em;
+  }
+  75%,
+  100% {
+    translate: 0 -3.45em;
+  }
+}
+@keyframes t-press {
+  0%,
+  62% {
+    scale: 1;
+  }
+  70% {
+    scale: 0.82;
+  }
+  80% {
+    scale: 1.14;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes t-bar {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
   }
 }
 @keyframes sway {
