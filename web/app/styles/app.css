@@ -707,8 +707,8 @@
     border-radius: 999px;
     font: 500 12.5px/1 var(--font-mono);
     letter-spacing: 0.02em;
-    background: var(--color-lime);
-    color: var(--color-ink);
+    background: var(--color-forest);
+    color: #fff;
   }
   .role-chip[data-role="customer"] {
     background: var(--color-fg);
