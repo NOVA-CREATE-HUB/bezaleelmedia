@@ -38,13 +38,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#0e0d0c" />
+        <meta name="theme-color" content="#f5f5f5" />
         <Meta />
         <Links />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body>
         <SiteHeader site={site} />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main" tabIndex={-1} className="sheet focus:outline-none">
           {children}
         </main>
         <SiteFooter site={site} />
@@ -68,17 +68,15 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const stack = import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
 
   return (
-    <section className="frame flex flex-col gap-6 py-(--section-gap)">
-      <p className="label text-safelight">{notFound ? "404" : "Error"}</p>
-      <h1 className="font-display text-display">{title}</h1>
-      <p className="max-w-xl text-lead text-muted">{details}</p>
-      <p>
-        <a href="/" className="label inline-block rounded-full bg-bone px-5 py-3 text-ink hover:bg-safelight">
-          Back to the home page
-        </a>
-      </p>
+    <section className="w page-top flex flex-col items-start gap-6">
+      <p className="eb">{notFound ? "404" : "Error"}</p>
+      <h1 className="h1">{title}</h1>
+      <p className="sub max-w-xl text-fg-2">{details}</p>
+      <a href="/" className="btn btn-lg btn-ink mt-2">
+        Back to the home page
+      </a>
       {stack ? (
-        <pre className="overflow-x-auto rounded-lg bg-ink-raised p-4 text-sm text-muted">
+        <pre className="card w-full overflow-x-auto p-4 text-sm text-fg-2">
           <code>{stack}</code>
         </pre>
       ) : null}

@@ -57,7 +57,9 @@ Rules that keep it maintainable:
 - **The browser never calls the backend.** Loaders run on our server and call the API through `lib/api/client.server.ts`. Django needs no CORS, and its address stays private.
 - **Every response is checked against its shape** in `lib/api/schemas.ts`. If the backend changes a field, the page fails with a message naming the field, not with half a page.
 - **Field names match the backend's**, in snake_case.
-- **Components use design tokens only**: `bg-ink`, `text-bone`, `font-display`, `text-title`, `.label`, `.frame`, `var(--section-gap)`. Never raw colours or pixel sizes. When the Figma lands, the tokens change in `styles/app.css` and everything follows.
+- **Components use design tokens and shared classes only**: colours like `bg-ink`, `text-fg-2`, `bg-lime`; classes like `.w`, `.sheet`, `.h1`, `.h2`, `.h3`, `.sub`, `.eb`, `.btn`, `.btn-lime`, `.pill`, `.card`; spacing like `var(--gap)`. Never raw colours or pixel sizes. The interim look follows the team's reference site (lenslyst.com) until the UI designer's Figma lands; then the tokens change in `styles/app.css` and everything follows.
+- **A page that opens on the dark hero** exports `handle = { navTone: "dark" }` and marks the hero `data-nav-tone="dark"`, so the navigation pills start light-on-dark.
+- **Loaders that look anything up by address use `requestPath(request)`** (`lib/request-path.ts`). When someone navigates inside the site, React Router fetches `/services.data` rather than `/services`, so reading `request.url` directly finds the wrong page.
 - **Every image goes through `ResponsiveImage`**, so it always gets the right size per screen, alt text and the editor's focal point.
 
 ## Testing
@@ -68,7 +70,9 @@ Every e2e test runs at four sizes: 390 × 844 (phone), 820 × 1180 (tablet), 144
 - the page passes WCAG 2.1 AA checks with axe
 - there are no browser errors
 
-The suite builds the site once and serves it against the mock API on its own ports (`E2E_PORT`, `E2E_API_PORT`). It never reuses a server that's already running.
+The suite builds the site once and serves it against the mock API on its own ports (`E2E_PORT`, `E2E_API_PORT`). It never reuses a server that's already running. It runs with reduced motion, so animations hold still for the checks.
+
+`E2E_CHANNEL=chrome` runs the suite on your installed Chrome instead of Playwright's own browser (handy if `npx playwright install` is slow). Keep the workers low then, because installed Chrome can hang when many copies run at once: `E2E_CHANNEL=chrome E2E_WORKERS=4 npm run gate`. The same variables work for the pre-push hook: `E2E_CHANNEL=chrome E2E_WORKERS=4 git push`.
 
 **When you add a page:**
 - add its path to `PUBLIC_PAGES` in `tests/e2e/helpers.ts`

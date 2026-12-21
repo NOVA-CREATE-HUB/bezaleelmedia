@@ -1,141 +1,147 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { Link, NavLink, useLocation, useMatches } from "react-router";
 
 import { SmartLink } from "~/components/layout/SmartLink";
 import type { Site } from "~/lib/api/schemas";
-import { BOOKING_CTA, isInternal, mainNav } from "~/lib/nav";
+import { BOOKING_CTA, isInternal, mainNav, navCaption } from "~/lib/nav";
 
+/** A route that opens on a dark hero exports `handle = { navTone: "dark" }`. */
+type NavHandle = { navTone?: "dark" | "light" };
+
+/**
+ * Floating pill navigation: the wordmark and links on the left, the booking
+ * button on the right. Over a dark hero it turns light-on-dark, and goes
+ * back to dark-on-light once the hero has scrolled away. Below 1024px the
+ * links move into a small menu panel under the left pill.
+ */
 export function SiteHeader({ site }: { site: Site | null }) {
   const nav = mainNav(site);
-  const cta = BOOKING_CTA;
-  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const startsDark = useMatches().some((m) => (m.handle as NavHandle | undefined)?.navTone === "dark");
+  const [heroUnderNav, setHeroUnderNav] = useState(true);
+  const overDark = startsDark && heroUnderNav;
+  // The menu remembers the page it was opened on, so following a link closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const menuOpen = menuOpenOn === location.pathname;
+  const closeMenu = () => setMenuOpenOn(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuPanel = useRef<HTMLElement>(null);
+
+  // Light or dark pills, depending on what is under them.
+  useEffect(() => {
+    if (!startsDark) return;
+    const hero = document.querySelector("[data-nav-tone='dark']");
+    const update = () => setHeroUnderNav((hero?.getBoundingClientRect().bottom ?? 0) > 68);
+    const frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+    };
+  }, [startsDark, location.pathname]);
+
+  // Escape or a click outside closes the menu; Escape returns focus to its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMenu();
+        menuButton.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (!menuPanel.current?.contains(target) && !menuButton.current?.contains(target)) closeMenu();
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ink/95 backdrop-blur-sm">
+    <header
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 pt-[calc(var(--nav-top)+env(safe-area-inset-top,0px))] transition-colors duration-300 ${
+        overDark ? "nav-dark" : ""
+      }`}
+    >
       <a
         href="#main"
-        className="label sr-only z-50 bg-bone px-4 py-3 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="btn btn-ink pointer-events-auto sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
       >
         Skip to content
       </a>
 
-      <div className="frame flex h-(--header-height) items-center justify-between gap-6">
-        <Link to="/" className="group flex items-baseline gap-3" aria-label={`${site?.site_name ?? "Bezaleel Media Production"}, home`}>
-          <span className="font-display text-2xl leading-none tracking-tight">Bezaleel</span>
-          <span className="label hidden text-muted sm:inline">Media Production</span>
-        </Link>
-
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
-            {nav.map((item) => (
-              <li key={item.href}>
-                {isInternal(item.href) && !item.open_in_new_tab ? (
-                  <NavLink
-                    to={item.href}
-                    className={({ isActive }) =>
-                      `label py-2 transition-colors duration-300 ease-out-soft hover:text-bone ${
-                        isActive ? "text-bone underline decoration-safelight decoration-2 underline-offset-8" : "text-muted"
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                ) : (
-                  <SmartLink to={item.href} newTab={item.open_in_new_tab} className="label py-2 text-muted hover:text-bone">
-                    {item.label}
-                  </SmartLink>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <SmartLink
-            to={cta.href}
-            className="label hidden rounded-full bg-bone px-5 py-3 text-ink transition-colors duration-300 ease-out-soft hover:bg-safelight md:inline-block"
+      <div className="w flex items-start justify-between gap-2.5">
+        <div className="pill">
+          <Link
+            to="/"
+            className="flex items-baseline gap-1 py-2 pr-3.5 pl-3 text-[19px] font-bold tracking-[-0.05em]"
+            aria-label={`${site?.site_name ?? "Bezaleel Media Production"}, home`}
           >
-            {cta.label}
-          </SmartLink>
-          <button
-            type="button"
-            className="label rounded-full border border-line px-5 py-3 lg:hidden"
-            aria-haspopup="dialog"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
-          >
-            Menu
-          </button>
-        </div>
-      </div>
+            bezaleel<span className="inline-block size-1.5 rounded-full bg-lime" aria-hidden="true" />
+          </Link>
 
-      <MobileMenu site={site} open={menuOpen} onClose={() => setMenuOpen(false)} />
-    </header>
-  );
-}
-
-function MobileMenu({ site, open, onClose }: { site: Site | null; open: boolean; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const location = useLocation();
-  const nav = mainNav(site);
-  const cta = BOOKING_CTA;
-
-  // The native modal dialog traps focus and closes on Escape for us.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-    document.documentElement.style.overflow = open ? "hidden" : "";
-  }, [open]);
-
-  // Following a link closes the menu.
-  useEffect(() => {
-    onClose();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on navigation
-  }, [location.pathname]);
-
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-label="Menu"
-      onClose={onClose}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-ink text-bone backdrop:bg-ink"
-    >
-      <div className="frame flex h-full flex-col">
-        <div className="flex h-(--header-height) items-center justify-between">
-          <span className="font-display text-2xl leading-none">Bezaleel</span>
-          <button type="button" className="label rounded-full border border-line px-5 py-3" onClick={onClose}>
-            Close
-          </button>
-        </div>
-
-        <nav aria-label="Main" className="flex-1 overflow-y-auto py-8">
-          <ul className="flex flex-col gap-2">
-            {nav.map((item, i) => (
-              <li key={item.href} className="flex items-baseline gap-4">
-                <span className="label w-8 text-muted" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <SmartLink to={item.href} newTab={item.open_in_new_tab} className="font-display text-title hover:text-safelight">
+          <nav aria-label="Main" className="hidden lg:flex">
+            {nav.map((item) =>
+              isInternal(item.href) && !item.open_in_new_tab ? (
+                <NavLink key={item.href} to={item.href} className="pill-link">
+                  {item.label}
+                </NavLink>
+              ) : (
+                <SmartLink key={item.href} to={item.href} newTab={item.open_in_new_tab} className="pill-link">
                   {item.label}
                 </SmartLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+              ),
+            )}
+          </nav>
 
-        <div className="flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
-          <SmartLink to={cta.href} className="label rounded-full bg-bone px-5 py-4 text-center text-ink">
-            {cta.label}
+          <button
+            ref={menuButton}
+            type="button"
+            className="pill-link grid size-10 place-items-center p-0 lg:hidden"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => setMenuOpenOn(menuOpen ? null : location.pathname)}
+          >
+            <svg
+              viewBox="0 0 20 20"
+              className={`size-5 transition-transform duration-400 ease-soft ${menuOpen ? "rotate-0" : "rotate-90"}`}
+              aria-hidden="true"
+            >
+              <circle cx="4" cy="10" r="1.6" fill="currentColor" />
+              <circle cx="10" cy="10" r="1.6" fill="currentColor" />
+              <circle cx="16" cy="10" r="1.6" fill="currentColor" />
+            </svg>
+          </button>
+
+          <nav
+            ref={menuPanel}
+            id="site-menu"
+            aria-label="Main"
+            className="menu lg:hidden"
+            data-open={menuOpen ? "" : undefined}
+          >
+            {nav.map((item) => (
+              <SmartLink key={item.href} to={item.href} newTab={item.open_in_new_tab}>
+                {item.label}
+                {navCaption(item.href) ? <small>{navCaption(item.href)}</small> : null}
+              </SmartLink>
+            ))}
+          </nav>
+        </div>
+
+        <div className="pill">
+          <SmartLink to={BOOKING_CTA.href} className="btn btn-ink" aria-label={BOOKING_CTA.label}>
+            <span>
+              Book<span className="hidden sm:inline"> a project</span>
+            </span>
           </SmartLink>
-          {site?.contact.email ? (
-            <a href={`mailto:${site.contact.email}`} className="label text-muted hover:text-bone">
-              {site.contact.email}
-            </a>
-          ) : null}
         </div>
       </div>
-    </dialog>
+    </header>
   );
 }
