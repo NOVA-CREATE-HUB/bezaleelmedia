@@ -28,6 +28,9 @@ def handler(exc, context):
     if isinstance(exc, Throttled):
         response = drf_handler(exc, context)
         if response is not None:
-            response.data = {"detail": "Too many requests. Please try again in a few minutes."}
+            detail = str(exc.detail).split(" Expected available")[0]
+            if detail.startswith("Request was throttled"):
+                detail = "Too many requests. Please try again in a few minutes."
+            response.data = {"detail": detail}
         return response
     return drf_handler(exc, context)
