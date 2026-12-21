@@ -15,23 +15,28 @@ import { SiteFooter } from "~/components/layout/SiteFooter";
 import { SiteHeader } from "~/components/layout/SiteHeader";
 import { apiGet } from "~/lib/api/client.server";
 import { siteSchema, type Site } from "~/lib/api/schemas";
+import { getViewer } from "~/lib/auth/session.server";
 
 /**
  * Site settings (menus, contact details, default SEO) for every page. If the
  * API is down the site still renders with fallback menus rather than a blank
  * screen; the failure is logged on the server.
  */
-export async function loader() {
+export async function loader({ request }: Route.LoaderArgs) {
+  // Only the name and role reach the page, for the header's account link.
+  const viewer = await getViewer(request);
+  const signedIn = viewer ? { name: viewer.name, role: viewer.role } : null;
   try {
-    return { site: await apiGet("/site/", siteSchema) };
+    return { site: await apiGet("/site/", siteSchema), viewer: signedIn };
   } catch (error) {
     console.error("[root] site settings unavailable:", error);
-    return { site: null as Site | null };
+    return { site: null as Site | null, viewer: signedIn };
   }
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const site = useRouteLoaderData<typeof loader>("root")?.site ?? null;
+  const root = useRouteLoaderData<typeof loader>("root");
+  const site = root?.site ?? null;
 
   return (
     <html lang="en-GH">
@@ -43,7 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <SiteHeader site={site} />
+        <SiteHeader site={site} viewer={root?.viewer ?? null} />
         <main id="main" tabIndex={-1} className="sheet focus:outline-none">
           {children}
         </main>

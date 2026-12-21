@@ -15,5 +15,10 @@ export default [
   route("journal", "routes/page.tsx", { id: "journal" }),
   route("book", "routes/page.tsx", { id: "book" }),
   route("contact", "routes/page.tsx", { id: "contact" }),
+  // One sign-in for clients and staff; the account's role picks the area.
+  route("login", "routes/login.tsx"),
+  route("logout", "routes/logout.tsx"),
+  route("account", "routes/account.tsx"),
+  route("dashboard", "routes/dashboard.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

@@ -3,18 +3,19 @@ import { Link, NavLink, useLocation, useMatches } from "react-router";
 
 import { SmartLink } from "~/components/layout/SmartLink";
 import type { Site } from "~/lib/api/schemas";
+import { homeFor, homeLabel, type Role } from "~/lib/auth/roles";
 import { BOOKING_CTA, isInternal, mainNav, navCaption } from "~/lib/nav";
 
 /** A route that opens on a dark hero exports `handle = { navTone: "dark" }`. */
 type NavHandle = { navTone?: "dark" | "light" };
 
 /**
- * Floating pill navigation: the wordmark and links on the left, the booking
- * button on the right. Over a dark hero it turns light-on-dark, and goes
+ * Floating pill navigation: the wordmark and links on the left; sign-in (or
+ * the signed-in person's own area) and the booking button on the right. Over a dark hero it turns light-on-dark, and goes
  * back to dark-on-light once the hero has scrolled away. Below 1024px the
  * links move into a small menu panel under the left pill.
  */
-export function SiteHeader({ site }: { site: Site | null }) {
+export function SiteHeader({ site, viewer }: { site: Site | null; viewer: { name: string; role: Role } | null }) {
   const nav = mainNav(site);
   const location = useLocation();
   const startsDark = useMatches().some((m) => (m.handle as NavHandle | undefined)?.navTone === "dark");
@@ -134,7 +135,16 @@ export function SiteHeader({ site }: { site: Site | null }) {
           </nav>
         </div>
 
-        <div className="pill">
+        <div className="pill gap-1">
+          {viewer ? (
+            <NavLink to={homeFor(viewer.role)} className="pill-link">
+              {homeLabel(viewer.role)}
+            </NavLink>
+          ) : (
+            <NavLink to="/login" className="pill-link">
+              Log in
+            </NavLink>
+          )}
           <SmartLink to={BOOKING_CTA.href} className="btn btn-ink" aria-label={BOOKING_CTA.label}>
             <span>
               Book<span className="hidden sm:inline"> a project</span>

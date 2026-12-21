@@ -60,6 +60,7 @@ export default defineConfig({
         PORT: String(PORT),
         API_URL: `http://localhost:${API_PORT}/api/v1`,
         SITE_URL: `http://localhost:${PORT}`,
+        SESSION_SECRET: "e2e-only-session-secret-0123456789abcdef",
       },
       reuseExistingServer: false,
       timeout: 180_000,

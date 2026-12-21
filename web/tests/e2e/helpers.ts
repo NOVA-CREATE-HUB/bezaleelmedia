@@ -12,6 +12,7 @@ export const PUBLIC_PAGES = [
   "/journal",
   "/book",
   "/contact",
+  "/login",
 ] as const;
 
 /** Wide enough for the inline navigation (Tailwind lg). */
