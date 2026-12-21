@@ -1,0 +1,105 @@
+{
+  "slug": "volta-fresh-foods-launch",
+  "title": "Volta Fresh Foods, launch film",
+  "client": {
+    "name": "Volta Fresh Foods",
+    "logo": null
+  },
+  "client_name": "Volta Fresh Foods",
+  "services": [
+    {
+      "slug": "corporate-production",
+      "title": "Corporate production"
+    },
+    {
+      "slug": "videography",
+      "title": "Videography and cinematography"
+    }
+  ],
+  "medium": "video",
+  "year": 2026,
+  "location": "Ho",
+  "cover": "@photo:produce",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "A sixty-second launch film for a juice brand, shot on the farms in the Volta Region where the fruit is grown.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "rich_text",
+      "value": "<p>A sixty-second launch film for a juice brand, shot on the farms in the Volta Region where the fruit is grown.</p><p>We planned the day with the client's team a week ahead, kept the crew small, and delivered the first cut within five working days.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:produce"
+  ],
+  "videos": [],
+  "credits": [
+    {
+      "role": "Producer",
+      "name": "Akosua Badu"
+    },
+    {
+      "role": "Director of photography",
+      "name": "Kweku Mensah"
+    },
+    {
+      "role": "Editor and colourist",
+      "name": "Selorm Agbeko"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "founders-summit-accra",
+      "title": "Founders Summit Accra",
+      "client": {
+        "name": "Asante Founders Network",
+        "logo": null
+      },
+      "client_name": "Asante Founders Network",
+      "services": [
+        {
+          "slug": "corporate-production",
+          "title": "Corporate production"
+        },
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:conference",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "ada-shores-from-above",
+      "title": "Ada Shores from above",
+      "client": {
+        "name": "Ada Shores Resort",
+        "logo": null
+      },
+      "client_name": "Ada Shores Resort",
+      "services": [
+        {
+          "slug": "videography",
+          "title": "Videography and cinematography"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Ada Foah",
+      "cover": "@photo:aerial",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Volta Fresh Foods, launch film",
+    "description": "A sixty-second launch film for a juice brand, shot on the farms in the Volta Region where the fruit is grown.",
+    "share_image": null
+  }
+}

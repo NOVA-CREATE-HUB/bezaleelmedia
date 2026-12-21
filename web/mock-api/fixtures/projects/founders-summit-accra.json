@@ -1,0 +1,174 @@
+{
+  "slug": "founders-summit-accra",
+  "title": "Founders Summit Accra",
+  "client": {
+    "name": "Asante Founders Network",
+    "logo": null
+  },
+  "client_name": "Asante Founders Network",
+  "services": [
+    {
+      "slug": "corporate-production",
+      "title": "Corporate production"
+    },
+    {
+      "slug": "live-streaming",
+      "title": "Live streaming"
+    }
+  ],
+  "medium": "video",
+  "year": 2025,
+  "location": "Accra",
+  "cover": "@photo:conference",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "A one-day summit for founders, filmed and streamed, then cut into a launch film and twelve short talks.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "The brief",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>We covered the main stage live and ran a small interview set in the corridor between sessions. The same day's footage became a two-minute launch film for the next edition and twelve talk videos for the network's channel.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "quote",
+      "value": {
+        "text": "The edit was back in four days, and our team still shares it.",
+        "attribution": "Kwabena Owusu, Head of Communications"
+      }
+    }
+  ],
+  "gallery": [
+    "@photo:conference",
+    "@photo:broadcast",
+    "@photo:portrait",
+    "@photo:crew",
+    "@photo:gimbal",
+    "@photo:suit"
+  ],
+  "videos": [
+    {
+      "id": 102,
+      "title": "Founders Summit Accra (demo film)",
+      "provider": "file",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Drone_or_view_of_a_Mudhouse_House_01.webm/Drone_or_view_of_a_Mudhouse_House_01.webm.1080p.vp9.webm",
+      "embed_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d6/Drone_or_view_of_a_Mudhouse_House_01.webm/Drone_or_view_of_a_Mudhouse_House_01.webm.1080p.vp9.webm",
+      "poster": "@photo:aerial",
+      "duration_seconds": 13
+    }
+  ],
+  "credits": [
+    {
+      "role": "Director",
+      "name": "Nana Yaw Ofori (demo)"
+    },
+    {
+      "role": "Director of photography",
+      "name": "Kofi Amankwah (demo)"
+    },
+    {
+      "role": "Editor and colourist",
+      "name": "Abena Quaye (demo)"
+    },
+    {
+      "role": "Sound",
+      "name": "Bezaleel crew"
+    }
+  ],
+  "testimonial": {
+    "quote": "They filmed our product launch like a feature film. The edit was back in four days, and our team still shares it.",
+    "author_name": "Kwabena Owusu",
+    "author_role": "Head of Communications",
+    "company": "Owusu and Partners",
+    "photo": "@photo:suit",
+    "project_slug": "founders-summit-accra",
+    "is_demo": true
+  },
+  "related": [
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "easter-service-streamed",
+      "title": "Easter service, streamed",
+      "client": {
+        "name": "Nkabom Choir",
+        "logo": null
+      },
+      "client_name": "Nkabom Choir",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2025,
+      "location": "Tema",
+      "cover": "@photo:choir",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Founders Summit Accra",
+    "description": "A one-day summit for founders, filmed and streamed, then cut into a launch film and twelve short talks.",
+    "share_image": "@photo:conference"
+  }
+}

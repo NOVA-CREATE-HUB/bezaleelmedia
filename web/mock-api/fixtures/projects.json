@@ -199,5 +199,80 @@
     "cover": "@photo:choir",
     "is_featured": false,
     "is_demo": true
+  },
+  {
+    "slug": "volta-fresh-foods-launch",
+    "title": "Volta Fresh Foods, launch film",
+    "client": {
+      "name": "Volta Fresh Foods",
+      "logo": null
+    },
+    "client_name": "Volta Fresh Foods",
+    "services": [
+      {
+        "slug": "corporate-production",
+        "title": "Corporate production"
+      },
+      {
+        "slug": "videography",
+        "title": "Videography and cinematography"
+      }
+    ],
+    "medium": "video",
+    "year": 2026,
+    "location": "Ho",
+    "cover": "@photo:produce",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "akwaaba-tech-week-stream",
+    "title": "Akwaaba Tech Week, keynote stream",
+    "client": {
+      "name": "Akwaaba Tech Week",
+      "logo": null
+    },
+    "client_name": "Akwaaba Tech Week",
+    "services": [
+      {
+        "slug": "live-streaming",
+        "title": "Live streaming"
+      },
+      {
+        "slug": "corporate-production",
+        "title": "Corporate production"
+      }
+    ],
+    "medium": "mixed",
+    "year": 2025,
+    "location": "Accra",
+    "cover": "@photo:tech",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "owusu-and-partners-portraits",
+    "title": "Owusu and Partners, team portraits",
+    "client": {
+      "name": "Owusu and Partners",
+      "logo": null
+    },
+    "client_name": "Owusu and Partners",
+    "services": [
+      {
+        "slug": "photography",
+        "title": "Photography"
+      },
+      {
+        "slug": "branding",
+        "title": "Celebrity and political branding"
+      }
+    ],
+    "medium": "photo",
+    "year": 2026,
+    "location": "Accra",
+    "cover": "@photo:office",
+    "is_featured": false,
+    "is_demo": true
   }
 ]

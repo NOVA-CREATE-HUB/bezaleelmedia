@@ -1,0 +1,174 @@
+{
+  "slug": "ama-and-kojo-kente-wedding",
+  "title": "Ama and Kojo, a kente wedding",
+  "client": null,
+  "client_name": "Ama and Kojo",
+  "services": [
+    {
+      "slug": "event-coverage",
+      "title": "Event coverage"
+    },
+    {
+      "slug": "photography",
+      "title": "Photography"
+    }
+  ],
+  "medium": "mixed",
+  "year": 2026,
+  "location": "Kumasi",
+  "cover": "@photo:wedding",
+  "is_featured": true,
+  "is_demo": true,
+  "summary": "Two families, one long Saturday in Kumasi: a kente ceremony at dawn, a church service at noon and a reception that ran past midnight. We filmed and photographed all of it with a crew of four.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "The brief",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Ama wanted the film to feel like the day did: unhurried, loud in the right places, and full of her grandmother. We planned the shoot around the light rather than the programme, and placed one camera with the families all day so nobody had to perform for us.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "quote",
+      "value": {
+        "text": "We stopped noticing the cameras by the second hour. That is the whole compliment.",
+        "attribution": "Ama Boateng, bride"
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<p>The photographs went to the couple in three weeks; the twelve-minute film and a one-minute cut for sharing followed a week later.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:wedding",
+    "@photo:choir",
+    "@photo:portrait",
+    "@photo:festival",
+    "@photo:fashion",
+    "@photo:photographer",
+    "@photo:gimbal"
+  ],
+  "videos": [
+    {
+      "id": 100,
+      "title": "Ama and Kojo, a kente wedding (demo film)",
+      "provider": "file",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Ghana_Dancers_Group.ogv/Ghana_Dancers_Group.ogv.480p.vp9.webm",
+      "embed_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Ghana_Dancers_Group.ogv/Ghana_Dancers_Group.ogv.480p.vp9.webm",
+      "poster": "@photo:festival",
+      "duration_seconds": 125
+    }
+  ],
+  "credits": [
+    {
+      "role": "Director",
+      "name": "Nana Yaw Ofori (demo)"
+    },
+    {
+      "role": "Lead photographer",
+      "name": "Akosua Asare (demo)"
+    },
+    {
+      "role": "Editor",
+      "name": "Abena Quaye (demo)"
+    },
+    {
+      "role": "Producer",
+      "name": "Bezaleel Media"
+    }
+  ],
+  "testimonial": {
+    "quote": "They found the quiet moments we didn't know had happened. Our families cried watching the film.",
+    "author_name": "Ama Boateng",
+    "author_role": "Bride",
+    "company": null,
+    "photo": null,
+    "project_slug": "ama-and-kojo-kente-wedding",
+    "is_demo": true
+  },
+  "related": [
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "akwasidae-durbar",
+      "title": "The Akwasidae durbar",
+      "client": null,
+      "client_name": null,
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2025,
+      "location": "Kumasi",
+      "cover": "@photo:festival",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "portraits-for-a-candidate",
+      "title": "Portraits for a candidate",
+      "client": null,
+      "client_name": "A parliamentary candidate",
+      "services": [
+        {
+          "slug": "branding",
+          "title": "Celebrity and political branding"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2024,
+      "location": "Cape Coast",
+      "cover": "@photo:rally",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Ama and Kojo, a kente wedding",
+    "description": "Two families, one long Saturday in Kumasi: a kente ceremony at dawn, a church service at noon and a reception that ran past midnight. We filmed and photographed all of it with a crew of four.",
+    "share_image": "@photo:wedding"
+  }
+}

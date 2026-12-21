@@ -1,0 +1,59 @@
+{
+  "slug": "consultancy",
+  "title": "Media consultancy",
+  "summary": "Planning, scripting and production advice before a single frame is shot.",
+  "cover": "@photo:grading",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Not ready to shoot? We help you plan first. Scripts, budgets, crew, kit and schedules, or a review of the media team you already have. Many clients start here and save money on the production that follows.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Creative and production planning</li><li>Script and storyboard development</li><li>Budget and schedule review</li><li>Kit and studio set-up advice</li><li>Training for in-house media teams</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "The cheapest day of any production is the one spent planning it.",
+        "attribution": "Consultant, Bezaleel"
+      }
+    }
+  ],
+  "projects": [],
+  "testimonials": [
+    {
+      "quote": "Clear plan, honest quote, and they delivered a day early.",
+      "author_name": "Yaw Darko",
+      "author_role": "Marketing Lead",
+      "company": "Volta Fresh Foods",
+      "photo": null,
+      "project_slug": null,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Media consultancy",
+    "description": "Planning, scripting and production advice before a single frame is shot.",
+    "share_image": null
+  }
+}

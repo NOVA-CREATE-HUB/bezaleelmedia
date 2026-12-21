@@ -1,0 +1,134 @@
+{
+  "slug": "akwaaba-tech-week-stream",
+  "title": "Akwaaba Tech Week, keynote stream",
+  "client": {
+    "name": "Akwaaba Tech Week",
+    "logo": null
+  },
+  "client_name": "Akwaaba Tech Week",
+  "services": [
+    {
+      "slug": "live-streaming",
+      "title": "Live streaming"
+    },
+    {
+      "slug": "corporate-production",
+      "title": "Corporate production"
+    }
+  ],
+  "medium": "mixed",
+  "year": 2025,
+  "location": "Accra",
+  "cover": "@photo:tech",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "Three days of keynotes and panels streamed to an online audience across West Africa, with highlight photos out the same evening.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "rich_text",
+      "value": "<p>Three days of keynotes and panels streamed to an online audience across West Africa, with highlight photos out the same evening.</p><p>We planned the day with the client's team a week ahead, kept the crew small, and delivered the first cut within five working days.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:tech"
+  ],
+  "videos": [],
+  "credits": [
+    {
+      "role": "Technical director",
+      "name": "Nii Armah Lamptey"
+    },
+    {
+      "role": "Vision mixer",
+      "name": "Efua Ansah"
+    },
+    {
+      "role": "Photographer",
+      "name": "Kojo Frimpong"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "founders-summit-accra",
+      "title": "Founders Summit Accra",
+      "client": {
+        "name": "Asante Founders Network",
+        "logo": null
+      },
+      "client_name": "Asante Founders Network",
+      "services": [
+        {
+          "slug": "corporate-production",
+          "title": "Corporate production"
+        },
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:conference",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "easter-service-streamed",
+      "title": "Easter service, streamed",
+      "client": {
+        "name": "Nkabom Choir",
+        "logo": null
+      },
+      "client_name": "Nkabom Choir",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2025,
+      "location": "Tema",
+      "cover": "@photo:choir",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Akwaaba Tech Week, keynote stream",
+    "description": "Three days of keynotes and panels streamed to an online audience across West Africa, with highlight photos out the same evening.",
+    "share_image": null
+  }
+}

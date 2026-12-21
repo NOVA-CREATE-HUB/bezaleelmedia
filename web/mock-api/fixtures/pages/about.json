@@ -1,0 +1,54 @@
+{
+  "title": "About Bezaleel",
+  "path": "/about/",
+  "intro": "A production studio in Accra making films, photographs and live broadcasts for people with something to say.",
+  "body": [
+    {
+      "id": "a1",
+      "type": "heading",
+      "value": {
+        "text": "Named for a craftsman",
+        "level": 2
+      }
+    },
+    {
+      "id": "a2",
+      "type": "rich_text",
+      "value": "<p>Bezaleel was the craftsman trusted to build with skill, understanding and care. We took the name as a standard to work to, not a slogan.</p><p>The studio began with one camera and a wedding in Kumasi. Today we are a team of directors, photographers, editors and broadcast engineers working across Ghana and West Africa, and we still treat every booking like that first one.</p>"
+    },
+    {
+      "id": "a3",
+      "type": "image",
+      "value": {
+        "image": "@photo:crew",
+        "caption": "On set in Accra. Demo photo."
+      }
+    },
+    {
+      "id": "a4",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "a5",
+      "type": "rich_text",
+      "value": "<p>One producer stays with you from the first message to delivery. We quote in cedis, in writing, before anything is booked, and we tell you early if something will cost more.</p><p>We shoot, edit and grade in house, so nothing is handed to a stranger halfway through.</p>"
+    },
+    {
+      "id": "a6",
+      "type": "quote",
+      "value": {
+        "text": "They treated our small launch like it was the most important job they had that month.",
+        "attribution": "Client, demo testimonial"
+      }
+    }
+  ],
+  "seo": {
+    "title": "About Bezaleel",
+    "description": "A production studio in Accra making films, photographs and live broadcasts.",
+    "share_image": null
+  }
+}

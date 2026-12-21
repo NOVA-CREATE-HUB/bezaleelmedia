@@ -1,0 +1,133 @@
+{
+  "slug": "portraits-for-a-candidate",
+  "title": "Portraits for a candidate",
+  "client": null,
+  "client_name": "A parliamentary candidate",
+  "services": [
+    {
+      "slug": "branding",
+      "title": "Celebrity and political branding"
+    },
+    {
+      "slug": "photography",
+      "title": "Photography"
+    }
+  ],
+  "medium": "photo",
+  "year": 2024,
+  "location": "Cape Coast",
+  "cover": "@photo:rally",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "Portraits and campaign imagery for a parliamentary candidate: posters, social media and the press kit.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "The brief",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>The brief was to look like the person constituents already knew, not a billboard. We photographed the candidate at home, at the market and in the office, and built a small library of images the team could use for months.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:rally",
+    "@photo:portrait",
+    "@photo:conference",
+    "@photo:photographer",
+    "@photo:suit"
+  ],
+  "videos": [],
+  "credits": [
+    {
+      "role": "Lead photographer",
+      "name": "Akosua Asare (demo)"
+    },
+    {
+      "role": "Second photographer",
+      "name": "Kofi Amankwah (demo)"
+    },
+    {
+      "role": "Retouching",
+      "name": "Bezaleel post team"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "akwasidae-durbar",
+      "title": "The Akwasidae durbar",
+      "client": null,
+      "client_name": null,
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2025,
+      "location": "Kumasi",
+      "cover": "@photo:festival",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "kente-house-lookbook",
+      "title": "Kente House lookbook",
+      "client": {
+        "name": "Kente House Collective",
+        "logo": null
+      },
+      "client_name": "Kente House Collective",
+      "services": [
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:fashion",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Portraits for a candidate",
+    "description": "Portraits and campaign imagery for a parliamentary candidate: posters, social media and the press kit.",
+    "share_image": "@photo:rally"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "documentaries",
+  "title": "Documentaries",
+  "summary": "Long-form stories researched, filmed and edited with care.",
+  "cover": "@photo:market",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Long-form stories that take weeks, sometimes months. We research before we film, earn trust before we point a camera, and cut with the people in the story in mind.</p><p>We have filmed in markets, farms, hospitals and palaces across all sixteen regions.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Research and access</li><li>Interviews in English, Twi, Ga and Ewe, subtitled</li><li>Small, quiet crews</li><li>Archive and music licensing</li><li>Festival and broadcast deliverables</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "The story is already there. Our job is to be patient enough to see it.",
+        "attribution": "Documentary director, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "a-day-in-makola",
+      "title": "A day in Makola",
+      "client": null,
+      "client_name": null,
+      "services": [
+        {
+          "slug": "documentaries",
+          "title": "Documentaries"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:market",
+      "is_featured": true,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [],
+  "seo": {
+    "title": "Documentaries",
+    "description": "Long-form stories researched, filmed and edited with care.",
+    "share_image": null
+  }
+}

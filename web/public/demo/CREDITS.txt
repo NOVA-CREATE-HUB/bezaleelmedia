@@ -9,3 +9,31 @@ videographer-gimbal-*.webp, media/hero/rec-tile-*.webp
 client-portrait-suit-*.webp
   Portrait of a man in a navy suit (used as a demo testimonial).
   Supplied by the team. Source and licence: TO CONFIRM (Unsplash/Pexels link).
+
+Showreel demo videos (mock-api/fixtures/showreel.json, played from Wikimedia Commons, labelled demo):
+  "Ghana Dancers Group" by Celestinesucess, CC BY-SA 4.0.
+    https://commons.wikimedia.org/wiki/File:Ghana_Dancers_Group.ogv
+  "Accra" by Bekoe Micky, CC BY-SA 4.0.
+    https://commons.wikimedia.org/wiki/File:Accra.webm
+  "Drone or view of a Mudhouse House 01" by Salifu Wumpini Hussein, CC BY-SA 4.0.
+    https://commons.wikimedia.org/wiki/File:Drone_or_view_of_a_Mudhouse_House_01.webm
+
+wedding-*.webp
+  A Ghanaian bride in a red, yellow and blue kente cloth, holding a bridal fan
+  Kofiarkohbaidoo, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ghanaian_bride_in_traditional_Kente_cloth_with_bridal_fan.jpg
+
+concert-*.webp
+  Musicians performing under blue and purple stage lights at a concert at Alliance Française, Accra, with the crowd filming on phones
+  Akilnathan Logeswaran, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Concert_in_Accra,_Alliance_Francaise.jpg
+
+crew-*.webp
+  A film crew on an indoor set, with a camera operator behind a camera on a tripod and a boom microphone overhead
+  FridayFilmboy, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Filmaking_in_Africa.jpg
+
+broadcast-*.webp
+  Musicians performing a live studio session at Citi TV in Accra, with keyboard, drums and a singer on a stool
+  Uprising Man, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Musicians_performing_in_the_studios_of_Citi_TV_in_Ghana.jpg
+
+conference-*.webp
+  A speaker addressing a conference from a wooden podium with a microphone at Afrocuration Ghana 2026 in Accra
+  MohammedT10, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Afrocuration_Ghana_2026_02.jpg

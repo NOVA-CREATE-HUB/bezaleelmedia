@@ -1,0 +1,163 @@
+{
+  "slug": "event-coverage",
+  "title": "Event coverage",
+  "summary": "Weddings, festivals and ceremonies, covered from the first guest to the last dance.",
+  "cover": "@photo:festival",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Weddings, funerals, festivals, conferences and ceremonies, covered from the first guest to the last dance. We arrive early, learn the order of service, and stay out of the way of the moment while still getting it.</p><p>Same-day highlight edits are available for most events.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Photo and film teams together</li><li>Traditional and white weddings</li><li>Festivals, durbars and concerts</li><li>Same-day highlight edits</li><li>Full edit and gallery within two weeks</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "Nobody repeats a vow for a camera. We get it the first time.",
+        "attribution": "Event lead, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "akwasidae-durbar",
+      "title": "The Akwasidae durbar",
+      "client": null,
+      "client_name": null,
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2025,
+      "location": "Kumasi",
+      "cover": "@photo:festival",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "easter-service-streamed",
+      "title": "Easter service, streamed",
+      "client": {
+        "name": "Nkabom Choir",
+        "logo": null
+      },
+      "client_name": "Nkabom Choir",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2025,
+      "location": "Tema",
+      "cover": "@photo:choir",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They found the quiet moments we didn't know had happened. Our families cried watching the film.",
+      "author_name": "Ama Boateng",
+      "author_role": "Bride",
+      "company": null,
+      "photo": null,
+      "project_slug": "ama-and-kojo-kente-wedding",
+      "is_demo": true
+    },
+    {
+      "quote": "Three cameras, one stream, not a single drop all night. Our audience abroad felt like they were in the front row.",
+      "author_name": "Esi Mensah",
+      "author_role": "Festival Director",
+      "company": "Harmattan Arts Festival",
+      "photo": null,
+      "project_slug": "harmattan-nights-live",
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Event coverage",
+    "description": "Weddings, festivals and ceremonies, covered from the first guest to the last dance.",
+    "share_image": null
+  }
+}

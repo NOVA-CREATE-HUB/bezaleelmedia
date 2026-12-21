@@ -1,0 +1,85 @@
+{
+  "slug": "corporate-production",
+  "title": "Corporate production",
+  "summary": "Launch films, interviews and internal stories for organisations.",
+  "cover": "@photo:conference",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Launch films, leadership interviews, training videos and annual report photography for companies, NGOs and public bodies. We work to your brand guide and your approval chain, and keep to the dates in the quote.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Brand and launch films</li><li>Interviews with leadership and staff</li><li>Training and onboarding videos</li><li>Annual report photography</li><li>Subtitles and versions for each audience</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "Clear, on brand and on time. That is the whole brief, every time.",
+        "attribution": "Producer, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "founders-summit-accra",
+      "title": "Founders Summit Accra",
+      "client": {
+        "name": "Asante Founders Network",
+        "logo": null
+      },
+      "client_name": "Asante Founders Network",
+      "services": [
+        {
+          "slug": "corporate-production",
+          "title": "Corporate production"
+        },
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:conference",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They filmed our product launch like a feature film. The edit was back in four days, and our team still shares it.",
+      "author_name": "Kwabena Owusu",
+      "author_role": "Head of Communications",
+      "company": "Owusu and Partners",
+      "photo": "@photo:suit",
+      "project_slug": "founders-summit-accra",
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Corporate production",
+    "description": "Launch films, interviews and internal stories for organisations.",
+    "share_image": null
+  }
+}

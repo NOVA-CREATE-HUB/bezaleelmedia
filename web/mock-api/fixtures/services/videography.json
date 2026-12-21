@@ -1,0 +1,81 @@
+{
+  "slug": "videography",
+  "title": "Videography and cinematography",
+  "summary": "Commercials, films and brand stories, shot and graded in house.",
+  "cover": "@photo:gimbal",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Every film starts with a page, not a camera. We write a short treatment with you, scout the location, then shoot on cinema cameras with a crew sized to the job: two people for an interview, twelve for a commercial.</p><p>Everything is edited and graded in our Accra suite, so the look you approve on day one is the look you get at delivery.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Treatment, script and shot list</li><li>Cinema cameras, gimbals and drone</li><li>Sound recorded on set, not fixed later</li><li>Edit and colour grade in house</li><li>Cut-downs for Instagram, TikTok and TV</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "We plan the last shot before we roll the first.",
+        "attribution": "Production lead, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "ada-shores-from-above",
+      "title": "Ada Shores from above",
+      "client": {
+        "name": "Ada Shores Resort",
+        "logo": null
+      },
+      "client_name": "Ada Shores Resort",
+      "services": [
+        {
+          "slug": "videography",
+          "title": "Videography and cinematography"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Ada Foah",
+      "cover": "@photo:aerial",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Clear plan, honest quote, and they delivered a day early.",
+      "author_name": "Yaw Darko",
+      "author_role": "Marketing Lead",
+      "company": "Volta Fresh Foods",
+      "photo": null,
+      "project_slug": null,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Videography and cinematography",
+    "description": "Commercials, films and brand stories, shot and graded in house.",
+    "share_image": null
+  }
+}

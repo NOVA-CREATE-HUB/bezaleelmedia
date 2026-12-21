@@ -1,0 +1,77 @@
+{
+  "slug": "lighting-a-kente-wedding",
+  "title": "How we light a kente wedding at golden hour",
+  "excerpt": "Kente is loud in the best way. Here is how we keep its colour true when the sun drops fast.",
+  "cover": "@photo:wedding",
+  "published_at": "2026-12-12T09:00:00+00:00",
+  "author_name": "Bezaleel team",
+  "reading_minutes": 4,
+  "is_demo": true,
+  "body": [
+    {
+      "id": "a1",
+      "type": "rich_text",
+      "value": "<p>Kente is woven to be seen from across a courtyard. Bright golds, deep greens and that unmistakable red. On camera it can turn on you: the gold clips to white, the red bleeds, and the pattern turns to mush the moment the sun drops behind the canopy.</p><p>Here is how we keep it true at the hour every couple asks for.</p>"
+    },
+    {
+      "id": "a2",
+      "type": "heading",
+      "value": {
+        "text": "Plan the hour, not just the day",
+        "level": 2
+      }
+    },
+    {
+      "id": "a3",
+      "type": "rich_text",
+      "value": "<p>In Kumasi in December, the good light lasts about forty minutes. We walk the venue the day before at the same time and mark three spots: one in open shade, one with the sun behind the couple, and one we can light ourselves if the clouds come in.</p><ul><li>Open shade keeps the weave sharp and the skin even.</li><li>Backlight gives the gold its glow, but only with fill from the front.</li><li>A single soft light on a stand saves the portraits if the sky closes.</li></ul>"
+    },
+    {
+      "id": "a4",
+      "type": "image",
+      "value": {
+        "image": "@photo:wedding",
+        "caption": "Open shade under the canopy: the weave stays crisp, the gold stays gold."
+      }
+    },
+    {
+      "id": "a5",
+      "type": "heading",
+      "value": {
+        "text": "Expose for the gold",
+        "level": 2
+      }
+    },
+    {
+      "id": "a6",
+      "type": "rich_text",
+      "value": "<p>The brightest thread in the cloth decides the exposure. We meter for it and lift the shadows in the grade, never the other way round. Once the highlights in the gold are gone, no amount of editing brings the pattern back.</p><p>For film, we shoot a flat profile and grade every clip against a reference frame of the cloth taken on the day, so the kente on the dance floor matches the kente at the vows.</p>"
+    },
+    {
+      "id": "a7",
+      "type": "quote",
+      "value": {
+        "text": "The cloth tells you who the family is. If the colours are wrong in the film, the story is wrong.",
+        "attribution": "Our lead cinematographer"
+      }
+    },
+    {
+      "id": "a8",
+      "type": "heading",
+      "value": {
+        "text": "What we ask couples to do",
+        "level": 2
+      }
+    },
+    {
+      "id": "a9",
+      "type": "rich_text",
+      "value": "<p>Give us twenty minutes alone with you at golden hour, and tell us which pieces of cloth matter most. If a grandmother's kente is part of the day, we will make sure it is in the light.</p>"
+    }
+  ],
+  "seo": {
+    "title": "How we light a kente wedding at golden hour",
+    "description": "Kente is loud in the best way. Here is how we keep its colour true when the sun drops fast.",
+    "share_image": null
+  }
+}

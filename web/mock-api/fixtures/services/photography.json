@@ -1,0 +1,147 @@
+{
+  "slug": "photography",
+  "title": "Photography",
+  "summary": "Portraits, events and campaigns with an editorial eye.",
+  "cover": "@photo:photographer",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>Portraits, events and campaigns shot with an editorial eye and edited by the same person who took them. We light for skin first, so every complexion reads true, from a studio headshot to a midday durbar.</p><p>You get a private gallery within 48 hours for events and a final, retouched selection within a week.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Studio and on-location portraits</li><li>Event and ceremony coverage</li><li>Campaign and lookbook shoots</li><li>Retouching that keeps skin real</li><li>Private online gallery for delivery</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "Good light is respect for the person in front of the lens.",
+        "attribution": "Lead photographer, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "akwasidae-durbar",
+      "title": "The Akwasidae durbar",
+      "client": null,
+      "client_name": null,
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2025,
+      "location": "Kumasi",
+      "cover": "@photo:festival",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "portraits-for-a-candidate",
+      "title": "Portraits for a candidate",
+      "client": null,
+      "client_name": "A parliamentary candidate",
+      "services": [
+        {
+          "slug": "branding",
+          "title": "Celebrity and political branding"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2024,
+      "location": "Cape Coast",
+      "cover": "@photo:rally",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "kente-house-lookbook",
+      "title": "Kente House lookbook",
+      "client": {
+        "name": "Kente House Collective",
+        "logo": null
+      },
+      "client_name": "Kente House Collective",
+      "services": [
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:fashion",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They found the quiet moments we didn't know had happened. Our families cried watching the film.",
+      "author_name": "Ama Boateng",
+      "author_role": "Bride",
+      "company": null,
+      "photo": null,
+      "project_slug": "ama-and-kojo-kente-wedding",
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Photography",
+    "description": "Portraits, events and campaigns with an editorial eye.",
+    "share_image": null
+  }
+}

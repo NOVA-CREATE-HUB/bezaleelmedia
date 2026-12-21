@@ -91,3 +91,211 @@
     text-underline-offset: 6px;
   }
 }
+
+/* Service detail, about and clients. */
+@layer components {
+  /* Work for one service: a lead project, the rest beside it. */
+  .svc-work {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 768px) {
+    .svc-work {
+      grid-template-columns: 1fr 1fr;
+    }
+    .svc-work[data-count="1"] .svc-work-lead {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 1024px) {
+    .svc-work[data-count="3"] {
+      grid-template-columns: 1.4fr 1fr;
+    }
+    .svc-work[data-count="3"] .svc-work-lead {
+      grid-row: span 2;
+    }
+    .svc-work[data-count="3"] .svc-work-lead > a {
+      height: 100%;
+      aspect-ratio: auto !important;
+    }
+  }
+
+  /* Other services as small link cards. */
+  .svc-others {
+    display: grid;
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .svc-others {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .svc-others {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .svc-other {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 10px 14px 10px 10px;
+    border-radius: 22px;
+    background: var(--color-panel);
+    transition: background 0.2s;
+  }
+  .svc-other:hover {
+    background: var(--color-line);
+  }
+}
+
+/* About: the call sheet and the step list in the split panels. */
+@layer components {
+  .about-sheet {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 380px);
+    padding: 18px 20px 8px;
+    border-radius: 20px;
+    background: var(--color-sheet);
+    color: var(--color-fg);
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+  }
+  .about-pill {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font: 500 11.5px/1.2 var(--font-mono);
+  }
+  .about-pill-soft {
+    background: var(--color-panel);
+    color: var(--color-fg-2);
+  }
+  .about-steps {
+    display: grid;
+    gap: 10px;
+    width: min(100%, 360px);
+  }
+  .about-steps > li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--color-sheet);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  }
+  .about-steps > li:not([data-done]) {
+    box-shadow: inset 0 0 0 1.5px var(--color-fg);
+  }
+  .about-dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-panel);
+    font: 500 12px/1 var(--font-mono);
+  }
+  [data-done] > .about-dot {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+}
+
+/* Clients: the featured quote over the hero, the wall, the quote grid. */
+@layer components {
+  .cl-feature {
+    display: grid;
+    background: var(--color-sheet);
+  }
+  .cl-feature-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  @media (min-width: 768px) {
+    .cl-feature {
+      grid-template-columns: minmax(240px, 0.8fr) 1.6fr;
+    }
+    .cl-feature-img {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 360px;
+    }
+  }
+  .cl-demo {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-panel);
+    font: 400 12px/1 var(--font-mono);
+    color: var(--color-fg-2);
+  }
+  .cl-wall {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  @media (min-width: 768px) {
+    .cl-wall {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .cl-wall {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .cl-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    height: 100%;
+    min-height: clamp(130px, 13vw, 180px);
+    padding: clamp(16px, 2vw, 26px);
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+    transition: background 0.2s;
+  }
+  .cl-name {
+    font: 500 clamp(18px, 1.8vw, 26px) / 1.1 var(--font-sans);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .cl-quotes {
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 768px) {
+    .cl-quotes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .cl-quotes {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    /* Rows alternate wide-narrow and narrow-wide; an odd last quote spans the row. */
+    .cl-quotes > li {
+      grid-column: span 2;
+    }
+    .cl-quotes > li:nth-child(4n + 1),
+    .cl-quotes > li:nth-child(4n + 4) {
+      grid-column: span 4;
+    }
+    .cl-quotes > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  /* A client card filled by a photo from their project. */
+  .cl-photo {
+    min-height: clamp(220px, 22vw, 320px);
+    flex-direction: column-reverse;
+  }
+}
