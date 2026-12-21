@@ -49,7 +49,8 @@ for (const { email, desk, role, name } of STAFF) {
     await signIn(page, email);
 
     await expect(page).toHaveURL(new RegExp(`${desk}$`));
-    await expect(page.getByText(`${role} overview`)).toBeVisible();
+    // The role shows in the badge by the studio name (sidebar, or the top bar on phones).
+    await expect(page.getByText(role, { exact: true }).filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(`${name}.`);
     await expectNoHorizontalOverflow(page);
     await expectAccessible(page);

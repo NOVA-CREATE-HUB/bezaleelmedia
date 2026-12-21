@@ -9,45 +9,62 @@
 
 const BASE = "/dashboard/";
 
-/** A tiny SVG as a data URL, so the mock needs no image files. */
+/** The openly licensed demo photos the public site uses (web/public/demo). */
+const demo = (name, w) => `/demo/${name}-${w}.webp`;
+
+/** A tiny SVG as a data URL, for an image with no demo photo. */
 const swatch = (hue, label) =>
   `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="hsl(${hue} 35% 32%)"/><circle cx="600" cy="400" r="190" fill="hsl(${hue} 60% 70%)"/><text x="60" y="740" font-family="sans-serif" font-size="56" fill="#fff">${label}</text></svg>`,
   )}`;
 
-const image = (id, url, alt, focal = null) => ({
+const image = (id, url, alt, focal = null, photo = null) => ({
   id,
   alt,
   width: 1200,
   height: 800,
   focal_point: focal,
-  renditions: [
-    { width: 480, url },
-    { width: 800, url },
-    { width: 1200, url },
-  ],
+  renditions: [480, 800, 1200].map((width) => ({ width, url: photo ? demo(photo, width) : url })),
   placeholder: "",
   caption: "",
   credit: "",
 });
 
+/** Who made each demo photo, as on the public site. */
+const CREDITS = {
+  "wedding": "Kofiarkohbaidoo, CC BY-SA 4.0, Wikimedia Commons",
+  "festival": "Sbbpoole69, CC BY-SA 4.0, Wikimedia Commons",
+  "crew": "FridayFilmboy, CC BY-SA 4.0, Wikimedia Commons",
+  "aerial": "Zoomgh, CC BY-SA 4.0, Wikimedia Commons",
+  "fashion": "Fquasie, CC BY-SA 4.0, Wikimedia Commons",
+  "conference": "MohammedT10, CC BY-SA 4.0, Wikimedia Commons",
+  "broadcast": "Uprising Man, CC BY-SA 4.0, Wikimedia Commons",
+  "market": "Benggriff, CC BY-SA 3.0, Wikimedia Commons",
+  "choir": "Sir Amugi, CC BY-SA 4.0, Wikimedia Commons",
+  "grading": "Mb429, CC BY-SA 4.0, Wikimedia Commons",
+  "tech": "Mammysou17, CC BY-SA 4.0, Wikimedia Commons",
+  "photographer": "Chandrakumarkma, CC BY-SA 4.0, Wikimedia Commons"
+};
+
 const STAMP = "2026-12-10T09:00:00Z";
 
 function asset(id, title, alt, extra = {}) {
   const kind = extra.kind ?? "image";
-  const url = kind === "image" ? swatch((id * 37) % 360, title.split(",")[0]) : `https://files.example/${id}`;
+  const { photo = null, ...rest } = extra;
+  extra = rest;
+  const url = kind === "image" ? (photo ? demo(photo, 1200) : swatch((id * 37) % 360, title.split(",")[0])) : `https://files.example/${id}`;
   const focal = extra.focal_point ?? null;
   return {
     id,
     kind,
     url,
-    image: kind === "image" ? image(id, url, extra.is_decorative ? "" : alt, focal) : null,
+    image: kind === "image" ? image(id, url, extra.is_decorative ? "" : alt, focal, photo) : null,
     title,
     alt_text: alt,
     is_decorative: false,
     caption: "",
-    credit: "Bezaleel Media",
-    licence: "Bezaleel own work",
+    credit: photo ? (CREDITS[photo] ?? "Wikimedia Commons") : "Bezaleel Media",
+    licence: photo ? "Openly licensed demo photo (see CREDITS.txt)" : "Bezaleel own work",
     collection: null,
     tags: [],
     width: kind === "image" ? 1200 : null,
@@ -71,28 +88,34 @@ function freshState() {
       { id: 2, name: "Corporate", slug: "corporate" },
     ],
     assets: [
-      asset(1, "Asante wedding, first dance", "The couple's first dance under string lights in Kumasi.", { collection: 1, focal_point: { x: 0.45, y: 0.4 } }),
-      asset(2, "Harvest Convention stage", "Worship team on a lit stage at the Harvest Convention.", { collection: 2 }),
-      asset(3, "Crew on set, Labadi", "A camera operator framing a shot on Labadi beach."),
-      asset(4, "Volta river at dawn", "Fishing canoes on the Volta river at sunrise."),
-      asset(5, "Studio portrait, Ama", "Portrait of a woman in kente against a grey backdrop."),
-      asset(6, "Conference panel, Accra", "Four panellists speaking at a business conference in Accra.", { collection: 2 }),
-      asset(7, "Livestream control desk", "A vision mixer and monitors in a livestream control room."),
-      asset(8, "Drone over Cape Coast", "Aerial view of Cape Coast Castle and the shoreline."),
-      asset(9, "Bride and bridesmaids", "A bride laughing with her bridesmaids before the ceremony.", { collection: 1 }),
-      asset(10, "Behind the scenes, campaign", "Lighting crew setting up for a brand campaign shoot."),
+      asset(1, "Asante wedding, first dance", "A bride in red, yellow and blue kente holding a bridal fan.", { collection: 1, focal_point: { x: 0.45, y: 0.4 }, photo: "wedding" }),
+      asset(2, "Durbar dancers, Akuapem", "Chiefs and queen mothers in kente seated under a canopy at a festival durbar.", { collection: 2, photo: "festival" }),
+      asset(3, "Crew on set, Labadi", "A camera operator behind a camera on a tripod, with a boom microphone overhead.", { photo: "crew" }),
+      asset(4, "Anyako from above", "Aerial view of tin roofs in Anyako with the Keta Lagoon beyond.", { photo: "aerial" }),
+      asset(5, "Lookbook, red dress", "A model in a red off-shoulder dress on a bench before a painted mural.", { photo: "fashion" }),
+      asset(6, "Conference keynote, Accra", "A speaker at a wooden podium addressing a conference in Accra.", { collection: 2, photo: "conference" }),
+      asset(7, "Live studio session", "Musicians performing a live studio session at a TV station in Accra.", { photo: "broadcast" }),
+      asset(8, "Makola market street", "Traders and shoppers on the busy street outside Makola Market.", { photo: "market" }),
+      asset(9, "Graduation day", "Graduates in white gowns and green kente stoles holding bouquets.", { collection: 1, photo: "choir" }),
+      asset(10, "Edit suite", "A video editing desk lit in blue and orange, with two monitors.", { photo: "grading" }),
       asset(11, "Production brief template", "", { kind: "document" }),
       asset(12, "Showreel 2026 master", "", { kind: "video" }),
-      asset(13, "Untitled upload 0413", ""),
-      asset(14, "Untitled upload 0414", ""),
+      asset(13, "Untitled upload 0413", "", { photo: "tech" }),
+      asset(14, "Untitled upload 0414", "", { photo: "photographer" }),
     ],
     videos: [
-      video(1, "Bezaleel showreel 2026", "https://www.youtube.com/watch?v=aqz-KE-bpKQ", { poster: 2, is_showreel: true, is_main_showreel: true, showreel_order: 0 }),
-      video(2, "Asante wedding film", "https://vimeo.com/76979871", { is_showreel: true, showreel_order: 1 }),
-      video(3, "Harvest Convention highlights", "https://www.youtube.com/watch?v=ScMzIvxBSi4", {}),
+      // The site's openly licensed demo clips (Wikimedia Commons), with demo posters.
+      video(1, "Bezaleel showreel 2026", WIKI.dancers, { poster: 2, duration_seconds: 30, is_showreel: true, is_main_showreel: true, showreel_order: 0 }),
+      video(2, "Asante wedding film", "https://vimeo.com/76979871", { poster: 1, is_showreel: true, showreel_order: 1 }),
+      video(3, "Accra, a city in motion", WIKI.accra, { poster: 8, duration_seconds: 13 }),
     ],
   };
 }
+
+const WIKI = {
+  dancers: "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Ghana_Dancers_Group.ogv/Ghana_Dancers_Group.ogv.480p.vp9.webm",
+  accra: "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8f/Accra.webm/Accra.webm.1080p.vp9.webm",
+};
 
 function video(id, title, url, extra) {
   const yt = /(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(url);
@@ -102,7 +125,7 @@ function video(id, title, url, extra) {
     title,
     provider: yt ? "youtube" : vm ? "vimeo" : "file",
     url,
-    embed_url: yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : "",
+    embed_url: yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : vm ? `https://player.vimeo.com/video/${vm[1]}` : url,
     file: null,
     poster: null,
     poster_image: null,
