@@ -9,7 +9,6 @@ import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { SmartLink } from "~/components/layout/SmartLink";
 import { apiGet } from "~/lib/api/client.server";
 import { homeSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
 
 /** The page opens on the dark hero, so the navigation starts light-on-dark. */
@@ -19,17 +18,25 @@ export async function loader() {
   return { home: await apiGet("/home/", homeSchema) };
 }
 
-export function meta({ loaderData, matches }: Route.MetaArgs) {
-  return buildMeta({ site: siteFromMatches(matches), seo: loaderData?.home.seo });
+export function meta({ loaderData, matches, location }: Route.MetaArgs) {
+  return buildMeta(
+    { matches, location },
+    { seo: loaderData?.home.seo, image: loaderData?.home.hero.poster },
+  );
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { hero, headings, featured_services, featured_projects, testimonials } = loaderData.home;
+  const { hero, headings, featured_services, featured_projects, testimonials } =
+    loaderData.home;
   const words = hero.heading.split(/\s+/);
 
   return (
     <>
-      <section className="hero" data-nav-tone="dark" aria-labelledby="hero-heading">
+      <section
+        className="hero"
+        data-nav-tone="dark"
+        aria-labelledby="hero-heading"
+      >
         <HangingTiles />
         <div className="w relative grid justify-items-center">
           <h1 id="hero-heading" className="h1 rise max-w-[14ch]">
@@ -40,7 +47,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               </Fragment>
             ))}
           </h1>
-          {hero.subheading ? <p className="sub mt-[clamp(18px,2.2vw,32px)] max-w-[56ch]">{hero.subheading}</p> : null}
+          {hero.subheading ? (
+            <p className="sub mt-[clamp(18px,2.2vw,32px)] max-w-[56ch]">
+              {hero.subheading}
+            </p>
+          ) : null}
           {hero.cta || hero.secondary_cta ? (
             <p className="mt-[clamp(26px,2.8vw,40px)] flex flex-wrap justify-center gap-3">
               {hero.cta ? (
@@ -49,7 +60,10 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 </SmartLink>
               ) : null}
               {hero.secondary_cta ? (
-                <SmartLink to={hero.secondary_cta.href} className="btn btn-lg btn-ghost text-white">
+                <SmartLink
+                  to={hero.secondary_cta.href}
+                  className="btn btn-lg btn-ghost text-white"
+                >
                   {hero.secondary_cta.label}
                 </SmartLink>
               ) : null}
@@ -73,12 +87,21 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 {headings.services || "What we make"}
               </h2>
             </div>
-            {headings.services_intro ? <p className="max-w-md text-fg-2">{headings.services_intro}</p> : null}
+            {headings.services_intro ? (
+              <p className="max-w-md text-fg-2">{headings.services_intro}</p>
+            ) : null}
           </div>
 
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {featured_services.map((service, i) => (
-              <li key={service.slug} className={i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : undefined}>
+              <li
+                key={service.slug}
+                className={
+                  i === 0
+                    ? "sm:col-span-2 lg:col-span-1 lg:row-span-2"
+                    : undefined
+                }
+              >
                 {service.cover ? (
                   // A service with a cover photo shows it full bleed, text over a scrim.
                   <SmartLink
@@ -90,7 +113,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                       sizes="(min-width: 1024px) 460px, (min-width: 640px) 92vw, 100vw"
                       className="photo-card-img"
                     />
-                    <span className="eb relative z-10 !text-white/80">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="eb relative z-10 !text-white/80">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="relative z-10 grid gap-3 text-white">
                       <span className="h3">{service.title}</span>
                       <span className="text-white/80">{service.summary}</span>
@@ -114,9 +139,17 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </section>
       ) : null}
 
-      {testimonials[0] ? <TestimonialFeature testimonial={testimonials[0]} heading={headings.testimonials} /> : null}
+      {testimonials[0] ? (
+        <TestimonialFeature
+          testimonial={testimonials[0]}
+          heading={headings.testimonials}
+        />
+      ) : null}
 
-      <BookingBand title={headings.booking_cta || "Have a story to tell?"} text={headings.booking_cta_text} />
+      <BookingBand
+        title={headings.booking_cta || "Have a story to tell?"}
+        text={headings.booking_cta_text}
+      />
     </>
   );
 }

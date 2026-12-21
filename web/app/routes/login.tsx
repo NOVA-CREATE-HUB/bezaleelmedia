@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { Form, Link, redirect, useNavigation, useSearchParams } from "react-router";
+import {
+  Form,
+  Link,
+  redirect,
+  useNavigation,
+  useSearchParams,
+} from "react-router";
 
 import type { Route } from "./+types/login";
 import { HangingTiles } from "~/components/home/HangingTiles";
 import { login } from "~/lib/api/auth.server";
 import { afterSignIn, homeFor } from "~/lib/auth/roles";
 import { getViewer, signIn } from "~/lib/auth/session.server";
-import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
 
 /*
@@ -16,7 +21,10 @@ import { buildMeta } from "~/lib/seo";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const viewer = await getViewer(request);
-  if (viewer) throw redirect(afterSignIn(viewer.role, new URL(request.url).searchParams.get("next")));
+  if (viewer)
+    throw redirect(
+      afterSignIn(viewer.role, new URL(request.url).searchParams.get("next")),
+    );
   return null;
 }
 
@@ -35,9 +43,11 @@ export async function action({ request }: Route.ActionArgs) {
   // Say exactly which field needs fixing, before asking the server.
   const fields: Fields = {};
   if (!email) fields.email = "Enter your email address.";
-  else if (!EMAIL.test(email)) fields.email = "Enter a full email address, like ama@example.com.";
+  else if (!EMAIL.test(email))
+    fields.email = "Enter a full email address, like ama@example.com.";
   if (!password) fields.password = "Enter your password.";
-  if (fields.email || fields.password) return { fields, email } satisfies Failure;
+  if (fields.email || fields.password)
+    return { fields, email } satisfies Failure;
 
   const result = await login(request, email, password);
   // Answered as a normal page with the message (not a 4xx), like any form
@@ -46,28 +56,36 @@ export async function action({ request }: Route.ActionArgs) {
   if (!result.ok) return { error: result.message, email } satisfies Failure;
 
   const { access, refresh, user } = result;
-  return signIn(request, { access, refresh, user }, next ? afterSignIn(user.role, next) : homeFor(user.role));
+  return signIn(
+    request,
+    { access, refresh, user },
+    next ? afterSignIn(user.role, next) : homeFor(user.role),
+  );
 }
 
 /** Why someone is on the sign-in page, when they didn't choose to be. */
 const NOTICES: Record<string, string> = {
-  expired: "Your session ended, so please sign in again. You'll go straight back to where you were.",
-  "no-access": "This account no longer has access to the dashboard. If that's a mistake, ask your Administrator.",
-  deleted: "Your account has been deleted. Thank you for working with Bezaleel.",
+  expired:
+    "Your session ended, so please sign in again. You'll go straight back to where you were.",
+  "no-access":
+    "This account no longer has access to the dashboard. If that's a mistake, ask your Administrator.",
+  deleted:
+    "Your account has been deleted. Thank you for working with Bezaleel.",
   "signed-out": "You've signed out.",
 };
 
-export function meta({ matches }: Route.MetaArgs) {
-  return [
-    ...buildMeta({ site: siteFromMatches(matches), fallbackTitle: "Sign in" }),
-    { name: "robots", content: "noindex" },
-  ];
+export function meta({ matches, location }: Route.MetaArgs) {
+  return buildMeta(
+    { matches, location },
+    { fallbackTitle: "Sign in", noindex: true },
+  );
 }
 
 export default function Login({ actionData }: Route.ComponentProps) {
   const [params] = useSearchParams();
   const navigation = useNavigation();
-  const busy = navigation.state !== "idle" && navigation.formAction === "/login";
+  const busy =
+    navigation.state !== "idle" && navigation.formAction === "/login";
   const error = actionData?.error;
   const fields = actionData?.fields ?? {};
   const notice = actionData ? undefined : NOTICES[params.get("reason") ?? ""];
@@ -90,7 +108,8 @@ export default function Login({ actionData }: Route.ComponentProps) {
     }
   }, [actionData]);
 
-  const describe = (id: string, message?: string) => (message ? `${id}-error` : undefined);
+  const describe = (id: string, message?: string) =>
+    message ? `${id}-error` : undefined;
 
   return (
     <section className="w page-top auth-split" aria-labelledby="login-heading">
@@ -99,7 +118,10 @@ export default function Login({ actionData }: Route.ComponentProps) {
           <h1 id="login-heading" className="auth-title">
             Welcome back
           </h1>
-          <p className="text-fg-2">Sign in to follow your booking, or to open the studio if you work with us.</p>
+          <p className="text-fg-2">
+            Sign in to follow your booking, or to open the studio if you work
+            with us.
+          </p>
         </header>
 
         <Form
@@ -107,12 +129,20 @@ export default function Login({ actionData }: Route.ComponentProps) {
           method="post"
           noValidate
           className="grid gap-5"
-          aria-describedby={error ? "login-error" : notice ? "login-notice" : undefined}
+          aria-describedby={
+            error ? "login-error" : notice ? "login-notice" : undefined
+          }
         >
           <input type="hidden" name="next" value={params.get("next") ?? ""} />
 
           {error ? (
-            <p id="login-error" ref={alert} tabIndex={-1} role="alert" className="auth-error">
+            <p
+              id="login-error"
+              ref={alert}
+              tabIndex={-1}
+              role="alert"
+              className="auth-error"
+            >
               {error}
             </p>
           ) : notice ? (
@@ -176,12 +206,19 @@ export default function Login({ actionData }: Route.ComponentProps) {
             ) : null}
           </div>
 
-          <button type="submit" className="btn btn-lg btn-ink mt-1 w-full" disabled={busy}>
+          <button
+            type="submit"
+            className="btn btn-lg btn-ink mt-1 w-full"
+            disabled={busy}
+          >
             {busy ? "Signing in…" : "Sign in"}
           </button>
 
           <p className="text-sm text-fg-2">
-            <Link to="/reset-password" className="font-medium text-fg underline underline-offset-4">
+            <Link
+              to="/reset-password"
+              className="font-medium text-fg underline underline-offset-4"
+            >
               Forgot your password?
             </Link>{" "}
             Clients can reset it by email. Staff can ask an Administrator.
@@ -190,11 +227,17 @@ export default function Login({ actionData }: Route.ComponentProps) {
 
         <p className="text-center text-sm text-fg-2">
           New to Bezaleel?{" "}
-          <Link to="/signup" className="font-medium text-fg underline-offset-4 hover:underline">
+          <Link
+            to="/signup"
+            className="font-medium text-fg underline-offset-4 hover:underline"
+          >
             Create an account
           </Link>{" "}
           or{" "}
-          <Link to="/book" className="font-medium text-fg underline-offset-4 hover:underline">
+          <Link
+            to="/book"
+            className="font-medium text-fg underline-offset-4 hover:underline"
+          >
             book a project
           </Link>
         </p>
@@ -214,7 +257,10 @@ export default function Login({ actionData }: Route.ComponentProps) {
         <HangingTiles />
         <p className="auth-art-copy">
           <span className="h3 block">Every booking, in one place.</span>
-          <span className="mt-3 block text-d-fg-2">Quotes, shoot dates and deliveries for clients. The studio for our team.</span>
+          <span className="mt-3 block text-d-fg-2">
+            Quotes, shoot dates and deliveries for clients. The studio for our
+            team.
+          </span>
         </p>
       </aside>
     </section>

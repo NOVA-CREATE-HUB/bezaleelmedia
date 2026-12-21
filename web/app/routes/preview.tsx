@@ -27,7 +27,9 @@ export const handle = { navTone: "dark" };
 const KNOWN = ["portfolio.project", "services.service", "pages.page", "blog.post", "common.homepage"] as const;
 type Known = (typeof KNOWN)[number];
 
-const previewMeta = z.object({ preview: z.object({ status: z.string().optional() }).optional() }).passthrough();
+const previewMeta = z
+  .object({ preview: z.object({ status: z.string().optional() }).optional() })
+  .passthrough();
 
 /*
  * React Router hands a route's component its data from the route that is
@@ -44,7 +46,10 @@ type Loaded =
   | { kind: "problem"; status: string; title: string; message: string };
 
 function problem(message: string, status: number) {
-  return data<Loaded>({ kind: "problem", status: "", title: "Preview unavailable", message }, { status, headers: { "X-Robots-Tag": "noindex" } });
+  return data<Loaded>(
+    { kind: "problem", status: "", title: "Preview unavailable", message },
+    { status, headers: { "X-Robots-Tag": "noindex" } },
+  );
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -52,22 +57,36 @@ export async function loader({ request }: Route.LoaderArgs) {
   const contentType = url.searchParams.get("content_type") ?? "";
   const token = url.searchParams.get("token") ?? "";
   if (!(KNOWN as readonly string[]).includes(contentType) || !token) {
-    return problem("This preview link is incomplete. Open a new preview from the dashboard.", 400);
+    return problem(
+      "This preview link is incomplete. Open a new preview from the dashboard.",
+      400,
+    );
   }
 
   let response: Response;
   try {
-    response = await fetch(apiUrl(`/preview/?${new URLSearchParams({ content_type: contentType, token })}`), {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(env.API_TIMEOUT_MS),
-    });
+    response = await fetch(
+      apiUrl(
+        `/preview/?${new URLSearchParams({ content_type: contentType, token })}`,
+      ),
+      {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(env.API_TIMEOUT_MS),
+      },
+    );
   } catch (error) {
     console.error("[preview] API unreachable:", error);
-    return problem("We couldn't reach the studio server. Try the preview again in a moment.", 503);
+    return problem(
+      "We couldn't reach the studio server. Try the preview again in a moment.",
+      503,
+    );
   }
   const body = await response.json().catch(() => null);
   if (!response.ok) {
-    const detail = typeof body?.detail === "string" ? body.detail : "This preview link has expired. Open a new preview from the dashboard.";
+    const detail =
+      typeof body?.detail === "string"
+        ? body.detail
+        : "This preview link has expired. Open a new preview from the dashboard.";
     return problem(detail, response.status === 403 ? 403 : 400);
   }
 
@@ -75,24 +94,45 @@ export async function loader({ request }: Route.LoaderArgs) {
   const kind = contentType as Known;
   const headers = { "X-Robots-Tag": "noindex", "Cache-Control": "no-store" };
   const fail = (issues: z.ZodError) => {
-    console.error(`[preview] ${kind} shape:`, issues.issues.map((i) => i.path.join(".")).join(", "));
-    return problem("This item is missing something the page needs (often a cover image with renditions). Check it in the dashboard.", 422);
+    console.error(
+      `[preview] ${kind} shape:`,
+      issues.issues.map((i) => i.path.join(".")).join(", "),
+    );
+    return problem(
+      "This item is missing something the page needs (often a cover image with renditions). Check it in the dashboard.",
+      422,
+    );
   };
 
   if (kind === "portfolio.project") {
     const parsed = projectDetailSchema.safeParse(body);
     if (!parsed.success) return fail(parsed.error);
-    return data<Loaded>({ kind, status, title: parsed.data.title, project: parsed.data }, { headers });
+    return data<Loaded>(
+      { kind, status, title: parsed.data.title, project: parsed.data },
+      { headers },
+    );
   }
   if (kind === "services.service") {
     const parsed = serviceDetailSchema.safeParse(body);
     if (!parsed.success) return fail(parsed.error);
-    return data<Loaded>({ kind, status, title: parsed.data.title, service: parsed.data, others: [] }, { headers });
+    return data<Loaded>(
+      {
+        kind,
+        status,
+        title: parsed.data.title,
+        service: parsed.data,
+        others: [],
+      },
+      { headers },
+    );
   }
   if (kind === "pages.page") {
     const parsed = cmsPageSchema.safeParse(body);
     if (!parsed.success) return fail(parsed.error);
-    return data<Loaded>({ kind, status, title: parsed.data.title, page: parsed.data }, { headers });
+    return data<Loaded>(
+      { kind, status, title: parsed.data.title, page: parsed.data },
+      { headers },
+    );
   }
   if (kind === "blog.post") {
     // A draft has no publishing date yet: the preview shows today's.
@@ -103,12 +143,16 @@ export async function loader({ request }: Route.LoaderArgs) {
   }
   const parsed = homeSchema.safeParse(body);
   if (!parsed.success) return fail(parsed.error);
-  return data<Loaded>({ kind, status, title: "Homepage", home: parsed.data }, { headers });
+  return data<Loaded>(
+    { kind, status, title: "Homepage", home: parsed.data },
+    { headers },
+  );
 }
 
 export function meta({ loaderData, matches }: Route.MetaArgs) {
-  const site = siteFromMatches(matches)?.site_name ?? "Bezaleel Media Production";
-  return [{ title: `Preview: ${loaderData?.title ?? "Preview"} | ${site}` }, { name: "robots", content: "noindex, nofollow" }];
+  const site =
+    siteFromMatches(matches)?.site_name ?? "Bezaleel Media Production";
+  return [{ title: `Preview: ${loaderData?.title ?? "Preview"} | ${site}` }];
 }
 
 const STATUS_WORDS: Record<string, string> = {
@@ -135,7 +179,11 @@ export default function Preview({ loaderData }: Route.ComponentProps) {
   if (loaded.kind === "problem") {
     return (
       <>
-        <PageHero eyebrow="Preview" title="This preview isn't available" sub={loaded.message} />
+        <PageHero
+          eyebrow="Preview"
+          title="This preview isn't available"
+          sub={loaded.message}
+        />
         <div className="h-[clamp(64px,8vw,120px)]" />
       </>
     );

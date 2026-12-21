@@ -1,8 +1,17 @@
-import { type RouteConfig, index, layout, prefix, route } from "@react-router/dev/routes";
+import {
+  type RouteConfig,
+  index,
+  layout,
+  prefix,
+  route,
+} from "@react-router/dev/routes";
 
 /* Every public page in the brief, each with its own module. */
 export default [
   index("routes/home.tsx"),
+  // For search engines: built from the live content on each request.
+  route("sitemap.xml", "routes/sitemap[.]xml.ts"),
+  route("robots.txt", "routes/robots[.]txt.ts"),
   route("about", "routes/about.tsx"),
   route("services", "routes/services.tsx"),
   route("services/:slug", "routes/service.tsx"),
@@ -27,9 +36,15 @@ export default [
   route("account/bookings/:reference", "routes/account/booking.tsx"),
   route("account/profile", "routes/account/profile.tsx"),
   // The addresses in the backend's emails (apps/customers/emails.py), no sign-in needed.
-  route("account/verify", "routes/verify-email.tsx", { id: "email-verify-link" }),
-  route("account/reset-password", "routes/reset-password.tsx", { id: "email-reset-link" }),
-  route("account/forgot-password", "routes/reset-password.tsx", { id: "email-forgot-link" }),
+  route("account/verify", "routes/verify-email.tsx", {
+    id: "email-verify-link",
+  }),
+  route("account/reset-password", "routes/reset-password.tsx", {
+    id: "email-reset-link",
+  }),
+  route("account/forgot-password", "routes/reset-password.tsx", {
+    id: "email-forgot-link",
+  }),
   // The studio dashboard. Each staff role lands on its own overview.
   ...prefix("dashboard", [
     layout("routes/dashboard/layout.tsx", [

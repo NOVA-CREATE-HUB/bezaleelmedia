@@ -17,6 +17,7 @@ import { SiteHeader } from "~/components/layout/SiteHeader";
 import { apiGet } from "~/lib/api/client.server";
 import { siteSchema, type Site } from "~/lib/api/schemas";
 import { getViewer } from "~/lib/auth/session.server";
+import { siteOrigin } from "~/lib/env.server";
 
 /**
  * Site settings (menus, contact details, default SEO) for every page. If the
@@ -27,13 +28,30 @@ export async function loader({ request }: Route.LoaderArgs) {
   // Only the name and role reach the page, for the header's account link.
   const viewer = await getViewer(request);
   const signedIn = viewer ? { name: viewer.name, role: viewer.role } : null;
+  // Every page's canonical link, share card and schema data are built from this.
+  const origin = siteOrigin(request);
   try {
-    return { site: await apiGet("/site/", siteSchema), viewer: signedIn };
+    return {
+      site: await apiGet("/site/", siteSchema),
+      viewer: signedIn,
+      origin,
+    };
   } catch (error) {
     console.error("[root] site settings unavailable:", error);
-    return { site: null as Site | null, viewer: signedIn };
+    return { site: null as Site | null, viewer: signedIn, origin };
   }
 }
+
+const PRIVATE_PATHS = [
+  "/dashboard",
+  "/account",
+  "/preview",
+  "/login",
+  "/logout",
+  "/signup",
+  "/verify-email",
+  "/reset-password",
+];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const root = useRouteLoaderData<typeof loader>("root");
@@ -41,6 +59,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // The dashboard has its own frame (sidebar, top bar), not the public site's.
   const path = useLocation().pathname;
   const dashboard = path === "/dashboard" || path.startsWith("/dashboard/");
+  // Signed-in areas and one-off links never belong in search results.
+  const privatePage = PRIVATE_PATHS.some(
+    (p) => path === p || path.startsWith(`${p}/`),
+  );
 
   return (
     <html lang="en-GH">
@@ -48,8 +70,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#f5f5f5" />
+        {privatePage ? (
+          <meta name="robots" content="noindex, nofollow" />
+        ) : null}
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/brand/favicon-64.png" sizes="64x64" />
+        <link
+          rel="icon"
+          type="image/png"
+          href="/brand/favicon-64.png"
+          sizes="64x64"
+        />
         <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
         <Meta />
         <Links />
@@ -83,7 +114,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const details = notFound
     ? "The page you were looking for has moved or never existed."
     : "We could not load this page. Please try again in a moment.";
-  const stack = import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
+  const stack =
+    import.meta.env.DEV && error instanceof Error ? error.stack : undefined;
 
   return (
     <section className="w page-top flex flex-col items-start gap-6">
