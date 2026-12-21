@@ -57,7 +57,7 @@ Customers only ever see their own bookings. Guest bookings are linked to an acco
 
 | User | Typical person | What they can do |
 |---|---|---|
-| **Editor** | Content or social media staff | Write and update drafts (projects, services, pages, journal posts, testimonials), upload media with alt text and credits, preview, submit for review, and handle enquiries |
+| **Editor** | Content or social media staff | Write and update drafts (projects, services, pages, journal posts, testimonials), upload media with alt text and credits, preview, submit for review, handle enquiries, and see analytics on how the site and their content perform |
 | **Publisher** | Creative lead or studio manager | Everything an Editor can, plus publish and unpublish, edit live content, change the homepage and menus, delete content and export enquiries |
 | **Administrator** | Owner or operations lead | Everything, plus site settings (contact details, social links, logos, default SEO), budget bands, user accounts and roles, and the activity log |
 
@@ -113,6 +113,26 @@ The full capability table is in [Roles and permissions](#roles-and-permissions).
 | Review queue | Testimonials submitted by customers wait here until a Publisher approves them |
 | Users | Add staff, change roles, deactivate accounts |
 | Overview and activity | Landing page with counts, items awaiting review and recent enquiries; a log of who changed what and when |
+
+### Analytics, insights and impressions
+
+Every visit, click and engagement becomes information the team can act on. It's measured first-party inside our own system, without cookies or personal data, and shown in the dashboard.
+
+| View | What it tells the team |
+|---|---|
+| Overview | Visitors, sessions, page views, engaged time, bounce rate, enquiries and **visit-to-enquiry conversion**, compared with the previous period; who's on the site now |
+| Acquisition | Which sources, social platforms and campaigns bring visitors, and which bring **enquiries and bookings**; by device and country |
+| Content performance | Views, impressions and click-through, engaged time, scroll depth and video completion for every project, service, post and reel; **content that converts** (work viewed before someone booked) |
+| Booking funnel | How many people view, start and finish the booking form, where they drop off, and which fields cause errors |
+| Engagement | Button click rates, which services people filter by, WhatsApp/phone/email clicks, gallery and video engagement |
+| Enquiries and revenue | Enquiries by service, budget, location and lead time; pipeline from new to booked; staff response time; accepted quote value by service and source |
+| Customers | Sign-ups, repeat customers, reviews |
+| Insight cards | Plain-English findings with a suggested action, such as *"58% of booking forms are abandoned at the budget field"* or *"Visitors from WhatsApp book 3× more often than visitors from Instagram"* |
+| Per-item stats | Each project, service and post shows its own performance in the editor |
+
+Date ranges, period comparison, filters (source, device, country, content), CSV export, and an optional weekly email digest.
+
+**What's measured:** page views, engaged time, scroll depth; card **impressions** (actually seen on screen) and clicks; button, menu, filter, share, download and outbound clicks; video plays and completion; gallery views; every step of the booking form (which field, never what was typed); customer portal actions. Each enquiry records the source, landing page and content that led to it.
 
 The live judging demo follows the journey the brief asks for: **edit in the dashboard → publish → the public site changes on the next page load.**
 
@@ -308,6 +328,8 @@ Backend tests use `core.settings_e2e`: an isolated SQLite database, local media,
 | `/api/v1/…` | Public content endpoints (published content only) |
 | `/api/v1/dashboard/…` | Staff endpoints behind login and roles |
 | `/api/v1/account/…` | Customer portal endpoints: sign-up, verification, password reset, own bookings, messages, quotes, reviews |
+| `/api/v1/analytics/events/` | Event collection, accepted only from the frontend server (shared secret) |
+| `/api/v1/dashboard/analytics/…` | Analytics views, insight cards, real-time and export for staff |
 
 Conventions: JSON with snake_case fields, slugs in public URLs, ISO 8601 dates (Africa/Accra time), page-number pagination (`count`, `next`, `previous`, `results`), and human-readable validation errors keyed by field. The full contract is in [`.claude/skills/bezaleel-api/references/public-api.md`](.claude/skills/bezaleel-api/references/public-api.md) and [`dashboard-api.md`](.claude/skills/bezaleel-api/references/dashboard-api.md).
 
@@ -323,6 +345,9 @@ Conventions: JSON with snake_case fields, slugs in public URLs, ISO 8601 dates (
 | Edit homepage and menus | | ✓ | ✓ |
 | View enquiries, update status and notes | ✓ | ✓ | ✓ |
 | Export enquiries | | ✓ | ✓ |
+| View analytics and insight cards | ✓ | ✓ | ✓ |
+| Export analytics | | ✓ | ✓ |
+| Receive the weekly analytics digest | | | ✓ |
 | Delete content and media | | ✓ | ✓ |
 | Site settings and budget bands | | | ✓ |
 | Manage users and view the activity log | | | ✓ |
@@ -338,6 +363,7 @@ The server enforces every rule. The dashboard only hides buttons the current rol
 - Every endpoint requires login unless it is deliberately public
 - Roles are checked on the server for every action
 - Customers can reach only their own records, and guest bookings are linked to an account only after email verification
+- **Privacy-friendly analytics:** no cookies, no stored IP addresses, no names, emails or form contents in events. Visitors are counted with an anonymous ID that changes every day, Do Not Track is respected, staff and bots are excluded, and raw events are deleted after 90 days (only daily totals are kept)
 - Short-lived access tokens with rotating, revocable refresh tokens; rate-limited login with a generic error message
 - Booking and contact forms: server-side validation, a hidden spam trap and per-visitor rate limits
 - Rich text sanitised before saving; uploads checked by type and size, then re-checked after upload, with server-generated file names
