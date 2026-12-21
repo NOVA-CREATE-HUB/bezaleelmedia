@@ -276,13 +276,28 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--flush-demo", action="store_true")
+        parser.add_argument("--source", choices=["builtin", "frontend"], default="builtin",
+                            help="frontend: the frontend team's fixtures and photos")  # fmt: skip
         parser.add_argument("--with-analytics", action="store_true",
                             help="Also seed 60 days of demo analytics")  # fmt: skip
 
-    def handle(self, *args, flush_demo, with_analytics, **options):
+    def handle(self, *args, flush_demo, with_analytics, source="builtin", **options):
         call_command("setup_roles", verbosity=0)
         if flush_demo:
             self.flush()
+            return
+        if source == "frontend":
+            from apps.common.frontend_demo import Importer
+
+            with transaction.atomic():
+                self.site()
+                counts = Importer().run()
+                self.privacy()
+                self.menus(Page.objects.get(path="/about/"))
+                self.bands()
+            if with_analytics:
+                call_command("seed_analytics", verbosity=options.get("verbosity", 1))
+            self.stdout.write(f"Frontend demo content is ready: {counts}.")
             return
         with transaction.atomic():
             self.site()
@@ -408,6 +423,10 @@ class Command(BaseCommand):
             ),
             is_demo=True,
         ))  # fmt: skip
+        self.privacy()
+        return about
+
+    def privacy(self):
         Page.objects.update_or_create(path="/privacy/", defaults=dict(
             title="Privacy", status="published", published_at=at(120), show_in_menus=False,
             intro="How we handle the details you share with us.",
@@ -420,7 +439,6 @@ class Command(BaseCommand):
             ),
             is_demo=True,
         ))  # fmt: skip
-        return about
 
     def posts(self, services):
         for i, (slug, title, category, tags, excerpt, body) in enumerate(POSTS):

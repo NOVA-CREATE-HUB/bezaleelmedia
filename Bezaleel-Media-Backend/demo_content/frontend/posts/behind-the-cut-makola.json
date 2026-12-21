@@ -1,0 +1,82 @@
+{
+  "slug": "behind-the-cut-makola",
+  "title": "Behind the cut: A day in Makola",
+  "excerpt": "Forty hours of market life became nine minutes. What we kept, and what it cost to leave out.",
+  "cover": "@photo:market",
+  "published_at": "2026-11-10T09:00:00+00:00",
+  "author_name": "Bezaleel team",
+  "reading_minutes": 6,
+  "is_demo": true,
+  "body": [
+    {
+      "id": "c1",
+      "type": "rich_text",
+      "value": "<p>We spent six days in Makola market and came back with forty hours of footage. The finished documentary runs nine minutes. This is how it got there, and what it cost to leave out.</p>"
+    },
+    {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:market"
+    },
+    {
+      "id": "c2",
+      "type": "image",
+      "value": {
+        "image": "@photo:market",
+        "caption": "Day two, before the morning rush."
+      }
+    },
+    {
+      "id": "c3",
+      "type": "heading",
+      "value": {
+        "text": "Find the one person",
+        "level": 2
+      }
+    },
+    {
+      "id": "c4",
+      "type": "rich_text",
+      "value": "<p>A market is too big to film. A person is not. By day three we had met Auntie Adwoa, who has sold cloth from the same stall for thirty-one years. The film follows her day, and the market happens around her.</p>"
+    },
+    {
+      "id": "c5",
+      "type": "heading",
+      "value": {
+        "text": "Cut for sound",
+        "level": 2
+      }
+    },
+    {
+      "id": "c6",
+      "type": "rich_text",
+      "value": "<p>The first assembly was two hours long and silent in all the wrong places. We rebuilt it around sound: the calls of the traders, the radio at the stall, the trotro horns at the edge of the market. Pictures were chosen to fit what we heard.</p>"
+    },
+    {
+      "id": "c7",
+      "type": "quote",
+      "value": {
+        "text": "The hardest scenes to cut were the beautiful ones that didn't move her story forward.",
+        "attribution": "Our editor"
+      }
+    },
+    {
+      "id": "c8",
+      "type": "heading",
+      "value": {
+        "text": "What we left out",
+        "level": 2
+      }
+    },
+    {
+      "id": "c9",
+      "type": "rich_text",
+      "value": "<p>A whole storyline about the night traders. Gorgeous footage, and the right story for a different film. We keep every selected clip, so it may yet become one.</p><p>If you have a story like this, <a href=\"/book\">tell us about it</a>.</p>"
+    }
+  ],
+  "seo": {
+    "title": "Behind the cut: A day in Makola",
+    "description": "Forty hours of market life became nine minutes. What we kept, and what it cost to leave out.",
+    "share_image": null
+  }
+}

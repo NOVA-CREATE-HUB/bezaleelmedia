@@ -1,0 +1,108 @@
+{
+  "slug": "before-you-go-live",
+  "title": "Five things to settle before you go live",
+  "excerpt": "Bandwidth, backups and who holds the mic. The checklist we run before every stream.",
+  "cover": "@photo:broadcast",
+  "published_at": "2026-11-28T09:00:00+00:00",
+  "author_name": "Bezaleel team",
+  "reading_minutes": 5,
+  "is_demo": true,
+  "body": [
+    {
+      "id": "b1",
+      "type": "rich_text",
+      "value": "<p>A recording can be fixed in the edit. A live stream cannot. Everything that goes wrong goes wrong in front of everyone, so we settle five things before any broadcast, whether it is a church service in Tema or a summit streamed to three continents.</p>"
+    },
+    {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:concert"
+    },
+    {
+      "id": "b2",
+      "type": "heading",
+      "value": {
+        "text": "1. Two internet lines, always",
+        "level": 2
+      }
+    },
+    {
+      "id": "b3",
+      "type": "rich_text",
+      "value": "<p>Venue Wi-Fi is not a plan. We bring a bonded connection that combines two mobile networks, and we test upload speed at the venue the day before, at the same time as the event. We want at least twice the bitrate we stream at.</p>"
+    },
+    {
+      "id": "b4",
+      "type": "image",
+      "value": {
+        "image": "@photo:broadcast",
+        "caption": "The vision mixer: every camera, the slides and the stream health on one desk."
+      }
+    },
+    {
+      "id": "b5",
+      "type": "heading",
+      "value": {
+        "text": "2. Sound first, then pictures",
+        "level": 2
+      }
+    },
+    {
+      "id": "b6",
+      "type": "rich_text",
+      "value": "<p>Viewers forgive a soft shot. They leave when they cannot hear. We take a clean feed from the venue desk and keep our own microphones as a backup on separate channels.</p>"
+    },
+    {
+      "id": "b7",
+      "type": "heading",
+      "value": {
+        "text": "3. A run sheet everyone has",
+        "level": 2
+      }
+    },
+    {
+      "id": "b8",
+      "type": "rich_text",
+      "value": "<p>Who speaks when, which slides go with them, when the music plays. The director calls the cuts from it and the client signs it off the day before.</p>"
+    },
+    {
+      "id": "b9",
+      "type": "heading",
+      "value": {
+        "text": "4. A holding slate and a plan B",
+        "level": 2
+      }
+    },
+    {
+      "id": "b10",
+      "type": "rich_text",
+      "value": "<p>If the power drops or a speaker runs late, viewers see a designed holding slate with music, not a frozen frame. We agree in advance what we do if the main line fails.</p>"
+    },
+    {
+      "id": "b11",
+      "type": "heading",
+      "value": {
+        "text": "5. Someone watching the stream, not the room",
+        "level": 2
+      }
+    },
+    {
+      "id": "b12",
+      "type": "rich_text",
+      "value": "<p>One crew member watches the actual stream on a phone, on mobile data, the way your audience does. They catch delays, echo and dropped captions before the comments do.</p>"
+    },
+    {
+      "id": "b13",
+      "type": "quote",
+      "value": {
+        "text": "Three cameras, one stream, not a single drop all night.",
+        "attribution": "Esi Mensah, Festival Director (demo testimonial)"
+      }
+    }
+  ],
+  "seo": {
+    "title": "Five things to settle before you go live",
+    "description": "Bandwidth, backups and who holds the mic. The checklist we run before every stream.",
+    "share_image": null
+  }
+}

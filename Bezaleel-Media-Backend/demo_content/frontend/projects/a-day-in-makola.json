@@ -1,0 +1,164 @@
+{
+  "slug": "a-day-in-makola",
+  "title": "A day in Makola",
+  "client": null,
+  "client_name": null,
+  "services": [
+    {
+      "slug": "documentaries",
+      "title": "Documentaries"
+    }
+  ],
+  "medium": "video",
+  "year": 2025,
+  "location": "Accra",
+  "cover": "@photo:market",
+  "is_featured": true,
+  "is_demo": true,
+  "summary": "A nine-minute documentary about one day in Accra's busiest market, told by the traders who open it before sunrise.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "The brief",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>We spent two weeks in the market before we filmed anything. The traders chose what we saw. The final film follows three of them from four in the morning until the last stall closes.</p>"
+    },
+    {
+      "id": "b3",
+      "type": "quote",
+      "value": {
+        "text": "You let us tell it. Nobody does that.",
+        "attribution": "A trader in the film"
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<p>Forty hours of footage became nine minutes. The cut was made with the traders, who saw it first.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:market",
+    "@photo:crew",
+    "@photo:grading",
+    "@photo:aerial",
+    "@photo:gimbal"
+  ],
+  "videos": [
+    "@video:market",
+    {
+      "id": 103,
+      "title": "A day in Makola (demo film)",
+      "provider": "file",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Ghana_Dancers_Group.ogv/Ghana_Dancers_Group.ogv.480p.vp9.webm",
+      "embed_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Ghana_Dancers_Group.ogv/Ghana_Dancers_Group.ogv.480p.vp9.webm",
+      "poster": "@photo:festival",
+      "duration_seconds": 125
+    }
+  ],
+  "credits": [
+    {
+      "role": "Director",
+      "name": "Nana Yaw Ofori (demo)"
+    },
+    {
+      "role": "Director of photography",
+      "name": "Kofi Amankwah (demo)"
+    },
+    {
+      "role": "Editor and colourist",
+      "name": "Abena Quaye (demo)"
+    },
+    {
+      "role": "Sound",
+      "name": "Bezaleel crew"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "harmattan-nights-live",
+      "title": "Harmattan Nights, live from the stage",
+      "client": {
+        "name": "Harmattan Arts Festival",
+        "logo": null
+      },
+      "client_name": "Harmattan Arts Festival",
+      "services": [
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        },
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        }
+      ],
+      "medium": "video",
+      "year": 2026,
+      "location": "Accra",
+      "cover": "@photo:concert",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "founders-summit-accra",
+      "title": "Founders Summit Accra",
+      "client": {
+        "name": "Asante Founders Network",
+        "logo": null
+      },
+      "client_name": "Asante Founders Network",
+      "services": [
+        {
+          "slug": "corporate-production",
+          "title": "Corporate production"
+        },
+        {
+          "slug": "live-streaming",
+          "title": "Live streaming"
+        }
+      ],
+      "medium": "video",
+      "year": 2025,
+      "location": "Accra",
+      "cover": "@photo:conference",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "A day in Makola",
+    "description": "A nine-minute documentary about one day in Accra's busiest market, told by the traders who open it before sunrise.",
+    "share_image": "@photo:market"
+  }
+}

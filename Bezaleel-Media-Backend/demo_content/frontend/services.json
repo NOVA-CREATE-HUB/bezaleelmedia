@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "videography",
+    "title": "Videography and cinematography",
+    "summary": "Commercials, films and brand stories, shot and graded in house.",
+    "cover": "@photo:gimbal"
+  },
+  {
+    "slug": "photography",
+    "title": "Photography",
+    "summary": "Portraits, events and campaigns with an editorial eye.",
+    "cover": "@photo:photographer"
+  },
+  {
+    "slug": "live-streaming",
+    "title": "Live streaming",
+    "summary": "Multi-camera broadcasts for conferences, launches and services.",
+    "cover": "@photo:broadcast"
+  },
+  {
+    "slug": "documentaries",
+    "title": "Documentaries",
+    "summary": "Long-form stories researched, filmed and edited with care.",
+    "cover": "@photo:market"
+  },
+  {
+    "slug": "corporate-production",
+    "title": "Corporate production",
+    "summary": "Launch films, interviews and internal stories for organisations.",
+    "cover": "@photo:conference"
+  },
+  {
+    "slug": "event-coverage",
+    "title": "Event coverage",
+    "summary": "Weddings, festivals and ceremonies, covered from the first guest to the last dance.",
+    "cover": "@photo:festival"
+  },
+  {
+    "slug": "branding",
+    "title": "Celebrity and political branding",
+    "summary": "Strategy and imagery that shape how a public figure is seen.",
+    "cover": "@photo:rally"
+  },
+  {
+    "slug": "consultancy",
+    "title": "Media consultancy",
+    "summary": "Planning, scripting and production advice before a single frame is shot.",
+    "cover": "@photo:grading"
+  }
+]

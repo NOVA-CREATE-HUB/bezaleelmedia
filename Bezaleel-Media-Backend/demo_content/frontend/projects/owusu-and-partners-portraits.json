@@ -1,0 +1,123 @@
+{
+  "slug": "owusu-and-partners-portraits",
+  "title": "Owusu and Partners, team portraits",
+  "client": {
+    "name": "Owusu and Partners",
+    "logo": null
+  },
+  "client_name": "Owusu and Partners",
+  "services": [
+    {
+      "slug": "photography",
+      "title": "Photography"
+    },
+    {
+      "slug": "branding",
+      "title": "Celebrity and political branding"
+    }
+  ],
+  "medium": "photo",
+  "year": 2026,
+  "location": "Accra",
+  "cover": "@photo:office",
+  "is_featured": false,
+  "is_demo": true,
+  "summary": "Portraits and office photography for a law firm's new website, shot over two mornings without closing the office.",
+  "body": [
+    {
+      "id": "b1",
+      "type": "rich_text",
+      "value": "<p>Portraits and office photography for a law firm's new website, shot over two mornings without closing the office.</p><p>We planned the day with the client's team a week ahead, kept the crew small, and delivered the first cut within five working days.</p>"
+    }
+  ],
+  "gallery": [
+    "@photo:office"
+  ],
+  "videos": [
+    "@video:behind"
+  ],
+  "credits": [
+    {
+      "role": "Photographer",
+      "name": "Kojo Frimpong"
+    },
+    {
+      "role": "Retoucher",
+      "name": "Adjoa Sarpong"
+    }
+  ],
+  "testimonial": null,
+  "related": [
+    {
+      "slug": "ama-and-kojo-kente-wedding",
+      "title": "Ama and Kojo, a kente wedding",
+      "client": null,
+      "client_name": "Ama and Kojo",
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "mixed",
+      "year": 2026,
+      "location": "Kumasi",
+      "cover": "@photo:wedding",
+      "is_featured": true,
+      "is_demo": true
+    },
+    {
+      "slug": "akwasidae-durbar",
+      "title": "The Akwasidae durbar",
+      "client": null,
+      "client_name": null,
+      "services": [
+        {
+          "slug": "event-coverage",
+          "title": "Event coverage"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2025,
+      "location": "Kumasi",
+      "cover": "@photo:festival",
+      "is_featured": false,
+      "is_demo": true
+    },
+    {
+      "slug": "portraits-for-a-candidate",
+      "title": "Portraits for a candidate",
+      "client": null,
+      "client_name": "A parliamentary candidate",
+      "services": [
+        {
+          "slug": "branding",
+          "title": "Celebrity and political branding"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2024,
+      "location": "Cape Coast",
+      "cover": "@photo:rally",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "seo": {
+    "title": "Owusu and Partners, team portraits",
+    "description": "Portraits and office photography for a law firm's new website, shot over two mornings without closing the office.",
+    "share_image": null
+  }
+}
