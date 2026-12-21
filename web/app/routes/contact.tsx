@@ -206,12 +206,7 @@ export default function Contact({ actionData }: Route.ComponentProps) {
                 </p>
               </SentPanel>
             ) : (
-              <Form
-                method="post"
-                className="grid gap-5"
-                noValidate
-                aria-labelledby="message-heading"
-              >
+              <Form method="post" className="grid gap-5" data-track-form="contact" noValidate aria-labelledby="message-heading">
                 <div className="grid gap-1.5">
                   <h2
                     id="message-heading"

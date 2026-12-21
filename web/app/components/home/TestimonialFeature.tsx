@@ -1,5 +1,6 @@
 import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import type { Testimonial } from "~/lib/api/schemas";
+import { trackCard } from "~/lib/analytics/events";
 
 /** One client's words, large, beside their portrait. From the CMS testimonials. */
 export function TestimonialFeature({ testimonial, heading }: { testimonial: Testimonial; heading?: string | null }) {
@@ -11,7 +12,7 @@ export function TestimonialFeature({ testimonial, heading }: { testimonial: Test
       <p className="eb mb-[clamp(20px,2.4vw,36px)]" id="testimonial-heading">
         {heading || "In their words"}
       </p>
-      <figure className="grid items-end gap-[clamp(24px,4vw,72px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <figure {...trackCard("testimonial", testimonial.id)} className="grid items-end gap-[clamp(24px,4vw,72px)] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {photo ? (
           <div className="relative aspect-square max-w-[520px] sm:aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-panel md:max-w-none">
             <ResponsiveImage

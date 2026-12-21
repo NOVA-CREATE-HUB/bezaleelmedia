@@ -16,6 +16,9 @@ import { SiteFooter } from "~/components/layout/SiteFooter";
 import { SiteHeader } from "~/components/layout/SiteHeader";
 import { apiGet } from "~/lib/api/client.server";
 import { siteSchema, type Site } from "~/lib/api/schemas";
+import { Tracker } from "~/components/layout/Tracker";
+import { recordPageView } from "~/lib/analytics/collect.server";
+import { isStaff } from "~/lib/auth/roles";
 import { getViewer } from "~/lib/auth/session.server";
 import { siteOrigin } from "~/lib/env.server";
 
@@ -30,6 +33,8 @@ export async function loader({ request }: Route.LoaderArgs) {
   const signedIn = viewer ? { name: viewer.name, role: viewer.role } : null;
   // Every page's canonical link, share card and schema data are built from this.
   const origin = siteOrigin(request);
+  // Not awaited: the page never waits for analytics.
+  recordPageView(request, viewer);
   try {
     return {
       site: await apiGet("/site/", siteSchema),
@@ -63,6 +68,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const privatePage = PRIVATE_PATHS.some(
     (p) => path === p || path.startsWith(`${p}/`),
   );
+  const staff = root?.viewer ? isStaff(root.viewer.role) : false;
 
   return (
     <html lang="en-GH">
@@ -95,6 +101,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               {children}
             </main>
             <SiteFooter site={site} />
+            {/* Staff browsing the site are never counted. */}
+            {staff ? null : <Tracker />}
           </>
         )}
         <ScrollRestoration />

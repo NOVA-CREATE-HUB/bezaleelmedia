@@ -90,6 +90,8 @@ export const serviceRefSchema = z.object({ slug: z.string(), title: z.string() }
 export const clientRefSchema = z.object({ name: z.string(), logo: imageSchema.nullable() });
 
 export const serviceCardSchema = z.object({
+  /** Not in the public API yet; analytics counts cards by it once it is. */
+  id: z.number().int().positive().optional(),
   slug: z.string(),
   title: z.string(),
   summary: z.string(),
@@ -98,6 +100,8 @@ export const serviceCardSchema = z.object({
 export type ServiceCard = z.infer<typeof serviceCardSchema>;
 
 export const projectCardSchema = z.object({
+  /** Not in the public API yet; analytics counts cards by it once it is. */
+  id: z.number().int().positive().optional(),
   slug: z.string(),
   title: z.string(),
   client: clientRefSchema.nullable(),
@@ -122,6 +126,8 @@ export const clientSchema = z.object({
 export type Client = z.infer<typeof clientSchema>;
 
 export const testimonialSchema = z.object({
+  /** Not in the public API yet; analytics counts cards by it once it is. */
+  id: z.number().int().positive().optional(),
   quote: z.string(),
   author_name: z.string(),
   author_role: text,
@@ -133,6 +139,8 @@ export const testimonialSchema = z.object({
 export type Testimonial = z.infer<typeof testimonialSchema>;
 
 export const postCardSchema = z.object({
+  /** Not in the public API yet; analytics counts cards by it once it is. */
+  id: z.number().int().positive().optional(),
   slug: z.string(),
   title: z.string(),
   excerpt: z.string(),

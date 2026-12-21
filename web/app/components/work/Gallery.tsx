@@ -37,6 +37,7 @@ export function Gallery({ images, title }: { images: Image[]; title: string }) {
             <button
               type="button"
               className="work-gallery-item group"
+              data-track="gallery"
               onClick={(e) => {
                 opener.current = e.currentTarget;
                 setOpen(i);
