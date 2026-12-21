@@ -1,15 +1,19 @@
 import { Link } from "react-router";
 
 import type { Route } from "./+types/post";
-import { DemoTag, PostRow, formatDate, readingTime } from "~/components/journal/PostMeta";
+import {
+  DemoTag,
+  PostRow,
+  formatDate,
+  readingTime,
+} from "~/components/journal/PostMeta";
 import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { Blocks } from "~/components/page/Blocks";
 import { ClosingCta } from "~/components/page/ClosingCta";
 import { PageHero } from "~/components/page/PageHero";
 import { apiGet } from "~/lib/api/client.server";
 import { postDetailSchema, postsPageSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
-import { buildMeta } from "~/lib/seo";
+import { buildMeta, imageUrl, orgRef, pageUrl } from "~/lib/seo";
 
 export const handle = { navTone: "dark" };
 
@@ -19,12 +23,48 @@ export async function loader({ params }: Route.LoaderArgs) {
     apiGet(`/posts/${slug}/`, postDetailSchema),
     apiGet("/posts/?page_size=4", postsPageSchema).catch(() => null),
   ]);
-  const more = (latest?.results ?? []).filter((p) => p.slug !== post.slug).slice(0, 2);
+  const more = (latest?.results ?? [])
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
   return { post, more };
 }
 
-export function meta({ loaderData, matches }: Route.MetaArgs) {
-  return buildMeta({ site: siteFromMatches(matches), seo: loaderData?.post.seo, fallbackTitle: loaderData?.post.title });
+export function meta({ loaderData, matches, location }: Route.MetaArgs) {
+  const post = loaderData?.post;
+  if (!post)
+    return buildMeta({ matches, location }, { fallbackTitle: "Journal" });
+  return buildMeta(
+    { matches, location },
+    {
+      seo: post.seo,
+      fallbackTitle: post.title,
+      fallbackDescription: post.excerpt,
+      image: post.cover,
+      type: "article",
+      published: post.published_at,
+      author: post.author_name || undefined,
+      crumbs: [
+        { name: "Journal", path: "/journal" },
+        { name: post.title, path: `/journal/${post.slug}` },
+      ],
+      schema: [
+        {
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          url: pageUrl(matches, `/journal/${post.slug}`),
+          mainEntityOfPage: pageUrl(matches, `/journal/${post.slug}`),
+          image: imageUrl(matches, post.cover),
+          datePublished: post.published_at,
+          author: post.author_name
+            ? { "@type": "Person", name: post.author_name }
+            : orgRef(matches),
+          publisher: orgRef(matches),
+          inLanguage: "en-GH",
+        },
+      ],
+    },
+  );
 }
 
 export default function Post({ loaderData }: Route.ComponentProps) {
@@ -37,9 +77,13 @@ export default function Post({ loaderData }: Route.ComponentProps) {
         title={post.title}
         sub={
           <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[13px] tracking-wide">
-            <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
+            <time dateTime={post.published_at}>
+              {formatDate(post.published_at)}
+            </time>
             {post.author_name ? <span>{post.author_name}</span> : null}
-            {post.reading_minutes ? <span>{readingTime(post.reading_minutes)}</span> : null}
+            {post.reading_minutes ? (
+              <span>{readingTime(post.reading_minutes)}</span>
+            ) : null}
             {post.is_demo ? <DemoTag dark /> : null}
           </span>
         }
@@ -47,7 +91,12 @@ export default function Post({ loaderData }: Route.ComponentProps) {
         over={
           post.cover ? (
             <figure className="frame">
-              <ResponsiveImage image={post.cover} sizes="(min-width: 1040px) 980px, 92vw" priority className="aspect-[16/9] w-full object-cover" />
+              <ResponsiveImage
+                image={post.cover}
+                sizes="(min-width: 1040px) 980px, 92vw"
+                priority
+                className="aspect-[16/9] w-full object-cover"
+              />
             </figure>
           ) : null
         }

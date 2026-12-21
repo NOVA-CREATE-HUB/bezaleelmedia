@@ -29,7 +29,6 @@ import { PageHero } from "~/components/page/PageHero";
 import { apiGet } from "~/lib/api/client.server";
 import { sendEnquiry } from "~/lib/api/enquiries.server";
 import { enquiryOptionsSchema } from "~/lib/api/schemas";
-import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
 
 export const handle = { navTone: "dark" };
@@ -77,11 +76,16 @@ export async function action({
   };
 }
 
-export function meta({ matches }: Route.MetaArgs) {
-  return buildMeta({
-    site: siteFromMatches(matches),
-    fallbackTitle: "Book a project",
-  });
+export function meta({ matches, location }: Route.MetaArgs) {
+  return buildMeta(
+    { matches, location },
+    {
+      fallbackTitle: "Book a project",
+      fallbackDescription:
+        "Tell us the service, date, location and budget. We reply within one working day with questions, a plan and a quote in cedis.",
+      crumbs: [{ name: "Book a project", path: "/book" }],
+    },
+  );
 }
 
 const NEXT = [
