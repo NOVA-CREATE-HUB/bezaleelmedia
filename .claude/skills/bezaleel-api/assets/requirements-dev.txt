@@ -1,0 +1,5 @@
+# Bezaleel Media backend: development and quality-gate tools.
+ruff
+pytest
+pytest-django
+pip-audit

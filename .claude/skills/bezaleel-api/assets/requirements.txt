@@ -1,0 +1,16 @@
+# Bezaleel Media backend: runtime dependencies.
+# Install, confirm everything works, then replace with exact pins: pip freeze > requirements.txt
+Django>=5.2
+djangorestframework
+djangorestframework-simplejwt
+drf-spectacular
+django-filter
+django-environ
+django-storages[s3]
+boto3
+Pillow
+nh3
+openpyxl
+whitenoise
+gunicorn
+psycopg[binary]
