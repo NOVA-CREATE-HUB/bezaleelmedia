@@ -201,7 +201,11 @@ class Importer:
             name = row["author_name"]
             if not name.endswith("(demo)"):
                 name = f"{name} (demo)"  # fictional people are always labelled
-            if Testimonial.objects.filter(author_name=name).exists():
+            existing = Testimonial.objects.filter(author_name=name).first()
+            if existing is not None:
+                if existing.photo_id is None and row.get("photo"):
+                    existing.photo = self.asset(row["photo"])  # backfill a portrait added later
+                    existing.save(update_fields=["photo"])
                 continue
             company = row.get("company") or ""
             Testimonial.objects.create(
