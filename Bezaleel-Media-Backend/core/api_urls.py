@@ -3,6 +3,7 @@
 from django.urls import include, path
 
 from apps.analytics import urls as analytics
+from apps.blog import urls as blog
 from apps.clients import urls as clients
 from apps.common import urls as common
 from apps.common.preview import PreviewView
@@ -17,6 +18,7 @@ public = [
     *common.public_urlpatterns,
     *pages.public_urlpatterns,
     *services.public_urlpatterns,
+    *blog.public_urlpatterns,
     *portfolio.public_urlpatterns,
     *clients.public_urlpatterns,
     *enquiries.public_urlpatterns,
@@ -30,6 +32,7 @@ dashboard = [
     *media_dashboard,
     *pages.dashboard_urlpatterns,
     *services.dashboard_urlpatterns,
+    *blog.dashboard_urlpatterns,
     *portfolio.dashboard_urlpatterns,
     *clients.dashboard_urlpatterns,
     *customers.dashboard_urlpatterns,
