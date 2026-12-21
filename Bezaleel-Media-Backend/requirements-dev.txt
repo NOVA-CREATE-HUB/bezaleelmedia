@@ -1,0 +1,5 @@
+# Bezaleel Media backend: development and quality-gate tools.
+ruff==0.17.8
+pytest==9.2.0
+pytest-django==4.14.0
+pip-audit==2.10.1

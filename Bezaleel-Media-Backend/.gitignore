@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Local data
+db.sqlite3
+e2e.sqlite3
+media/
+e2e_media/
+staticfiles/
+.schema-check.yml
