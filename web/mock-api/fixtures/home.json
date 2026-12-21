@@ -72,7 +72,33 @@
       "slug": "live-streaming",
       "title": "Live streaming",
       "summary": "Multi-camera broadcasts for conferences, launches and services.",
-      "cover": null
+      "cover": {
+        "id": 103,
+        "alt": "A camera on a tripod recording a band live in a studio, the performance on its monitor",
+        "width": 1200,
+        "height": 800,
+        "focal_point": {
+          "x": 0.62,
+          "y": 0.55
+        },
+        "renditions": [
+          {
+            "width": 480,
+            "url": "/demo/studio-live-shoot-480.webp"
+          },
+          {
+            "width": 800,
+            "url": "/demo/studio-live-shoot-800.webp"
+          },
+          {
+            "width": 1200,
+            "url": "/demo/studio-live-shoot-1200.webp"
+          }
+        ],
+        "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JZwC90A8KC5LdPUV/HpegAM1TpLmncyfbVtTXDKsDG9vMiX9oWJrrA0iF44hZzJ3MKASkOlhq33lX5JySZsrAAAA=",
+        "caption": null,
+        "credit": "Photo supplied by the team; source to confirm"
+      }
     },
     {
       "slug": "documentaries",
