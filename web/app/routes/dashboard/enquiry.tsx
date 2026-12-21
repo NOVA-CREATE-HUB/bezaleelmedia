@@ -193,24 +193,25 @@ export default function EnquiryPage({ loaderData, actionData: reply }: Route.Com
   const someoneElse = e.assigned_to !== null && e.assigned_to !== me.id;
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <p>
-        <Link to="/dashboard/enquiries" className="back-link">
-          ← All enquiries
+        <Link to="/dashboard/enquiries" className="site-back">
+          <span aria-hidden="true">←</span> All enquiries
         </Link>
       </p>
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">
-          {kindLabel(e.kind)} · {e.reference}
-        </p>
-        <h1 className="dash-title break-words">{e.name}</h1>
-        <p className="flex flex-wrap items-center gap-3 text-fg-2">
-          <span className="status-chip" data-status={e.status}>
-            {statusLabel(e.status)}
-          </span>
-          <span>Received {received}</span>
-          {e.is_demo ? <span className="dash-demo">Demo</span> : null}
-        </p>
+      <header className="dash-head">
+        <div>
+          <p className="site-kicker">
+            {kindLabel(e.kind)} · {e.reference}
+          </p>
+          <h1 className="dash-title break-words">{e.name}</h1>
+          <p className="flex flex-wrap items-center gap-3 text-sm text-fg-2">
+            <span className="status-chip" data-status={e.status}>
+              {statusLabel(e.status)}
+            </span>
+            <span>Received {received}</span>
+          </p>
+        </div>
       </header>
 
       <div className="dash-grid">
@@ -340,7 +341,7 @@ export default function EnquiryPage({ loaderData, actionData: reply }: Route.Com
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button type="submit" className="btn btn-lg btn-ink" disabled={saving}>
+              <button type="submit" className="btn btn-ink" disabled={saving}>
                 {saving ? "Saving…" : "Save"}
               </button>
               <span className="text-sm text-fg-2">Last changed {updated}</span>
@@ -357,7 +358,7 @@ export default function EnquiryPage({ loaderData, actionData: reply }: Route.Com
           reply={threadReply}
           busy={pendingIntent === "message"}
         />
-        <div className="grid content-start gap-[clamp(20px,2.4vw,32px)]">
+        <div className="grid content-start gap-[clamp(16px,2vw,24px)]">
           <Quotes quotes={quotes} canSend={canQuote} hasAccount={e.has_account} reply={threadReply} busy={quoteBusy} today={today} />
           <SharedFiles files={files} />
         </div>

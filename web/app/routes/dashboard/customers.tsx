@@ -86,7 +86,7 @@ export default function CustomersPage({ loaderData }: Route.ComponentProps) {
   const heading = `${count} ${count === 1 ? "customer" : "customers"}`;
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <PageHead
         eyebrow="Site"
         title="Customers"

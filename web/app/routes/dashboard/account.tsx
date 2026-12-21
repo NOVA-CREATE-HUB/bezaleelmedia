@@ -107,11 +107,13 @@ export default function Account({ loaderData, actionData }: Route.ComponentProps
   }, [actionData]);
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">Account</p>
-        <h1 className="dash-title">Your account</h1>
-        <p className="sub max-w-[52ch] text-fg-2">Your sign-in details. Only an Administrator can change your role.</p>
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
+      <header className="dash-head">
+        <div>
+          <p className="site-kicker">Account</p>
+          <h1 className="dash-title">Your account</h1>
+          <p className="dash-head-sub">Your sign-in details. Only an Administrator can change your role.</p>
+        </div>
       </header>
 
       <div className="dash-grid">
@@ -199,7 +201,7 @@ export default function Account({ loaderData, actionData }: Route.ComponentProps
               <FieldError id="confirm_password-error" messages={confirm} />
             </div>
             <div>
-              <button type="submit" className="btn btn-lg btn-ink" disabled={busy}>
+              <button type="submit" className="btn btn-ink" disabled={busy}>
                 {busy ? "Changing…" : "Change password"}
               </button>
             </div>

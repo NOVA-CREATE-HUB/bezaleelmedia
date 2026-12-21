@@ -76,7 +76,7 @@ test("an enquiry can be picked up, moved on and noted, and it stays saved", asyn
   await expect(page.getByLabel("Who has it")).toHaveValue("2");
   await expect(page.getByLabel("Notes for the team")).toHaveValue("Called Ebo. Wants a quote for two cameras.");
 
-  await page.getByRole("link", { name: "← All enquiries" }).click();
+  await page.getByRole("link", { name: "All enquiries" }).click();
   await expect(page.getByRole("link", { name: /Ebo Quansah/ })).toContainText("With Kojo Asante");
   errors.expectClean();
 });
