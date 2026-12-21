@@ -38,6 +38,9 @@ INSTALLED_APPS = [
     "apps.authentication",
     "apps.common",
     "apps.media_library",
+    "apps.services",
+    "apps.clients",
+    "apps.portfolio",
 ]
 
 MIDDLEWARE = [
