@@ -44,6 +44,11 @@ function sessions() {
   return storage;
 }
 
+/** The sign-in cookie's store, for the client portal's own guard (lib/auth/customer.server.ts). */
+export function sessionStore() {
+  return sessions();
+}
+
 /** The signed-in person, or null. Never throws: a bad cookie is no sign-in. */
 export async function getViewer(request: Request): Promise<Viewer | null> {
   if (!request.headers.get("Cookie")?.includes("bz_session=")) return null;
@@ -83,7 +88,7 @@ export async function signOut(request: Request) {
 export type SignInReason = "expired" | "no-access";
 
 /** The sign-in page, coming back to this address afterwards. */
-function signInUrl(request: Request, reason?: SignInReason): string {
+export function signInUrl(request: Request, reason?: SignInReason): string {
   // Client navigations add React Router's own ?_routes=; leave it behind.
   const params = new URL(request.url).searchParams;
   params.delete("_routes");
