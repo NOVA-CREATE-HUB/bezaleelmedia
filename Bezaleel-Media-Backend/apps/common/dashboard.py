@@ -64,18 +64,13 @@ class ReorderMixin:
 
 def dashboard_schema(tag):
     """Group a viewset's operations under one Swagger tag."""
-    return extend_schema_view(
-        **{
-            name: extend_schema(tags=[tag])
-            for name in (
-                "list",
-                "create",
-                "retrieve",
-                "partial_update",
-                "destroy",
-            )
-        }
-    )
+
+    def decorate(viewset):
+        names = ("list", "create", "retrieve", "update", "partial_update", "destroy")
+        present = {n: extend_schema(tags=[tag]) for n in names if hasattr(viewset, n)}
+        return extend_schema_view(**present)(viewset)
+
+    return decorate
 
 
 class RejectSerializer(serializers.Serializer):
