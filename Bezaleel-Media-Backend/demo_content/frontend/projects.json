@@ -1,0 +1,278 @@
+[
+  {
+    "slug": "ama-and-kojo-kente-wedding",
+    "title": "Ama and Kojo, a kente wedding",
+    "client": null,
+    "client_name": "Ama and Kojo",
+    "services": [
+      {
+        "slug": "event-coverage",
+        "title": "Event coverage"
+      },
+      {
+        "slug": "photography",
+        "title": "Photography"
+      }
+    ],
+    "medium": "mixed",
+    "year": 2026,
+    "location": "Kumasi",
+    "cover": "@photo:wedding",
+    "is_featured": true,
+    "is_demo": true
+  },
+  {
+    "slug": "harmattan-nights-live",
+    "title": "Harmattan Nights, live from the stage",
+    "client": {
+      "name": "Harmattan Arts Festival",
+      "logo": null
+    },
+    "client_name": "Harmattan Arts Festival",
+    "services": [
+      {
+        "slug": "live-streaming",
+        "title": "Live streaming"
+      },
+      {
+        "slug": "event-coverage",
+        "title": "Event coverage"
+      }
+    ],
+    "medium": "video",
+    "year": 2026,
+    "location": "Accra",
+    "cover": "@photo:concert",
+    "is_featured": true,
+    "is_demo": true
+  },
+  {
+    "slug": "founders-summit-accra",
+    "title": "Founders Summit Accra",
+    "client": {
+      "name": "Asante Founders Network",
+      "logo": null
+    },
+    "client_name": "Asante Founders Network",
+    "services": [
+      {
+        "slug": "corporate-production",
+        "title": "Corporate production"
+      },
+      {
+        "slug": "live-streaming",
+        "title": "Live streaming"
+      }
+    ],
+    "medium": "video",
+    "year": 2025,
+    "location": "Accra",
+    "cover": "@photo:conference",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "a-day-in-makola",
+    "title": "A day in Makola",
+    "client": null,
+    "client_name": null,
+    "services": [
+      {
+        "slug": "documentaries",
+        "title": "Documentaries"
+      }
+    ],
+    "medium": "video",
+    "year": 2025,
+    "location": "Accra",
+    "cover": "@photo:market",
+    "is_featured": true,
+    "is_demo": true
+  },
+  {
+    "slug": "akwasidae-durbar",
+    "title": "The Akwasidae durbar",
+    "client": null,
+    "client_name": null,
+    "services": [
+      {
+        "slug": "event-coverage",
+        "title": "Event coverage"
+      },
+      {
+        "slug": "photography",
+        "title": "Photography"
+      }
+    ],
+    "medium": "photo",
+    "year": 2025,
+    "location": "Kumasi",
+    "cover": "@photo:festival",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "ada-shores-from-above",
+    "title": "Ada Shores from above",
+    "client": {
+      "name": "Ada Shores Resort",
+      "logo": null
+    },
+    "client_name": "Ada Shores Resort",
+    "services": [
+      {
+        "slug": "videography",
+        "title": "Videography and cinematography"
+      }
+    ],
+    "medium": "video",
+    "year": 2026,
+    "location": "Ada Foah",
+    "cover": "@photo:aerial",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "portraits-for-a-candidate",
+    "title": "Portraits for a candidate",
+    "client": null,
+    "client_name": "A parliamentary candidate",
+    "services": [
+      {
+        "slug": "branding",
+        "title": "Celebrity and political branding"
+      },
+      {
+        "slug": "photography",
+        "title": "Photography"
+      }
+    ],
+    "medium": "photo",
+    "year": 2024,
+    "location": "Cape Coast",
+    "cover": "@photo:rally",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "kente-house-lookbook",
+    "title": "Kente House lookbook",
+    "client": {
+      "name": "Kente House Collective",
+      "logo": null
+    },
+    "client_name": "Kente House Collective",
+    "services": [
+      {
+        "slug": "photography",
+        "title": "Photography"
+      }
+    ],
+    "medium": "photo",
+    "year": 2026,
+    "location": "Accra",
+    "cover": "@photo:fashion",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "easter-service-streamed",
+    "title": "Easter service, streamed",
+    "client": {
+      "name": "Nkabom Choir",
+      "logo": null
+    },
+    "client_name": "Nkabom Choir",
+    "services": [
+      {
+        "slug": "live-streaming",
+        "title": "Live streaming"
+      },
+      {
+        "slug": "event-coverage",
+        "title": "Event coverage"
+      }
+    ],
+    "medium": "mixed",
+    "year": 2025,
+    "location": "Tema",
+    "cover": "@photo:choir",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "volta-fresh-foods-launch",
+    "title": "Volta Fresh Foods, launch film",
+    "client": {
+      "name": "Volta Fresh Foods",
+      "logo": null
+    },
+    "client_name": "Volta Fresh Foods",
+    "services": [
+      {
+        "slug": "corporate-production",
+        "title": "Corporate production"
+      },
+      {
+        "slug": "videography",
+        "title": "Videography and cinematography"
+      }
+    ],
+    "medium": "video",
+    "year": 2026,
+    "location": "Ho",
+    "cover": "@photo:produce",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "akwaaba-tech-week-stream",
+    "title": "Akwaaba Tech Week, keynote stream",
+    "client": {
+      "name": "Akwaaba Tech Week",
+      "logo": null
+    },
+    "client_name": "Akwaaba Tech Week",
+    "services": [
+      {
+        "slug": "live-streaming",
+        "title": "Live streaming"
+      },
+      {
+        "slug": "corporate-production",
+        "title": "Corporate production"
+      }
+    ],
+    "medium": "mixed",
+    "year": 2025,
+    "location": "Accra",
+    "cover": "@photo:tech",
+    "is_featured": false,
+    "is_demo": true
+  },
+  {
+    "slug": "owusu-and-partners-portraits",
+    "title": "Owusu and Partners, team portraits",
+    "client": {
+      "name": "Owusu and Partners",
+      "logo": null
+    },
+    "client_name": "Owusu and Partners",
+    "services": [
+      {
+        "slug": "photography",
+        "title": "Photography"
+      },
+      {
+        "slug": "branding",
+        "title": "Celebrity and political branding"
+      }
+    ],
+    "medium": "photo",
+    "year": 2026,
+    "location": "Accra",
+    "cover": "@photo:office",
+    "is_featured": false,
+    "is_demo": true
+  }
+]

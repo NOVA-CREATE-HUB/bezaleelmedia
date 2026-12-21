@@ -1,8 +1,12 @@
+import logging
+
 from django.contrib.auth import authenticate, password_validation
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
 from apps.common import roles
+
+logger = logging.getLogger(__name__)
 
 
 class PermissionFlagsSerializer(serializers.Serializer):
@@ -59,11 +63,17 @@ class LoginSerializer(serializers.Serializer):
     default_error = "Email or password is incorrect."
 
     def validate(self, attrs):
-        user = authenticate(
-            self.context.get("request"),
-            email=attrs["email"].strip().lower(),
-            password=attrs["password"],
-        )
+        request, email = self.context.get("request"), attrs["email"].strip().lower()
+        password = attrs["password"]
+        user = authenticate(request, email=email, password=password)
+        if user is None and password != password.strip():
+            # Pasted passwords often carry a stray space or newline.
+            user = authenticate(request, email=email, password=password.strip())
+        if user is None:
+            logger.warning(
+                "login failed: email=%s length=%d padded=%s",
+                email, len(password), password != password.strip(),
+            )  # fmt: skip
         if user is None or not user.is_active:
             raise serializers.ValidationError({"non_field_errors": [self.default_error]})
         attrs["user"] = user

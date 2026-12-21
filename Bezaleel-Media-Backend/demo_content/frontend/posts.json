@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "lighting-a-kente-wedding",
+    "title": "How we light a kente wedding at golden hour",
+    "excerpt": "Kente is loud in the best way. Here is how we keep its colour true when the sun drops fast.",
+    "cover": "@photo:wedding",
+    "published_at": "2026-12-12T09:00:00+00:00",
+    "author_name": "Bezaleel team",
+    "reading_minutes": 4,
+    "is_demo": true
+  },
+  {
+    "slug": "before-you-go-live",
+    "title": "Five things to settle before you go live",
+    "excerpt": "Bandwidth, backups and who holds the mic. The checklist we run before every stream.",
+    "cover": "@photo:broadcast",
+    "published_at": "2026-11-28T09:00:00+00:00",
+    "author_name": "Bezaleel team",
+    "reading_minutes": 5,
+    "is_demo": true
+  },
+  {
+    "slug": "behind-the-cut-makola",
+    "title": "Behind the cut: A day in Makola",
+    "excerpt": "Forty hours of market life became nine minutes. What we kept, and what it cost to leave out.",
+    "cover": "@photo:market",
+    "published_at": "2026-11-10T09:00:00+00:00",
+    "author_name": "Bezaleel team",
+    "reading_minutes": 6,
+    "is_demo": true
+  }
+]

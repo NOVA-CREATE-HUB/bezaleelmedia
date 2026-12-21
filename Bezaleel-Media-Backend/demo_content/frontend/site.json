@@ -1,0 +1,45 @@
+{
+  "site_name": "Bezaleel Media Production",
+  "tagline": "Visual storytelling, production and personal branding, crafted in Accra.",
+  "logo": null,
+  "logo_dark": null,
+  "favicon": null,
+  "menus": {
+    "main": [
+      { "label": "Work", "href": "/portfolio", "open_in_new_tab": false, "children": [] },
+      { "label": "Showreel", "href": "/showreel", "open_in_new_tab": false, "children": [] },
+      { "label": "Services", "href": "/services", "open_in_new_tab": false, "children": [] },
+      { "label": "About", "href": "/about", "open_in_new_tab": false, "children": [] },
+      { "label": "Clients", "href": "/clients", "open_in_new_tab": false, "children": [] },
+      { "label": "Journal", "href": "/journal", "open_in_new_tab": false, "children": [] },
+      { "label": "Contact", "href": "/contact", "open_in_new_tab": false, "children": [] }
+    ],
+    "footer": [
+      { "label": "Work", "href": "/portfolio", "open_in_new_tab": false, "children": [] },
+      { "label": "Services", "href": "/services", "open_in_new_tab": false, "children": [] },
+      { "label": "Book a project", "href": "/book", "open_in_new_tab": false, "children": [] },
+      { "label": "Journal", "href": "/journal", "open_in_new_tab": false, "children": [] }
+    ]
+  },
+  "contact": {
+    "email": "hello@bezaleel.example",
+    "phone": "+233 24 000 0000",
+    "whatsapp": null,
+    "address": "Demo address, Accra, Ghana",
+    "map_url": null
+  },
+  "social": {
+    "instagram": "https://instagram.com/",
+    "youtube": "https://youtube.com/",
+    "facebook": null,
+    "x": null,
+    "tiktok": null,
+    "linkedin": "https://linkedin.com/",
+    "vimeo": null
+  },
+  "seo": {
+    "title": "Bezaleel Media Production",
+    "description": "Film, photography, live streaming and brand storytelling from Bezaleel Media Production.",
+    "share_image": null
+  }
+}

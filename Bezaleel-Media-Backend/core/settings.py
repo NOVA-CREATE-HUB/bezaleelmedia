@@ -20,7 +20,10 @@ SECRET_KEY = env("SECRET_KEY")
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])  # fallback Django admin only
-E2E_MODE = False
+# Test logins (create_e2e_users) are refused unless E2E_MODE is on. Hackathon demo
+# deployments turn it on so judges get the documented logins; real launches leave it off.
+E2E_MODE = env.bool("E2E_MODE", default=False)
+E2E_PASSWORD = env("E2E_PASSWORD", default="")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -132,6 +135,8 @@ else:
     }
     MEDIA_ROOT = BASE_DIR / "media"
     MEDIA_URL = "/media/"
+# Without a bucket, Django serves uploads itself (SERVE_MEDIA=True, e.g. on a Railway volume).
+SERVE_MEDIA = env.bool("SERVE_MEDIA", default=False)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

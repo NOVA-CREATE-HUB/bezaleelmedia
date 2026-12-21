@@ -1,0 +1,77 @@
+{
+  "slug": "branding",
+  "title": "Celebrity and political branding",
+  "summary": "Strategy and imagery that shape how a public figure is seen.",
+  "cover": "@photo:rally",
+  "body": [
+    {
+      "id": "b1",
+      "type": "heading",
+      "value": {
+        "text": "How we work",
+        "level": 2
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rich_text",
+      "value": "<p>For public figures, artists and candidates: how you are seen is shaped one image at a time. We plan a visual identity, run portrait and campaign shoots, and produce short films that hold up under scrutiny.</p><p>We work discreetly and sign confidentiality agreements as standard.</p>"
+    },
+    {
+      "id": "vid1",
+      "type": "video",
+      "value": "@video:interview"
+    },
+    {
+      "id": "b3",
+      "type": "heading",
+      "value": {
+        "text": "What's included",
+        "level": 2
+      }
+    },
+    {
+      "id": "b4",
+      "type": "rich_text",
+      "value": "<ul><li>Visual identity and image plan</li><li>Official portraits and campaign photography</li><li>Speech, rally and tour coverage</li><li>Short films for social media</li><li>Confidential by default</li></ul>"
+    },
+    {
+      "id": "b5",
+      "type": "quote",
+      "value": {
+        "text": "A public image is built on consistency, not one good photo.",
+        "attribution": "Brand strategist, Bezaleel"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "portraits-for-a-candidate",
+      "title": "Portraits for a candidate",
+      "client": null,
+      "client_name": "A parliamentary candidate",
+      "services": [
+        {
+          "slug": "branding",
+          "title": "Celebrity and political branding"
+        },
+        {
+          "slug": "photography",
+          "title": "Photography"
+        }
+      ],
+      "medium": "photo",
+      "year": 2024,
+      "location": "Cape Coast",
+      "cover": "@photo:rally",
+      "is_featured": false,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [],
+  "seo": {
+    "title": "Celebrity and political branding",
+    "description": "Strategy and imagery that shape how a public figure is seen.",
+    "share_image": null
+  }
+}
