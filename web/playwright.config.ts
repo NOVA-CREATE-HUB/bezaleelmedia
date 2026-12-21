@@ -13,6 +13,8 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number(process.env.E2E_PORT ?? 3071);
 const API_PORT = Number(process.env.E2E_API_PORT ?? 4071);
 const WORKERS = Number(process.env.E2E_WORKERS) || Math.max(1, cpus().length - 1);
+/** E2E_CHANNEL=chrome runs on installed Chrome instead of Playwright's own browser. */
+const CHANNEL = process.env.E2E_CHANNEL === "chrome" ? "chrome" : undefined;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -25,20 +27,23 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // Motion off, so rising text and swaying tiles hold still for the
+    // accessibility and layout checks.
+    reducedMotion: "reduce",
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
   },
   projects: [
     {
       name: "phone",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+      use: { ...devices["Desktop Chrome"], channel: CHANNEL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
     },
     {
       name: "tablet",
-      use: { ...devices["Desktop Chrome"], viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
+      use: { ...devices["Desktop Chrome"], channel: CHANNEL, viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
     },
-    { name: "laptop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "large", use: { ...devices["Desktop Chrome"], viewport: { width: 2560, height: 1440 } } },
+    { name: "laptop", use: { ...devices["Desktop Chrome"], channel: CHANNEL, viewport: { width: 1440, height: 900 } } },
+    { name: "large", use: { ...devices["Desktop Chrome"], channel: CHANNEL, viewport: { width: 2560, height: 1440 } } },
   ],
   webServer: [
     {

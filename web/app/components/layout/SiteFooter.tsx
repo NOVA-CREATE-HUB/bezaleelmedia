@@ -12,6 +12,7 @@ const SOCIAL_LABELS: Record<(typeof SOCIAL_PLATFORMS)[number], string> = {
   vimeo: "Vimeo",
 };
 
+/** Sits on the grey floor under the white sheet. */
 export function SiteFooter({ site }: { site: Site | null }) {
   const year = new Date().getFullYear();
   const name = site?.site_name ?? "Bezaleel Media Production";
@@ -22,20 +23,22 @@ export function SiteFooter({ site }: { site: Site | null }) {
   });
 
   return (
-    <footer className="mt-(--section-gap) border-t border-line">
-      <div className="frame grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr]">
-        <div className="flex flex-col gap-4">
-          <p className="font-display text-title">Bezaleel</p>
-          {site?.tagline ? <p className="max-w-md text-muted">{site.tagline}</p> : null}
+    <footer className="w pt-[clamp(56px,7vw,96px)] pb-10">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+        <div className="flex flex-col gap-3">
+          <p className="flex items-baseline gap-1 text-[22px] font-bold tracking-[-0.05em]">
+            bezaleel<span className="inline-block size-1.5 rounded-full bg-lime" aria-hidden="true" />
+          </p>
+          {site?.tagline ? <p className="max-w-sm text-fg-2">{site.tagline}</p> : null}
         </div>
 
         {nav.length ? (
           <nav aria-label="Footer">
-            <h2 className="label mb-4 text-muted">Explore</h2>
-            <ul className="flex flex-col gap-2">
+            <h2 className="eb mb-4">Explore</h2>
+            <ul className="flex flex-col gap-2 font-medium">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <SmartLink to={item.href} newTab={item.open_in_new_tab} className="hover:text-safelight">
+                  <SmartLink to={item.href} newTab={item.open_in_new_tab} className="hover:text-fg-2">
                     {item.label}
                   </SmartLink>
                 </li>
@@ -45,43 +48,45 @@ export function SiteFooter({ site }: { site: Site | null }) {
         ) : null}
 
         <div>
-          <h2 className="label mb-4 text-muted">Contact</h2>
-          <ul className="flex flex-col gap-2">
+          <h2 className="eb mb-4">Contact</h2>
+          <ul className="flex flex-col gap-2 font-medium">
             {site?.contact.email ? (
               <li>
-                <a href={`mailto:${site.contact.email}`} className="break-all hover:text-safelight">
+                <a href={`mailto:${site.contact.email}`} className="break-all hover:text-fg-2">
                   {site.contact.email}
                 </a>
               </li>
             ) : null}
             {site?.contact.phone ? (
               <li>
-                <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`} className="hover:text-safelight">
+                <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`} className="hover:text-fg-2">
                   {site.contact.phone}
                 </a>
               </li>
             ) : null}
-            {site?.contact.address ? <li className="text-muted">{site.contact.address}</li> : null}
+            {site?.contact.address ? <li className="font-normal text-fg-2">{site.contact.address}</li> : null}
           </ul>
-          {socials.length ? (
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Social media">
+        </div>
+
+        {socials.length ? (
+          <div>
+            <h2 className="eb mb-4">Social</h2>
+            <ul className="flex flex-col gap-2 font-medium" aria-label="Social media">
               {socials.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} rel="noopener noreferrer" target="_blank" className="label text-muted hover:text-bone">
+                  <a href={s.href} rel="noopener noreferrer" target="_blank" className="hover:text-fg-2">
                     {s.label}
                   </a>
                 </li>
               ))}
             </ul>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
 
-      <div className="frame flex flex-col gap-2 border-t border-line py-6 sm:flex-row sm:justify-between">
-        <p className="label text-muted">
-          © {year} {name}
-        </p>
-      </div>
+      <p className="eb mt-14 border-t border-line-2 pt-6">
+        © {year} {name}
+      </p>
     </footer>
   );
 }

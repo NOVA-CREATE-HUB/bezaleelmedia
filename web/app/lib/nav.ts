@@ -17,6 +17,26 @@ export const FALLBACK_NAV: MenuItem[] = [
   item("Contact", "/contact"),
 ];
 
+/**
+ * Short captions beside each item in the phone and tablet menu. Menu items
+ * from the CMS carry no caption yet, so known paths get one here; any other
+ * item shows without.
+ */
+const NAV_CAPTIONS: Record<string, string> = {
+  "/portfolio": "Selected work",
+  "/showreel": "Watch the reel",
+  "/services": "What we make",
+  "/about": "The studio",
+  "/clients": "Who we work with",
+  "/journal": "Notes and news",
+  "/contact": "Say hello",
+  "/book": "Start a project",
+};
+
+export function navCaption(href: string): string | undefined {
+  return NAV_CAPTIONS[href.replace(/\/+$/, "") || "/"];
+}
+
 /** The booking call to action in the header; the brief's key conversion. */
 export const BOOKING_CTA: Cta = { label: "Book a project", href: "/book" };
 

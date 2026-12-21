@@ -1,10 +1,16 @@
+import { Fragment, type CSSProperties } from "react";
+
 import type { Route } from "./+types/home";
+import { HangingTiles } from "~/components/home/HangingTiles";
 import { SmartLink } from "~/components/layout/SmartLink";
-import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { apiGet } from "~/lib/api/client.server";
 import { homeSchema } from "~/lib/api/schemas";
+import { BOOKING_CTA } from "~/lib/nav";
 import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
+
+/** The page opens on the dark hero, so the navigation starts light-on-dark. */
+export const handle = { navTone: "dark" };
 
 export async function loader() {
   return { home: await apiGet("/home/", homeSchema) };
@@ -16,68 +22,84 @@ export function meta({ loaderData, matches }: Route.MetaArgs) {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { hero, headings, featured_services } = loaderData.home;
+  const words = hero.heading.split(/\s+/);
 
   return (
     <>
-      <section aria-labelledby="hero-heading" className="frame flex flex-col gap-8 pt-[clamp(3rem,8vw,8rem)]">
-        <h1 id="hero-heading" className="max-w-[16ch] font-display text-display text-balance">
-          {hero.heading}
-        </h1>
-        {hero.subheading ? <p className="max-w-2xl text-lead text-muted">{hero.subheading}</p> : null}
-        {hero.cta || hero.secondary_cta ? (
-          <p className="flex flex-wrap gap-3">
-            {hero.cta ? (
-              <SmartLink
-                to={hero.cta.href}
-                className="label inline-block rounded-full bg-bone px-6 py-4 text-ink transition-colors duration-300 ease-out-soft hover:bg-safelight"
-              >
-                {hero.cta.label}
-              </SmartLink>
-            ) : null}
-            {hero.secondary_cta ? (
-              <SmartLink
-                to={hero.secondary_cta.href}
-                className="label inline-block rounded-full border border-line px-6 py-4 transition-colors duration-300 ease-out-soft hover:border-bone"
-              >
-                {hero.secondary_cta.label}
-              </SmartLink>
-            ) : null}
-          </p>
-        ) : null}
-        {hero.poster ? (
-          <ResponsiveImage
-            image={hero.poster}
-            sizes="100vw"
-            priority
-            className="mt-8 aspect-[2.39/1] w-full rounded-[clamp(0.75rem,1.6vw,1.5rem)] object-cover"
-          />
-        ) : null}
+      <section className="hero" data-nav-tone="dark" aria-labelledby="hero-heading">
+        <HangingTiles />
+        <div className="w relative grid justify-items-center">
+          <h1 id="hero-heading" className="h1 rise max-w-[14ch]">
+            {words.map((word, i) => (
+              <Fragment key={i}>
+                <span style={{ "--i": i } as CSSProperties}>{word}</span>
+                {i < words.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </h1>
+          {hero.subheading ? <p className="sub mt-[clamp(18px,2.2vw,32px)] max-w-[38ch]">{hero.subheading}</p> : null}
+          {hero.cta || hero.secondary_cta ? (
+            <p className="mt-[clamp(26px,2.8vw,40px)] flex flex-wrap justify-center gap-3">
+              {hero.cta ? (
+                <SmartLink to={hero.cta.href} className="btn btn-lg btn-lime">
+                  {hero.cta.label}
+                </SmartLink>
+              ) : null}
+              {hero.secondary_cta ? (
+                <SmartLink to={hero.secondary_cta.href} className="btn btn-lg btn-ghost text-white">
+                  {hero.secondary_cta.label}
+                </SmartLink>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
       </section>
 
       {featured_services.length ? (
-        <section aria-labelledby="services-heading" className="frame mt-(--section-gap)">
-          <h2 id="services-heading" className="label mb-4 text-muted">
-            {headings.services || "What we make"}
-          </h2>
-          {headings.services_intro ? <p className="mb-10 max-w-2xl text-lead text-muted">{headings.services_intro}</p> : null}
-          <ol className="border-t border-line">
+        <section className="w mt-(--gap)" aria-labelledby="services-heading">
+          <div className="mb-[clamp(28px,3.4vw,52px)] flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+            <div className="grid gap-[clamp(12px,1.4vw,20px)]">
+              <p className="eb">Services</p>
+              <h2 id="services-heading" className="h2 max-w-[16ch]">
+                {headings.services || "What we make"}
+              </h2>
+            </div>
+            {headings.services_intro ? <p className="max-w-md text-fg-2">{headings.services_intro}</p> : null}
+          </div>
+
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {featured_services.map((service, i) => (
-              <li key={service.slug} className="border-b border-line">
+              <li key={service.slug} className={i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : undefined}>
                 <SmartLink
                   to={`/services/${service.slug}`}
-                  className="group grid gap-2 py-6 transition-colors duration-300 ease-out-soft hover:text-safelight md:grid-cols-[4rem_1fr_1fr] md:items-baseline md:gap-8"
+                  className="card group flex h-full min-h-[clamp(180px,20vw,260px)] flex-col justify-between gap-8 p-[clamp(20px,2.4vw,32px)] transition-colors duration-300 hover:bg-line"
                 >
-                  <span className="label text-muted" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="eb">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="grid gap-3">
+                    <span className="h3">{service.title}</span>
+                    <span className="text-fg-2">{service.summary}</span>
                   </span>
-                  <span className="font-display text-title">{service.title}</span>
-                  <span className="text-muted">{service.summary}</span>
                 </SmartLink>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
       ) : null}
+
+      <section className="w mt-(--gap)" aria-labelledby="booking-heading">
+        <div className="hero !min-h-0 rounded-[var(--radius-sheet)] !py-[clamp(64px,9vw,140px)]">
+          <div className="grid justify-items-center gap-[clamp(18px,2.2vw,32px)] px-4">
+            <p className="eb !text-d-fg-2">Book a project</p>
+            <h2 id="booking-heading" className="h2 max-w-[18ch]">
+              {headings.booking_cta || "Have a story to tell?"}
+            </h2>
+            {headings.booking_cta_text ? <p className="sub max-w-[40ch]">{headings.booking_cta_text}</p> : null}
+            <SmartLink to={BOOKING_CTA.href} className="btn btn-lg btn-lime mt-2">
+              {BOOKING_CTA.label}
+            </SmartLink>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

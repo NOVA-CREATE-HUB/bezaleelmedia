@@ -40,10 +40,10 @@ test("the main menu takes you to a page", async ({ page }) => {
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services" }).click();
   } else {
     await page.getByRole("button", { name: "Menu" }).click();
-    const menu = page.getByRole("dialog", { name: "Menu" });
+    const menu = page.locator("#site-menu");
     await expect(menu).toBeVisible();
     await expectNoHorizontalOverflow(page);
-    await menu.getByRole("link", { name: "Services" }).click();
+    await menu.getByRole("link", { name: /^Services/ }).click();
     await expect(menu).toBeHidden();
   }
 
@@ -58,13 +58,18 @@ test("the phone and tablet menu works from the keyboard and closes with Escape",
   const button = page.getByRole("button", { name: "Menu" });
   await button.focus();
   await page.keyboard.press("Enter");
-  const menu = page.getByRole("dialog", { name: "Menu" });
+  const menu = page.locator("#site-menu");
   await expect(menu).toBeVisible();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
   await expectAccessible(page);
+
+  await page.keyboard.press("Tab");
+  await expect(menu.getByRole("link").first()).toBeFocused();
 
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(button).toBeFocused();
 });
 
 test("the skip link jumps past the navigation", async ({ page }) => {
