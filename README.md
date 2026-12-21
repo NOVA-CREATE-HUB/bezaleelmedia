@@ -12,21 +12,48 @@ Built for the Nova Create Hub website development hackathon.
 
 ## Contents
 
-1. [Features](#features)
-2. [Architecture](#architecture)
-3. [Tech stack](#tech-stack)
-4. [Repository layout](#repository-layout)
-5. [Getting started](#getting-started)
-6. [Environment variables](#environment-variables)
-7. [Testing and the quality gate](#testing-and-the-quality-gate)
-8. [API](#api)
-9. [Roles and permissions](#roles-and-permissions)
-10. [Security](#security)
-11. [Accessibility and performance](#accessibility-and-performance)
-12. [Deployment](#deployment)
-13. [Demo data and third-party assets](#demo-data-and-third-party-assets)
-14. [Contributing](#contributing)
-15. [Documentation index](#documentation-index)
+1. [Who it's for](#who-its-for)
+2. [Features](#features)
+3. [Architecture](#architecture)
+4. [Tech stack](#tech-stack)
+5. [Repository layout](#repository-layout)
+6. [Getting started](#getting-started)
+7. [Environment variables](#environment-variables)
+8. [Testing and the quality gate](#testing-and-the-quality-gate)
+9. [API](#api)
+10. [Roles and permissions](#roles-and-permissions)
+11. [Security](#security)
+12. [Accessibility and performance](#accessibility-and-performance)
+13. [Deployment](#deployment)
+14. [Demo data and third-party assets](#demo-data-and-third-party-assets)
+15. [Contributing](#contributing)
+16. [Documentation index](#documentation-index)
+
+---
+
+## Who it's for
+
+### Visitors and clients (no account needed)
+
+| User | Who they are | What they can do |
+|---|---|---|
+| **Prospective client** | Businesses, churches and ministries, event organisers, political campaigns, public figures and individuals looking to hire a production company | Find the right service, browse the portfolio filtered by service or medium, watch the showreel, read case studies and testimonials, then **book a project** or ask for a quote. They get a booking reference on screen straight away. |
+| **Returning client or referral** | Someone who has worked with Bezaleel before, or was sent a link by someone who has | Go straight to a service or case study from a shared link (with a proper preview on WhatsApp and social media), find contact details, WhatsApp and phone in the footer, and book again |
+| **Event attendee or fan** | People looking for coverage of an event, a reel or a public figure's work | Watch the showreel and project videos, browse galleries, read journal posts |
+| **Journal reader, press or partner** | People following the company's work and news | Read journal posts and the About page, share pages, get in touch through the contact form |
+| **Visitor using assistive technology** | Anyone using a screen reader, keyboard only or reduced motion | Use every page and form: alt text on every image, keyboard navigation, accessible forms, motion that respects their settings |
+
+Visitors don't need accounts. Everything they need to do is browse, watch, share, book and contact, and the brief asks for no customer sign-in.
+
+### Bezaleel staff (dashboard, login required)
+
+| User | Typical person | What they can do |
+|---|---|---|
+| **Editor** | Content or social media staff | Write and update drafts (projects, services, pages, journal posts, testimonials), upload media with alt text and credits, preview, submit for review, and handle enquiries |
+| **Publisher** | Creative lead or studio manager | Everything an Editor can, plus publish and unpublish, edit live content, change the homepage and menus, delete content and export enquiries |
+| **Administrator** | Owner or operations lead | Everything, plus site settings (contact details, social links, logos, default SEO), budget bands, user accounts and roles, and the activity log |
+
+The full capability table is in [Roles and permissions](#roles-and-permissions).
 
 ---
 
