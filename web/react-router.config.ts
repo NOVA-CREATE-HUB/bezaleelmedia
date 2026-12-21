@@ -8,4 +8,11 @@ export default {
   // into Vercel functions, so local builds (npm start, e2e) skip it and keep
   // build/server/index.js where react-router-serve expects it.
   presets: process.env.VERCEL ? [vercelPreset()] : [],
+  // Behind a TLS-terminating proxy (Railway) the server sees http:// while the
+  // browser's Origin is https://, so React Router's CSRF check would reject every
+  // form post (sign-in included) as cross-site. Allow our own public host.
+  allowedActionOrigins: [
+    ...(process.env.SITE_URL ? [new URL(process.env.SITE_URL).host] : []),
+    "*.up.railway.app",
+  ],
 } satisfies Config;
