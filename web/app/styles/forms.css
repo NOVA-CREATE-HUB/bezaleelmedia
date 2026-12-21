@@ -207,10 +207,13 @@
     min-width: 0;
   }
   .book-step {
+    --pad: clamp(24px, 3vw, 36px);
+    position: relative;
     display: grid;
     gap: 20px;
-    padding: clamp(24px, 3vw, 36px) 0;
+    padding: var(--pad) 0;
     border-top: 1px solid var(--color-line);
+    scroll-margin-top: calc(var(--nav-top) + var(--nav-h) + 72px);
   }
   .book-step:first-of-type {
     border-top: 0;
@@ -220,13 +223,51 @@
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr);
     gap: 4px 12px;
-    align-items: baseline;
+    align-items: start;
   }
+  /* The step number: a ring, then deep green with a lime tick once answered. */
   .book-step-n {
-    font: 500 13px/1 var(--font-mono);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--color-sheet);
+    box-shadow: inset 0 0 0 1.5px var(--color-line-2);
+    font: 500 12px/1 var(--font-mono);
     color: var(--color-fg-2);
+    transition:
+      background 0.25s,
+      box-shadow 0.25s,
+      color 0.25s;
+  }
+  .book-step-n::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-lime);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M10 15.5l3.2 3.2L20 12' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      opacity 0.2s,
+      scale 0.25s;
+  }
+  .book-step[data-done] .book-step-n {
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+  .book-step[data-done] .book-step-n > span {
+    opacity: 0;
+  }
+  .book-step[data-done] .book-step-n::after {
+    opacity: 1;
+    scale: 1;
   }
   .book-step-title {
+    padding-top: 1px;
     font: 500 clamp(19px, 1.7vw, 23px) / 1.25 var(--font-sans);
     letter-spacing: -0.02em;
   }
@@ -234,7 +275,156 @@
     .book-step-body {
       padding-left: 52px;
     }
+    /* From tablet up the steps hang off one line, which darkens as each is done. */
+    .book-step {
+      border-top: 0;
+    }
+    .book-step::before {
+      content: "";
+      position: absolute;
+      left: 14.25px;
+      width: 1.5px;
+      top: calc(var(--pad) + 36px);
+      bottom: calc(6px - var(--pad));
+      border-radius: 1px;
+      background: var(--color-line);
+      transition: background 0.3s;
+    }
+    .book-step:first-of-type::before {
+      top: 36px;
+    }
+    .book-step:last-of-type::before {
+      display: none;
+    }
+    .book-step[data-done]::before {
+      background: var(--color-ink);
+    }
   }
+
+  /* Progress: a card at the top of the side panel, a slim sticky bar on phones. */
+  .book-progress {
+    display: grid;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--color-line-2);
+  }
+  .book-progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .book-progress-title {
+    font: 500 16px/1.3 var(--font-sans);
+  }
+  .book-progress-count {
+    flex: none;
+    font: 500 12px/1 var(--font-mono);
+    color: var(--color-fg-2);
+  }
+  .book-progress-track {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+  .book-progress-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-ink);
+    transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .book-progress-list {
+    display: grid;
+    gap: 2px;
+    margin-top: 4px;
+  }
+  .book-progress-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    color: var(--color-fg-2);
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+  .book-progress-list a:hover {
+    background: color-mix(in srgb, var(--color-fg) 5%, transparent);
+    color: var(--color-fg);
+  }
+  .book-progress-list [data-current] a,
+  .book-progress-list [data-done] a {
+    color: var(--color-fg);
+  }
+  .book-progress-list [data-current] a {
+    font-weight: 500;
+  }
+  .book-progress-mark {
+    position: relative;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px var(--color-line-2);
+    transition:
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  [data-current] > a > .book-progress-mark {
+    box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  }
+  [data-done] > a > .book-progress-mark {
+    background: var(--color-ink);
+    box-shadow: none;
+  }
+  [data-done] > a > .book-progress-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-lime);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.8 8.2l2 2L11.2 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+  }
+  .book-progress-note {
+    font-size: 14px;
+    color: var(--color-fg-2);
+  }
+  /* Phones and tablets: the panel sits below the form, so a bar rides under the menu. */
+  .book-progress-bar {
+    position: sticky;
+    top: calc(var(--nav-top) + var(--nav-h) + 10px);
+    z-index: 5;
+    gap: 10px;
+    padding: 12px 16px 14px;
+    margin: 0 0 clamp(20px, 3vw, 28px);
+    border: 0;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--color-sheet) 92%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 8px 24px -12px rgb(0 0 0 / 0.18);
+  }
+  .book-progress-bar .book-progress-title {
+    font-size: 14.5px;
+  }
+  @media (min-width: 1024px) {
+    .book-progress-bar {
+      display: none;
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .book-aside > .book-progress {
+      display: none;
+    }
+  }
+
   /* A single field under its own question: the label stays for screen readers. */
   .book-step[data-single] .flegend,
   .book-step[data-single] .field > label {
@@ -473,7 +663,12 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(to top, rgb(10 17 12 / 0.9), rgb(10 17 12 / 0.3) 55%, transparent 80%);
+    background: linear-gradient(
+      to top,
+      rgb(10 17 12 / 0.9),
+      rgb(10 17 12 / 0.3) 55%,
+      transparent 80%
+    );
   }
   .journal-lead-inner[data-empty] {
     min-height: clamp(260px, 26vw, 340px);
