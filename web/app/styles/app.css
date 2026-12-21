@@ -1,67 +1,70 @@
 /*
- * Bezaleel design tokens.
+ * Bezaleel design tokens and base components.
  *
- * Interim system until the team's Figma lands: it follows the reference site's
- * rules (fluid sizes, very generous section spacing, one easing curve, imagery
- * first) with our own palette and type. When the Figma arrives, change the
- * values here; components read only these tokens, never raw colours or sizes.
+ * Interim system modelled on the team's reference site (lenslyst.com) until
+ * the Figma lands: light floor and white sheet, a dark hero with a lime glow,
+ * Manrope headings set tight, IBM Plex Mono labels, frosted pill navigation,
+ * one easing curve. When the Figma arrives, change the values here;
+ * components read only these tokens and classes.
  */
 @import "tailwindcss";
 
-@import "@fontsource/gloock/latin-400.css";
-@import "@fontsource-variable/hanken-grotesk/wght.css";
-@import "@fontsource/geist-mono/latin-400.css";
-@import "@fontsource/geist-mono/latin-500.css";
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-300-italic.css";
 
 @theme {
-  /* Colour: warm darkroom neutrals and one accent, the safelight. */
-  --color-ink: #0e0d0c;
-  --color-ink-raised: #171513;
-  --color-line: #2b2724;
-  --color-bone: #efe9df;
-  --color-paper: #f7f3ec;
-  --color-muted: #a59d92;
-  --color-muted-on-paper: #5f574d;
-  --color-safelight: #ff5a47;
+  /* Light surfaces */
+  --color-floor: #f5f5f5;
+  --color-sheet: #ffffff;
+  --color-panel: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-line-2: #d4d4d4;
+  --color-fg: #171717;
+  /* Secondary text: dark enough for AA on both white and the floor. */
+  --color-fg-2: #6b6b6b;
 
-  /* Type: display serif, text sans, mono for small production labels. */
-  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Hanken Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  /* Dark surfaces (hero, closing panel) */
+  --color-ink: #0a110c;
+  --color-ink-tile: #26302a;
+  --color-d-fg: #ecf0ea;
+  --color-d-fg-2: #a6afa7;
+  --color-d-line: #232a24;
 
-  /* Fluid type scale: phone size at the low end, large screens at the top. */
-  --text-display: clamp(2.75rem, 1.6rem + 6vw, 9rem);
-  --text-display--line-height: 0.95;
-  --text-title: clamp(2rem, 1.4rem + 3vw, 4.5rem);
-  --text-title--line-height: 1.02;
-  --text-lead: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-  --text-lead--line-height: 1.45;
-  --text-label: 0.75rem;
-  --text-label--line-height: 1.2;
+  /* The one accent */
+  --color-lime: #c5f45e;
+  --color-lime-hover: #bdee52;
+  --color-rec: #ff4d3d;
 
-  /* Motion: one curve for everything; fast start, gentle settle, no bounce. */
-  --ease-out-soft: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --font-sans: "Manrope Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
 
-  /* Layout */
+  --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+
   --breakpoint-3xl: 120rem;
 }
 
 :root {
-  --gutter: clamp(1rem, 0.5rem + 3vw, 3.5rem);
-  --section-gap: clamp(6rem, 3rem + 12vw, 15rem);
-  --content-max: 100rem;
-  --header-height: 4.5rem;
-  color-scheme: dark;
+  --gap: clamp(112px, 16vw, 248px);
+  --radius-sheet: clamp(28px, 4.4vw, 60px);
+  --radius-card: clamp(20px, 2.4vw, 32px);
+  --nav-top: 12px;
+  --nav-h: 56px;
+  /* Hanging tiles in the hero: unit size and string offset. */
+  --u: min(17vw, 74px);
+  --hb: clamp(96px, 30vw, 128px);
 }
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color: var(--color-bone);
-    font-family: var(--font-sans);
+    background: var(--color-floor);
+    color: var(--color-fg);
+    font: 400 16px/1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -71,13 +74,18 @@
 
   img,
   video {
+    display: block;
     max-width: 100%;
     height: auto;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-safelight);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 96px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -93,20 +101,366 @@
 }
 
 @layer components {
-  /* Page width with the fluid side gutter. Imagery may break out of it. */
-  .frame {
+  /* Page width: 1400px with a 4vw gutter (never under 16px). */
+  .w {
     width: 100%;
-    max-width: calc(var(--content-max) + 2 * var(--gutter));
+    max-width: 1400px;
     margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-inline: max(16px, 4vw, env(safe-area-inset-left, 0px));
   }
 
-  /* Small production label, like a slate or a call sheet. */
-  .label {
+  /* The white content sheet over the grey floor, rounded at the bottom. */
+  .sheet {
+    position: relative;
+    z-index: 1;
+    background: var(--color-sheet);
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    overflow: clip;
+    padding-bottom: var(--gap);
+  }
+
+  /* Room for the floating navigation on pages without a hero. */
+  .page-top {
+    padding-top: calc(var(--nav-top) + var(--nav-h) + clamp(48px, 8vw, 120px));
+  }
+
+  /* Type */
+  .h1 {
+    font: 500 clamp(44px, min(8.9vw, 13.5vh), 132px) / 0.95 var(--font-sans);
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  .h2 {
+    font: 500 clamp(32px, 5vw, 76px) / 1 var(--font-sans);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .h3 {
+    font: 500 clamp(22px, 2.8vw, 42px) / 1.04 var(--font-sans);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .sub {
+    font: 400 clamp(17px, 1.9vw, 26px) / 1.3 var(--font-sans);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .eb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 400 12.5px/1.4 var(--font-mono);
+    letter-spacing: 0.03em;
+    color: var(--color-fg-2);
+  }
+  .editorial {
+    font-family: var(--font-editorial);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+
+  /* Headline words rise in one after another. */
+  .rise > span {
+    display: inline-block;
+    animation: rise 1s var(--ease-soft) calc(var(--i) * 70ms + 0.12s) both;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font: 500 14px/1 var(--font-sans);
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      scale 0.15s var(--ease-soft);
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+  .btn-lg {
+    height: 52px;
+    padding: 0 30px;
+    font-size: 16px;
+  }
+  .btn-ink {
+    background: var(--color-fg);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: #2e2e2e;
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .btn-lime:hover {
+    background: var(--color-lime-hover);
+  }
+  .btn-ghost {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .btn-ghost:hover {
+    background: hsl(0 0% 50% / 0.12);
+  }
+
+  /* Floating frosted pill (navigation). */
+  .pill {
+    pointer-events: auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--nav-h);
+    padding: 0 8px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--color-line) 66%, transparent);
+    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.55);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    transition:
+      color 0.3s,
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .pill-link {
+    padding: 10px 13px;
+    border-radius: 999px;
+    font: 500 14px/1 var(--font-sans);
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .pill-link:hover,
+  .pill-link[aria-current="page"] {
+    background: hsl(0 0% 9% / 0.07);
+  }
+
+  /* Phone and tablet menu panel, under the left pill. */
+  .menu {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: min(300px, calc(100vw - 32px));
+    display: grid;
+    padding: 6px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--color-line) 66%, var(--color-sheet));
+    box-shadow: 0 24px 48px -24px rgb(10 17 12 / 0.25);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -10px;
+    scale: 0.94;
+    transform-origin: 55% 0;
+    transition:
+      opacity 0.2s,
+      translate 0.35s var(--ease-soft),
+      scale 0.35s var(--ease-soft),
+      visibility 0s 0.35s;
+  }
+  .menu[data-open] {
+    opacity: 1;
+    visibility: visible;
+    translate: 0;
+    scale: 1;
+    transition:
+      opacity 0.25s ease-out,
+      translate 0.45s var(--ease-soft),
+      scale 0.45s var(--ease-soft),
+      visibility 0s;
+  }
+  .menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font: 500 20px/1.2 var(--font-sans);
+    letter-spacing: -0.03em;
+  }
+  .menu a:hover {
+    background: hsl(0 0% 9% / 0.07);
+  }
+  .menu small {
+    font: 400 11.5px/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--color-fg-2);
+  }
+
+  /* Navigation over the dark hero. */
+  .nav-dark {
+    color: #fff;
+  }
+  .nav-dark :focus-visible {
+    outline-color: #fff;
+  }
+  .nav-dark .pill {
+    background: hsl(0 0% 100% / 0.07);
+    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.1);
+  }
+  .nav-dark .pill-link:hover,
+  .nav-dark .pill-link[aria-current="page"] {
+    background: hsl(0 0% 100% / 0.1);
+  }
+  .nav-dark .btn-ink {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .nav-dark .btn-ink:hover {
+    background: var(--color-line);
+  }
+  .nav-dark .menu {
+    background: #161c17;
+    box-shadow:
+      inset 0 0 0 1px hsl(0 0% 100% / 0.08),
+      0 24px 48px -24px rgb(0 0 0 / 0.7);
+  }
+  .nav-dark .menu a:hover {
+    background: hsl(0 0% 100% / 0.08);
+  }
+  .nav-dark .menu small {
+    color: var(--color-d-fg-2);
+  }
+
+  /* Dark hero with a soft lime glow. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+    background: var(--color-ink);
+    color: #fff;
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    padding-top: calc(var(--u) * 2.72 + var(--hb) + 26px);
+    padding-bottom: clamp(72px, 9vw, 136px);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -18%;
+    width: 1100px;
+    height: 720px;
+    translate: -50%;
+    border-radius: 50%;
+    background: #aedd46;
+    opacity: 0.13;
+    filter: blur(140px);
+    pointer-events: none;
+  }
+  .hero .sub {
+    color: hsl(0 0% 100% / 0.65);
+  }
+  .hero :focus-visible {
+    outline-color: #fff;
+  }
+  .hero .btn-lime {
+    box-shadow: 0 10px 30px -10px rgb(197 244 94 / 0.55);
+  }
+
+  /* Tiles hanging on strings, gently swaying. */
+  .hang {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 0;
+  }
+  .hang .ch {
+    position: absolute;
+    width: 0;
+    top: -24px;
+    left: calc(var(--x) * var(--u));
+    transform-origin: 50% 0;
+    animation: sway var(--t) ease-in-out infinite alternate;
+  }
+  .hang .ch::before {
+    content: "";
+    position: absolute;
+    left: -0.75px;
+    top: 0;
+    width: 1.5px;
+    height: calc(var(--l) * var(--u) + var(--hb) - 4px);
+    background: linear-gradient(transparent, hsl(0 0% 100% / 0.5) 45%);
+  }
+  .hang .tile {
+    position: absolute;
+    top: calc(var(--l) * var(--u) + var(--hb));
+    left: 0;
+    width: calc(var(--s) * var(--u));
+    aspect-ratio: 1;
+    translate: -50% 0;
+    rotate: var(--a);
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.6));
+    animation: sway-tile calc(var(--t) * 0.62) ease-in-out infinite alternate;
+    container-type: inline-size;
+  }
+  .hang .tile::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -8px;
+    left: 50%;
+    translate: -50%;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid hsl(0 0% 100% / 0.75);
+    border-radius: 50%;
+  }
+  .hang .tile > .in {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 28%;
+    overflow: hidden;
+    background: var(--color-ink-tile);
+    color: #fff;
     font-family: var(--font-mono);
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  }
+
+  /* Cards on the light sheet. */
+  .card {
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+  }
+}
+
+@keyframes rise {
+  0% {
+    translate: 0 0.4em;
+    opacity: 0;
+  }
+}
+@keyframes sway {
+  0% {
+    transform: rotate(calc(var(--w) * -1deg));
+  }
+  100% {
+    transform: rotate(calc(var(--w) * 1deg));
+  }
+}
+@keyframes sway-tile {
+  0% {
+    transform: rotate(-2.5deg);
+  }
+  100% {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
   }
 }
