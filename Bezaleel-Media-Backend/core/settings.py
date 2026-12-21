@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.services",
     "apps.clients",
     "apps.portfolio",
+    "apps.pages",
 ]
 
 MIDDLEWARE = [
