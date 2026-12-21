@@ -326,6 +326,18 @@
   .dash-head > .dash-actions {
     flex: none;
   }
+  /* Phones: the header's buttons share one full-width row, each taking an equal part. */
+  @media (max-width: 39.99rem) {
+    .dash-head > .dash-actions {
+      flex: 1 1 100%;
+      flex-wrap: nowrap;
+    }
+    .dash-head > .dash-actions > * {
+      flex: 1 1 0;
+      min-width: 0;
+      padding-inline: 12px;
+    }
+  }
 
   /* Overview tiles that open a screen: same inset as the others, solid deep green on hover. */
   .dash .stat-link {
