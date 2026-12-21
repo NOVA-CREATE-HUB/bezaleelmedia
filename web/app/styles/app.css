@@ -1101,9 +1101,9 @@
     background: rgb(0 0 0 / 0.045);
   }
   .dash-nav a[aria-current="page"] {
-    color: var(--color-fg);
-    background: var(--color-sheet);
-    box-shadow: inset 0 0 0 1px var(--color-line-2);
+    color: #fff;
+    background: var(--color-forest);
+    box-shadow: none;
   }
   .dash-signout {
     cursor: pointer;
