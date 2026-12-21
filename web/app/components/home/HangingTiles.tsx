@@ -3,8 +3,8 @@ import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject }
 /*
  * Five tiles hanging on strings above the hero headline, each a small piece
  * of what Bezaleel does, and each one alive: a camera rolling (the timecode
- * runs), a quote that goes from sent to booked, the monogram, a live stream
- * whose audience climbs, and the showreel playing.
+ * runs), a quote that goes from sent to booked, the Bezaleel camera mark,
+ * a live stream whose audience climbs, and the showreel playing.
  *
  * On arrival they are lowered in slowly, one after another, and swing gently
  * to rest (CSS: drop, settle). After that they lean toward the pointer, and
@@ -67,7 +67,12 @@ const TILES: { hang: Hang; className?: string; content: ReactNode }[] = [
   {
     hang: { x: 0.1, l: 0.55, s: 0.82, a: -3, t: 3.8, w: 3.5 },
     className: "!bg-lime !text-ink",
-    content: <span className="t-pop font-sans text-[52cqw] leading-none font-bold tracking-[-0.08em]">b</span>,
+    content: (
+      <picture className="t-pop block w-[62%]">
+        <source srcSet="/brand/mark-ink.webp" type="image/webp" />
+        <img src="/brand/mark-ink.png" width={264} height={320} alt="" draggable={false} className="h-auto w-full" />
+      </picture>
+    ),
   },
   {
     hang: { x: 0.78, l: 1.3, s: 1.12, a: 6, t: 5, w: 2.6 },

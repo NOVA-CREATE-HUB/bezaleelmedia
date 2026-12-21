@@ -1,3 +1,4 @@
+import { Logo } from "~/components/layout/Logo";
 import { SmartLink } from "~/components/layout/SmartLink";
 import { SOCIAL_PLATFORMS, type Site } from "~/lib/api/schemas";
 import { footerNav } from "~/lib/nav";
@@ -26,8 +27,9 @@ export function SiteFooter({ site }: { site: Site | null }) {
     <footer className="w pt-[clamp(56px,7vw,96px)] pb-10">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="flex flex-col gap-3">
-          <p className="flex items-baseline gap-1 text-[22px] font-bold tracking-[-0.05em]">
-            bezaleel<span className="inline-block size-1.5 rounded-full bg-lime" aria-hidden="true" />
+          <p>
+            <Logo className="h-[60px]" />
+            <span className="sr-only">{site?.site_name ?? "Bezaleel Media Production"}</span>
           </p>
           {site?.tagline ? <p className="max-w-sm text-fg-2">{site.tagline}</p> : null}
         </div>

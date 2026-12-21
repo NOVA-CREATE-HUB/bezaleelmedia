@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useMatches } from "react-router";
 
+import { Logo } from "~/components/layout/Logo";
 import { SmartLink } from "~/components/layout/SmartLink";
 import type { Site } from "~/lib/api/schemas";
 import { homeFor, homeLabel, type Role } from "~/lib/auth/roles";
@@ -79,10 +80,10 @@ export function SiteHeader({ site, viewer }: { site: Site | null; viewer: { name
         <div className="pill">
           <Link
             to="/"
-            className="flex items-baseline gap-1 py-2 pr-3.5 pl-3 text-[19px] font-bold tracking-[-0.05em]"
+            className="flex items-center py-1 pr-3 pl-1.5"
             aria-label={`${site?.site_name ?? "Bezaleel Media Production"}, home`}
           >
-            bezaleel<span className="inline-block size-1.5 rounded-full bg-lime" aria-hidden="true" />
+            <Logo tone="auto" className="h-[42px] sm:h-[46px]" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:flex">

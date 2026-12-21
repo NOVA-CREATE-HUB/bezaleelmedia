@@ -308,6 +308,17 @@
     color: var(--color-fg-2);
   }
 
+  /* The header logo follows the header's tone. */
+  .logo .logo-on-dark {
+    display: none;
+  }
+  .nav-dark .logo .logo-on-dark {
+    display: block;
+  }
+  .nav-dark .logo .logo-on-light {
+    display: none;
+  }
+
   /* Navigation over the dark hero. */
   .nav-dark {
     color: #fff;
