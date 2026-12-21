@@ -2,8 +2,11 @@
 
 from django.urls import include, path
 
+from apps.media_library.urls import dashboard_urlpatterns as media_dashboard
+
 dashboard = [
     path("", include("apps.authentication.urls")),
+    *media_dashboard,
 ]
 
 urlpatterns = [
