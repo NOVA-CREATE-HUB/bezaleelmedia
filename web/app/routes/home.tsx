@@ -40,7 +40,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               </Fragment>
             ))}
           </h1>
-          {hero.subheading ? <p className="sub mt-[clamp(18px,2.2vw,32px)] max-w-[38ch]">{hero.subheading}</p> : null}
+          {hero.subheading ? <p className="sub mt-[clamp(18px,2.2vw,32px)] max-w-[56ch]">{hero.subheading}</p> : null}
           {hero.cta || hero.secondary_cta ? (
             <p className="mt-[clamp(26px,2.8vw,40px)] flex flex-wrap justify-center gap-3">
               {hero.cta ? (
