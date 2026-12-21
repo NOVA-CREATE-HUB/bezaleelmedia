@@ -1,0 +1,3 @@
+# Git hooks run under sh: keep LF endings on every checkout (Windows included)
+.githooks/* text eol=lf
+*.sh text eol=lf
