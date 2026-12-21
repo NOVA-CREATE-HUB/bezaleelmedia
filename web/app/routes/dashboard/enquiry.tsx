@@ -1,21 +1,38 @@
 import { useEffect, useRef } from "react";
 import { data, Form, Link, useNavigation } from "react-router";
+import { z } from "zod";
 
 import type { Route } from "./+types/enquiry";
 import { DashboardError } from "~/components/dashboard/DashboardError";
 import { ApiError } from "~/lib/api/client.server";
-import { staffSend } from "~/lib/api/staff.server";
+import { Messages, Quotes, SharedFiles, type ThreadReply } from "~/components/dashboard/site/EnquiryThread";
+import { staffGet, staffSend } from "~/lib/api/staff.server";
 import { requireStaff } from "~/lib/auth/session.server";
-import { enquirySchema, getEnquiry } from "~/lib/dashboard/enquiries.server";
+import { enquirySchema } from "~/lib/dashboard/enquiries.server";
+import { loadThread, messageSchema, quoteSchema } from "~/lib/dashboard/enquiry-thread.server";
 import { ENQUIRY_STATUS_LABEL, ENQUIRY_STATUSES, kindLabel, statusLabel } from "~/lib/dashboard/enquiry-labels";
 import { when } from "~/lib/dashboard/format";
+import { amountOrNull } from "~/lib/dashboard/site";
+import { save } from "~/lib/dashboard/site.server";
 
 /*
  * /dashboard/enquiries/:id: one enquiry (GET /dashboard/enquiries/{id}/).
  * What the customer sent is read-only; staff set the status, who has it and
  * private notes (PATCH). There is no staff list endpoint yet, so the
  * assignee choice is "me" or "nobody" (or keep whoever has it now).
+ *
+ * Below that, the conversation (customer portal plan M5C.10): messages with
+ * the client and private staff notes, quotes (Publishers send and withdraw
+ * them), and the files the client shared. Each form names its `intent`.
  */
+
+const detailSchema = enquirySchema.extend({ has_account: z.boolean().default(false) });
+
+const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const longDate = (day: string) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? day : DATE.format(d);
+};
 
 function enquiryId(params: Route.LoaderArgs["params"]): number {
   const id = Number(params.id);
@@ -28,16 +45,14 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   const staff = await requireStaff(request);
   let enquiry;
   try {
-    enquiry = await getEnquiry(staff, id);
+    enquiry = await staffGet(staff, `/dashboard/enquiries/${id}/`, detailSchema);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) throw data("Not found", { status: 404 });
     throw error;
   }
-  const preferred = enquiry.preferred_date
-    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
-        new Date(`${enquiry.preferred_date}T00:00:00Z`),
-      )
-    : "";
+  const preferred = enquiry.preferred_date ? longDate(enquiry.preferred_date) : "";
+  const thread = await loadThread(staff, id);
+  const now = new Date();
   return data(
     {
       enquiry,
@@ -45,6 +60,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
       received: when(enquiry.created_at),
       updated: when(enquiry.updated_at),
       preferred,
+      canQuote: staff.me.permissions.can_publish,
+      today: now.toISOString().slice(0, 10),
+      messages: thread.messages?.map((m) => ({ ...m, when: when(m.created_at, now) })) ?? null,
+      quotes:
+        thread.quotes?.map((q) => ({ ...q, when: when(q.created_at, now), validUntil: longDate(q.valid_until) })) ?? null,
+      files: thread.files?.map((f) => ({ ...f, when: when(f.created_at, now) })) ?? null,
     },
     { headers: staff.headers },
   );
@@ -59,6 +80,8 @@ export async function action({ request, params }: Route.ActionArgs) {
   const id = enquiryId(params);
   const staff = await requireStaff(request);
   const form = await request.formData();
+  const intent = String(form.get("intent") ?? "save");
+  if (intent !== "save") return threadAction(staff, id, intent, form);
   const assigned = String(form.get("assigned_to") ?? "");
   const patch = {
     status: String(form.get("status") ?? ""),
@@ -95,6 +118,45 @@ export async function action({ request, params }: Route.ActionArgs) {
   return data<Result>({ ok: false, errors }, { headers: staff.headers });
 }
 
+async function threadAction(staff: Awaited<ReturnType<typeof requireStaff>>, id: number, intent: string, form: FormData) {
+  const at = Date.now();
+  const reply = (r: Omit<ThreadReply, "intent" | "at">) => data<ThreadReply>({ ...r, intent, at }, { headers: staff.headers });
+  if (intent === "message") {
+    const body = String(form.get("body") ?? "").trim();
+    if (!body) return reply({ ok: false, errors: { body: "Write a message first." } });
+    const result = await save(
+      staff,
+      "POST",
+      `/dashboard/enquiries/${id}/messages/`,
+      { body, is_internal: form.get("is_internal") === "true" },
+      messageSchema,
+    );
+    return reply(result.ok ? { ok: true } : { ok: false, errors: result.errors });
+  }
+  if (intent === "quote") {
+    const result = await save(
+      staff,
+      "POST",
+      `/dashboard/enquiries/${id}/quotes/`,
+      {
+        amount: amountOrNull(form.get("amount")),
+        currency: "GHS",
+        description: String(form.get("description") ?? "").trim(),
+        valid_until: String(form.get("valid_until") ?? ""),
+      },
+      quoteSchema,
+    );
+    return reply(result.ok ? { ok: true } : { ok: false, errors: result.errors });
+  }
+  if (intent === "withdraw") {
+    const quote = Number(form.get("quote"));
+    if (!Number.isInteger(quote) || quote < 1) return reply({ ok: false, errors: { form: "That quote couldn't be found." } });
+    const result = await save(staff, "POST", `/dashboard/enquiries/${id}/quotes/${quote}/withdraw/`, undefined, quoteSchema);
+    return reply(result.ok ? { ok: true } : { ok: false, errors: result.errors });
+  }
+  return reply({ ok: false, errors: { form: "That action isn't available. Refresh the page and try again." } });
+}
+
 export function meta({ loaderData }: Route.MetaArgs) {
   const title = loaderData ? `${loaderData.enquiry.reference} from ${loaderData.enquiry.name}` : "Enquiry";
   return [{ title: `${title} | Bezaleel Studio` }, { name: "robots", content: "noindex" }];
@@ -109,12 +171,18 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-export default function EnquiryPage({ loaderData, actionData }: Route.ComponentProps) {
-  const { enquiry: e, me, received, updated, preferred } = loaderData;
+export default function EnquiryPage({ loaderData, actionData: reply }: Route.ComponentProps) {
+  const { enquiry: e, me, received, updated, preferred, messages, quotes, files, canQuote, today } = loaderData;
   const navigation = useNavigation();
-  const saving = navigation.state === "submitting";
+  const pending = navigation.state === "submitting" ? navigation.formData : undefined;
+  const pendingIntent = pending ? String(pending.get("intent") ?? "save") : null;
+  const saving = pendingIntent === "save";
+  const quoteBusy = pendingIntent === "quote" || pendingIntent === "withdraw" ? `${pendingIntent}-${String(pending?.get("quote") ?? "")}` : null;
   const saved = useRef<HTMLParagraphElement>(null);
   const failed = useRef<HTMLParagraphElement>(null);
+  // The handling form's reply has no intent; the conversation's replies do.
+  const actionData = reply && !("intent" in reply) ? reply : undefined;
+  const threadReply = reply && "intent" in reply ? reply : undefined;
   const errors = actionData && !actionData.ok ? actionData.errors : {};
 
   useEffect(() => {
@@ -205,6 +273,7 @@ export default function EnquiryPage({ loaderData, actionData }: Route.ComponentP
           ) : null}
 
           <Form method="post" className="grid gap-4" key={e.updated_at}>
+            <input type="hidden" name="intent" value="save" />
             <div className="field">
               <label htmlFor="status">Status</label>
               <select
@@ -278,6 +347,20 @@ export default function EnquiryPage({ loaderData, actionData }: Route.ComponentP
             </div>
           </Form>
         </section>
+      </div>
+
+      <div className="dash-grid thread-grid">
+        <Messages
+          messages={messages}
+          clientName={e.name}
+          hasAccount={e.has_account}
+          reply={threadReply}
+          busy={pendingIntent === "message"}
+        />
+        <div className="grid content-start gap-[clamp(20px,2.4vw,32px)]">
+          <Quotes quotes={quotes} canSend={canQuote} hasAccount={e.has_account} reply={threadReply} busy={quoteBusy} today={today} />
+          <SharedFiles files={files} />
+        </div>
       </div>
     </div>
   );
