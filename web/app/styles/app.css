@@ -922,6 +922,10 @@
     border-radius: var(--radius-card);
     background: var(--color-panel);
   }
+  /* A photo card stays dark while its photo loads or when it has none. */
+  .card.photo-card {
+    background: var(--color-ink);
+  }
 }
 
 @keyframes rise {
