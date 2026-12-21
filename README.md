@@ -423,5 +423,6 @@ Deployed URLs, the CMS URL and judge access will be listed here before submissio
 | [`web/README.md`](web/README.md) | Frontend setup, scripts, code layout rules, testing |
 | [`plan/BACKEND_BUILD_PLAN.md`](plan/BACKEND_BUILD_PLAN.md) | Backend milestones, handoffs, cut list, open questions |
 | [`plan/FRONTEND_ALIGNMENT.md`](plan/FRONTEND_ALIGNMENT.md) | Frontend plan and what it needs from the backend |
+| [`plan/UI_INSIGHT.md`](plan/UI_INSIGHT.md) | Brief for the UI designer: screens, states, tokens, accessibility and handoff |
 | [`plan/03_Bezaleel_Media_Production_Hackathon_Brief.docx`](plan/03_Bezaleel_Media_Production_Hackathon_Brief.docx) | The hackathon brief |
 | [`.claude/skills/bezaleel-api/`](.claude/skills/bezaleel-api/SKILL.md) | Backend playbook: models, API contract, security, testing, submission |
