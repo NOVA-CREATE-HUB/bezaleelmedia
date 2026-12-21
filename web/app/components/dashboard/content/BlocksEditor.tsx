@@ -84,7 +84,7 @@ export function BlocksEditor({
           <button
             key={type}
             type="button"
-            className="btn btn-ghost block-add-btn"
+            className="btn btn-secondary block-add-btn"
             onClick={() => {
               const block = newBlock(type);
               justAdded.current = block.id;
@@ -200,7 +200,7 @@ function BlockInputs({
           <p>
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-secondary"
               onClick={() =>
                 ctx.openPicker((c) => {
                   ctx.remember(c);

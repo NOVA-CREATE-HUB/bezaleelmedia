@@ -71,7 +71,7 @@ function SeoPanel({ def, ctx, slug }: { def: TypeDef; ctx: FieldContext; slug: s
         onChange={(share_image) => set({ share_image })}
       />
       <div className="seo-preview" aria-label="How it may look in search results" role="group">
-        <p className="eb">Search preview</p>
+        <p className="text-sm font-medium text-fg-2">Search preview</p>
         <p className="seo-preview-url">bezaleelmedia.com{path ?? ""}</p>
         <p className="seo-preview-title">{shownTitle}</p>
         <p className="seo-preview-desc">{shownDescription}</p>
@@ -92,13 +92,13 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
   const isNew = data.id === null;
   const status = data.status;
   const { publish: canPublish, delete: canDelete } = data.can;
-  const btn = (intent: Intent, label: string, busyLabel: string, cls = "btn-ghost") => (
+  const btn = (intent: Intent, label: string, busyLabel: string, cls = "btn-secondary") => (
     <button type="submit" name="intent" value={intent} className={`btn ${cls}`} disabled={busy !== null}>
       {busy === intent ? busyLabel : label}
     </button>
   );
   const deleteButton = canDelete ? (
-    <button type="button" className="btn btn-ghost content-delete" onClick={() => setConfirm("delete")} disabled={busy !== null}>
+    <button type="button" className="btn btn-danger content-delete" onClick={() => setConfirm("delete")} disabled={busy !== null}>
       Delete
     </button>
   ) : null;
@@ -106,12 +106,12 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
   let buttons: React.ReactNode;
   let note = "";
   if (isNew) {
-    buttons = btn("create", def.workflow ? "Create draft" : `Add ${def.noun}`, "Creating…", "btn-ink");
+    buttons = btn("create", def.workflow ? "Create draft" : `Add ${def.noun}`, "Creating…", "btn-primary");
     note = def.workflow ? "It stays a private draft until it is published." : "";
   } else if (!def.workflow) {
     buttons = (
       <>
-        {btn("save", "Save", "Saving…", "btn-ink")}
+        {btn("save", "Save", "Saving…", "btn-primary")}
         {deleteButton}
       </>
     );
@@ -125,8 +125,8 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
         <>
           {btn("save", "Save draft", "Saving…")}
           {preview}
-          {btn("submit", "Send for review", "Sending…", canPublish ? "btn-ghost" : "btn-ink")}
-          {canPublish ? btn("publish", "Publish", "Publishing…", "btn-lime") : null}
+          {btn("submit", "Send for review", "Sending…", canPublish ? "btn-secondary" : "btn-primary")}
+          {canPublish ? btn("publish", "Publish", "Publishing…", "btn-primary") : null}
           {deleteButton}
         </>
       );
@@ -134,14 +134,14 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
     } else if (status === "in_review") {
       buttons = (
         <>
-          {btn("save", "Save", "Saving…", canPublish ? "btn-ghost" : "btn-ink")}
+          {btn("save", "Save", "Saving…", canPublish ? "btn-secondary" : "btn-primary")}
           {preview}
           {canPublish ? (
             <>
-              <button type="button" className="btn btn-ghost" onClick={() => setConfirm("reject")} disabled={busy !== null}>
+              <button type="button" className="btn btn-secondary" onClick={() => setConfirm("reject")} disabled={busy !== null}>
                 Send back
               </button>
-              {btn("publish", "Publish", "Publishing…", "btn-lime")}
+              {btn("publish", "Publish", "Publishing…", "btn-primary")}
             </>
           ) : null}
           {deleteButton}
@@ -151,7 +151,7 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
     } else {
       buttons = (
         <>
-          {btn("save", "Save changes", "Saving…", "btn-ink")}
+          {btn("save", "Save changes", "Saving…", "btn-primary")}
           {preview}
           {btn("unpublish", "Unpublish", "Unpublishing…")}
           {deleteButton}
@@ -177,10 +177,10 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
             />
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="submit" name="intent" value="reject" className="btn btn-ink" disabled={busy !== null}>
+            <button type="submit" name="intent" value="reject" className="btn btn-primary" disabled={busy !== null}>
               {busy === "reject" ? "Sending back…" : "Send back to draft"}
             </button>
-            <button type="button" className="btn btn-ghost" onClick={() => setConfirm(null)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setConfirm(null)}>
               Cancel
             </button>
           </div>
@@ -194,7 +194,7 @@ function WorkflowBar({ def, data, dirty, busy }: { def: TypeDef; data: EditorDat
             <button type="submit" name="intent" value="delete" className="btn btn-danger" disabled={busy !== null}>
               {busy === "delete" ? "Deleting…" : "Yes, delete it"}
             </button>
-            <button type="button" className="btn btn-ghost" onClick={() => setConfirm(null)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setConfirm(null)}>
               Keep it
             </button>
           </div>
@@ -325,15 +325,14 @@ export function ContentEditor({ data, result, created }: { data: EditorData; res
             ← All {def.plural.toLowerCase()}
           </Link>
         </p>
-        <header className="grid justify-items-start gap-3">
-          <p className="eb">{data.id === null ? `New ${def.noun}` : def.label}</p>
-          <h1 className="dash-title break-words">{name}</h1>
-          {data.demo || data.fromCustomer ? (
-            <p className="flex flex-wrap gap-2">
-              {data.demo ? <span className="dash-demo ml-0">Demo content</span> : null}
-              {data.fromCustomer ? <span className="dash-demo ml-0">Sent by a customer</span> : null}
+        <header className="dash-head">
+          <div>
+            <h1 className="dash-title break-words">{name}</h1>
+            <p className="dash-head-sub">
+              {data.id === null ? (def.workflow ? `A new ${def.noun}, private until it is published.` : `A new ${def.noun}.`) : def.label}
+              {data.fromCustomer ? " · Sent by a customer" : ""}
             </p>
-          ) : null}
+          </div>
         </header>
 
         <Notice result={result} created={created && !result} />

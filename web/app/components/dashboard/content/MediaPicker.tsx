@@ -89,7 +89,7 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
             . Upload there, then search again here.
           </p>
         </div>
-        <button type="button" className="btn btn-ghost" onClick={onClose}>
+        <button type="button" className="btn btn-secondary" onClick={onClose}>
           Close
         </button>
       </div>
@@ -108,7 +108,7 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
           Search images
         </label>
         <input id="picker-q" name="picker-q" type="search" className="input" placeholder="Search by title, alt text or tag" defaultValue={search} />
-        <button type="submit" className="btn btn-ink h-[52px] px-6">
+        <button type="submit" className="btn btn-primary h-[52px] px-6">
           Search
         </button>
       </form>
@@ -139,14 +139,14 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
       {result && (page > 1 || result.hasNext) ? (
         <nav className="flex justify-between gap-3" aria-label="Image pages">
           {page > 1 ? (
-            <button type="button" className="btn btn-ghost" onClick={() => setPage(page - 1)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setPage(page - 1)}>
               Previous
             </button>
           ) : (
             <span />
           )}
           {result.hasNext ? (
-            <button type="button" className="btn btn-ghost" onClick={() => setPage(page + 1)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setPage(page + 1)}>
               More images
             </button>
           ) : null}

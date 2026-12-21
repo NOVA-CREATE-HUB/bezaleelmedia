@@ -1,10 +1,11 @@
 /* Styles for content lists, the editor and its workflow bar, the review queue. */
 @layer components {
   /* ---------- Lists ---------- */
+  /* Status tabs: .pick pills, solid deep green when current or hovered. */
   .content-tabs ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
   .content-tab {
     display: inline-flex;
@@ -13,38 +14,38 @@
     min-height: 40px;
     padding: 0 16px;
     border-radius: 999px;
-    color: var(--color-fg-2);
     font-weight: 500;
-    transition:
-      background 0.15s,
-      color 0.15s;
   }
-  .content-tab:hover {
-    color: var(--color-fg);
-    background: rgb(0 0 0 / 0.045);
-  }
-  .content-tab[aria-current="page"] {
-    color: var(--color-fg);
-    background: var(--color-sheet);
-    box-shadow: inset 0 0 0 1px var(--color-line-2);
+  /* app.css comes after this file, so these need the extra class to win. */
+  .content-tabs .content-tab[aria-current="page"],
+  .content-tabs .content-tab:hover {
+    box-shadow: none;
   }
   .content-tab-count {
     font: 500 12px/1 var(--font-mono);
-    color: var(--color-fg-2);
+    opacity: 0.75;
   }
+  /* Search: one quiet row, no card. */
   .content-search {
-    display: grid;
-    gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  @media (min-width: 40rem) {
-    .content-search {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-    }
+  .content-search .input {
+    flex: 1 1 16rem;
+    height: 44px;
   }
-  .content-row {
+  .content-search .btn {
+    height: 44px;
+  }
+  /* The list: plenty of air, a thin line between rows. */
+  .content-results .work-row {
+    padding-block: 14px;
+  }
+  .content-results .content-row {
     grid-template-columns: 52px minmax(0, 1fr) auto;
     align-items: center;
+    gap: 16px;
   }
   .content-thumb {
     display: block;
@@ -61,10 +62,10 @@
     object-fit: cover;
   }
   @media (max-width: 30rem) {
-    .content-row {
+    .content-results .content-row {
       grid-template-columns: minmax(0, 1fr) auto;
     }
-    .content-row .content-thumb {
+    .content-results .content-row .content-thumb {
       display: none;
     }
   }
@@ -72,7 +73,7 @@
   /* ---------- The editor ---------- */
   .content-editor {
     display: grid;
-    gap: clamp(20px, 2.4vw, 32px);
+    gap: clamp(16px, 2vw, 24px);
   }
   .content-cols {
     display: grid;
@@ -98,7 +99,7 @@
   .content-readonly {
     padding: 12px 16px;
     border-radius: 14px;
-    background: #fff1cc;
+    background: #fff7e0;
     color: #6b4200;
     font-weight: 500;
   }
@@ -124,7 +125,7 @@
     width: 20px;
     height: 20px;
     margin-top: 2px;
-    accent-color: var(--color-fg);
+    accent-color: var(--color-forest);
   }
   .content-multi {
     display: grid;
@@ -133,7 +134,7 @@
     overflow-y: auto;
     padding: 10px 14px;
     border-radius: 14px;
-    background: var(--color-panel);
+    background: var(--color-sheet);
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
   fieldset.field {
@@ -202,22 +203,15 @@
     color: var(--color-line-2);
     cursor: default;
   }
-  .btn-danger {
-    background: #b42318;
-    color: #fff;
-  }
-  .btn-danger:hover {
-    background: #9b1c12;
-  }
 
   /* Blocks */
   .block-card {
     display: grid;
     gap: 12px;
     padding: 14px clamp(14px, 1.6vw, 20px) clamp(16px, 1.8vw, 20px);
-    border-radius: 18px;
+    border-radius: 16px;
     background: var(--color-sheet);
-    box-shadow: inset 0 0 0 1px var(--color-line-2);
+    box-shadow: inset 0 0 0 1px var(--color-line);
   }
   .block-head {
     display: flex;
@@ -302,11 +296,11 @@
     gap: 12px;
     padding: 12px;
     border-radius: 24px;
-    background: rgb(255 255 255 / 0.92);
+    background: rgb(255 255 255 / 0.94);
     backdrop-filter: blur(12px);
     box-shadow:
-      0 0 0 1px var(--color-line-2),
-      0 18px 40px -22px rgb(0 0 0 / 0.35);
+      0 0 0 1px var(--color-line),
+      0 16px 36px -24px rgb(0 0 0 / 0.3);
   }
   .content-bar-row {
     display: flex;
@@ -333,6 +327,13 @@
     }
     .content-bar-actions .btn {
       flex: 1 1 auto;
+    }
+    /* Big enough to press on a phone. */
+    .content-bar .btn,
+    .review-actions .btn,
+    .content-tab,
+    .content-new {
+      min-height: 44px;
     }
   }
   .content-confirm {
@@ -390,7 +391,11 @@
     transition: background 0.15s;
   }
   .picker-item:hover {
-    background: var(--color-panel);
+    background: var(--color-forest);
+    color: #fff;
+  }
+  .picker-item:hover .picker-warn {
+    color: #ffd9a8;
   }
   .picker-img {
     display: block;
@@ -418,7 +423,7 @@
   .review-item {
     display: grid;
     gap: 12px;
-    padding: 16px 0;
+    padding: 18px 0;
     border-top: 1px solid var(--color-line);
   }
   .review-item:first-child {
