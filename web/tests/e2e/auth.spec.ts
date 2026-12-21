@@ -28,8 +28,8 @@ test("a client signs in and lands in their account", async ({ page }) => {
   await signIn(page, "customer@e2e.test");
 
   await expect(page).toHaveURL(/\/account$/);
-  await expect(page.getByText("Client", { exact: true })).toBeVisible();
-  await expect(page.getByText("customer@e2e.test")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Hello, Ama." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "My bookings" })).toBeVisible();
   await expect(page.getByRole("link", { name: "My account" })).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await expectAccessible(page);
