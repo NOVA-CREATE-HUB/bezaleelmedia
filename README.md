@@ -33,7 +33,7 @@ Built for the Nova Create Hub website development hackathon.
 
 ## Who it's for
 
-### Visitors and clients (no account needed)
+### Visitors and clients
 
 | User | Who they are | What they can do |
 |---|---|---|
@@ -43,7 +43,15 @@ Built for the Nova Create Hub website development hackathon.
 | **Journal reader, press or partner** | People following the company's work and news | Read journal posts and the About page, share pages, get in touch through the contact form |
 | **Visitor using assistive technology** | Anyone using a screen reader, keyboard only or reduced motion | Use every page and form: alt text on every image, keyboard navigation, accessible forms, motion that respects their settings |
 
-Visitors don't need accounts. Everything they need to do is browse, watch, share, book and contact, and the brief asks for no customer sign-in.
+Browsing and booking never need an account.
+
+### Customers with an account (optional)
+
+| User | Who they are | What they can do |
+|---|---|---|
+| **Customer** | A client who has booked, or wants to follow their project after booking | Create an account (or add one after booking as a guest), verify their email, and see all their bookings in one place: status timeline, messages with the Bezaleel team, quotes to accept or decline, reference files (briefs, mood boards, scripts) and, once the project is complete, a review the team can publish |
+
+Customers only ever see their own bookings. Guest bookings are linked to an account only after the customer verifies the email address they were made with.
 
 ### Bezaleel staff (dashboard, login required)
 
@@ -76,6 +84,18 @@ The full capability table is in [Roles and permissions](#roles-and-permissions).
 | SEO and sharing | Title, description and share image for every page, so links shared on WhatsApp and social media show a proper preview |
 | Responsive images | Five sizes per image (480 to 2400px), focal-point cropping, blur placeholders while loading, required alt text |
 
+### Customer portal (`/account`)
+
+| Feature | What it does |
+|---|---|
+| Sign up and sign in | Optional account with email verification and password reset; booking as a guest still works |
+| My bookings | Every booking with its reference, service, dates, budget and a status timeline (received → in progress → quoted → booked → completed) |
+| Messages | A conversation with the Bezaleel team on each booking, with email notifications both ways; staff internal notes stay private |
+| Quotes | View a quote (amount in GHS, details, PDF) and accept or decline it; accepting confirms the booking |
+| Reference files | Upload briefs, mood boards and scripts to a booking, privately |
+| Reviews | Leave a testimonial after a completed project; it's published only after a Publisher approves it |
+| Account settings | Edit profile, change password, delete account (personal data removed, booking records kept for the business) |
+
 ### CMS dashboard
 
 | Feature | What it does |
@@ -88,7 +108,9 @@ The full capability table is in [Roles and permissions](#roles-and-permissions).
 | Media library | Upload images, videos and documents; edit alt text, caption, credit and licence; set a focal point; organise in collections and tags; find images missing alt text; see where a file is used |
 | Homepage and menus | Edit the hero, section headings, featured items and the main and footer menus |
 | Site settings | Logos, favicon, contact details, social links, default SEO, notification emails |
-| Enquiries | Inbox with filters, statuses, assignees and internal notes; export to CSV or Excel |
+| Enquiries | Inbox with filters, statuses, assignees and internal notes; message threads with customers; send quotes; export to CSV or Excel |
+| Customers | List of customer accounts and their bookings (Administrator) |
+| Review queue | Testimonials submitted by customers wait here until a Publisher approves them |
 | Users | Add staff, change roles, deactivate accounts |
 | Overview and activity | Landing page with counts, items awaiting review and recent enquiries; a log of who changed what and when |
 
@@ -285,6 +307,7 @@ Backend tests use `core.settings_e2e`: an isolated SQLite database, local media,
 | `/api/schema/` | OpenAPI schema; the frontend generates its types from it |
 | `/api/v1/…` | Public content endpoints (published content only) |
 | `/api/v1/dashboard/…` | Staff endpoints behind login and roles |
+| `/api/v1/account/…` | Customer portal endpoints: sign-up, verification, password reset, own bookings, messages, quotes, reviews |
 
 Conventions: JSON with snake_case fields, slugs in public URLs, ISO 8601 dates (Africa/Accra time), page-number pagination (`count`, `next`, `previous`, `results`), and human-readable validation errors keyed by field. The full contract is in [`.claude/skills/bezaleel-api/references/public-api.md`](.claude/skills/bezaleel-api/references/public-api.md) and [`dashboard-api.md`](.claude/skills/bezaleel-api/references/dashboard-api.md).
 
@@ -306,12 +329,15 @@ Conventions: JSON with snake_case fields, slugs in public URLs, ISO 8601 dates (
 
 The server enforces every rule. The dashboard only hides buttons the current role can't use.
 
+**Customers** are a separate role with no dashboard access at all. In the customer portal they can see and act only on their own bookings, messages, quotes, files and reviews.
+
 ---
 
 ## Security
 
 - Every endpoint requires login unless it is deliberately public
 - Roles are checked on the server for every action
+- Customers can reach only their own records, and guest bookings are linked to an account only after email verification
 - Short-lived access tokens with rotating, revocable refresh tokens; rate-limited login with a generic error message
 - Booking and contact forms: server-side validation, a hidden spam trap and per-visitor rate limits
 - Rich text sanitised before saving; uploads checked by type and size, then re-checked after upload, with server-generated file names
