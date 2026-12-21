@@ -1168,8 +1168,12 @@
     background: var(--color-sheet);
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
+  /* The number a role acts on first: the deep green of the site's dark panels, lime glow at the top. */
   .stat[data-accent] {
-    background: var(--color-lime);
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgb(174 221 70 / 0.2), transparent 60%),
+      var(--color-ink);
+    color: #fff;
     box-shadow: none;
   }
   .stat:has(.stat-link) {
@@ -1202,7 +1206,10 @@
     color: var(--color-fg-2);
   }
   .stat[data-accent] .stat-label {
-    color: var(--color-ink);
+    color: var(--color-d-fg);
+  }
+  .stat[data-accent] .stat-link:hover {
+    background: rgb(255 255 255 / 0.06);
   }
 
   /* A piece of work in a list: title and details, status on the right. */
