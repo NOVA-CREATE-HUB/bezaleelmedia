@@ -13,6 +13,8 @@ const envSchema = z.object({
    * Signs the sign-in cookie. Required in production (see sessionSecret in
    * lib/auth/session.server.ts); a fixed value is fine on a laptop.
    */
+  /** Sent with enquiries so the API throttles per visitor (public-api.md §4). */
+  FRONTEND_SHARED_SECRET: z.preprocess((v) => (v === "" ? undefined : v), z.string().optional()),
   SESSION_SECRET: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(32).optional()),
 });
 

@@ -1,0 +1,60 @@
+{
+  "gimbal": {
+    "id": 101,
+    "alt": "A videographer balancing a cinema camera on a gimbal, checking the shot",
+    "width": 1600,
+    "height": 2742,
+    "focal_point": {
+      "x": 0.55,
+      "y": 0.3
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/videographer-gimbal-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/videographer-gimbal-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/videographer-gimbal-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/videographer-gimbal-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAAAQBwCdASoYACkAPu1sqk8ppqOiMBqoATAdiUAV4Y0sKtpr8xpDfccf3Dnt52xqdrXza+oMZDxxuqVbklzk59tfAAD+/BTy4EnQ8G34Uqdv/P6lFbJm8hMjIfD+m/fivCeXMqYRGW6Yxzeb6t2qf4ecifmB5Wge7lR6kXrvxPim5RQ5+AMhNUqXJeOZEd893V89LT++trDSGjAOL9PqgwyHsD2OpyMPm/YnDz1BouY3AB+Bism2UoaoxwzYCZf9pRYnshOpzeWI4I68ZfybOGD9WAA=",
+    "caption": null,
+    "credit": "Demo photo supplied by the team; source to confirm"
+  },
+  "suit": {
+    "id": 102,
+    "alt": "Portrait of a smiling man in a navy suit, arms folded",
+    "width": 1200,
+    "height": 1197,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.32
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/client-portrait-suit-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/client-portrait-suit-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/client-portrait-suit-1200.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoYABgAPu1qr1CppaQiqAqpMB2JZQDDrARn47UgYeUSvPQ9spcI8AAAQEQjUvxe4CfFA4fFpUGq4dY3s5wjPGlwVw9FIYzG00ramNDtj7Mrm1VAAAA=",
+    "caption": null,
+    "credit": "Demo photo supplied by the team; source to confirm"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "clients": [
+    {
+      "name": "Kente House Collective",
+      "logo": null,
+      "sector": "Fashion",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Asante Founders Network",
+      "logo": null,
+      "sector": "Business",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Harmattan Arts Festival",
+      "logo": null,
+      "sector": "Culture",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Ada Shores Resort",
+      "logo": null,
+      "sector": "Hospitality",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Nkabom Choir",
+      "logo": null,
+      "sector": "Faith",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Owusu and Partners",
+      "logo": null,
+      "sector": "Professional services",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Volta Fresh Foods",
+      "logo": null,
+      "sector": "Food and drink",
+      "website": null,
+      "is_demo": true
+    },
+    {
+      "name": "Akwaaba Tech Week",
+      "logo": null,
+      "sector": "Technology",
+      "website": null,
+      "is_demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "They filmed our product launch like a feature film. The edit was back in four days, and our team still shares it.",
+      "author_name": "Kwabena Owusu",
+      "author_role": "Head of Communications",
+      "company": "Owusu and Partners",
+      "photo": "@photo:suit",
+      "project_slug": "founders-summit-accra",
+      "is_demo": true
+    },
+    {
+      "quote": "Three cameras, one stream, not a single drop all night. Our audience abroad felt like they were in the front row.",
+      "author_name": "Esi Mensah",
+      "author_role": "Festival Director",
+      "company": "Harmattan Arts Festival",
+      "photo": null,
+      "project_slug": "harmattan-nights-live",
+      "is_demo": true
+    },
+    {
+      "quote": "They found the quiet moments we didn't know had happened. Our families cried watching the film.",
+      "author_name": "Ama Boateng",
+      "author_role": "Bride",
+      "company": null,
+      "photo": null,
+      "project_slug": "ama-and-kojo-kente-wedding",
+      "is_demo": true
+    },
+    {
+      "quote": "Clear plan, honest quote, and they delivered a day early.",
+      "author_name": "Yaw Darko",
+      "author_role": "Marketing Lead",
+      "company": "Volta Fresh Foods",
+      "photo": null,
+      "project_slug": null,
+      "is_demo": true
+    }
+  ]
+}

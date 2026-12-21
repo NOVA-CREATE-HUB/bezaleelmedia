@@ -172,3 +172,97 @@ export const homeSchema = z.object({
   seo: seoSchema,
 });
 export type Home = z.infer<typeof homeSchema>;
+
+/* ---------- Block bodies (models.md §4, public column) ---------- */
+
+const creditSchema = z.object({ role: z.string(), name: z.string() });
+export type Credit = z.infer<typeof creditSchema>;
+
+const knownBlockSchema = z.discriminatedUnion("type", [
+  z.object({ id: z.string(), type: z.literal("heading"), value: z.object({ text: z.string(), level: z.number().int().min(2).max(4) }) }),
+  z.object({ id: z.string(), type: z.literal("rich_text"), value: z.string() }),
+  z.object({ id: z.string(), type: z.literal("image"), value: z.object({ image: imageSchema, caption: text }) }),
+  z.object({ id: z.string(), type: z.literal("gallery"), value: z.object({ images: z.array(imageSchema) }) }),
+  z.object({ id: z.string(), type: z.literal("video"), value: videoSchema }),
+  z.object({ id: z.string(), type: z.literal("quote"), value: z.object({ text: z.string(), attribution: text }) }),
+  z.object({ id: z.string(), type: z.literal("credits"), value: z.array(creditSchema) }),
+]);
+export type Block = z.infer<typeof knownBlockSchema>;
+
+/** New block types from the backend are skipped, never a failed page. */
+export const blocksSchema = z
+  .array(z.unknown())
+  .transform((items) => items.flatMap((item) => {
+    const parsed = knownBlockSchema.safeParse(item);
+    return parsed.success ? [parsed.data] : [];
+  }));
+
+/* ---------- Page endpoints (public-api.md §3) ---------- */
+
+export function paginated<T extends z.ZodType>(item: T) {
+  return z.object({
+    count: z.number(),
+    next: z.string().nullable(),
+    previous: z.string().nullable(),
+    results: z.array(item),
+  });
+}
+
+export const cmsPageSchema = z.object({
+  title: z.string(),
+  path: z.string(),
+  intro: text,
+  body: blocksSchema,
+  seo: seoSchema,
+});
+export type CmsPage = z.infer<typeof cmsPageSchema>;
+
+export const servicesSchema = z.array(serviceCardSchema);
+
+export const serviceDetailSchema = serviceCardSchema.extend({
+  body: blocksSchema,
+  projects: z.array(projectCardSchema),
+  testimonials: z.array(testimonialSchema),
+  seo: seoSchema,
+});
+export type ServiceDetail = z.infer<typeof serviceDetailSchema>;
+
+export const projectsPageSchema = paginated(projectCardSchema);
+
+export const projectDetailSchema = projectCardSchema.extend({
+  summary: text,
+  body: blocksSchema,
+  gallery: z.array(imageSchema),
+  videos: z.array(videoSchema),
+  credits: z.array(creditSchema),
+  testimonial: testimonialSchema.nullable(),
+  related: z.array(projectCardSchema),
+  seo: seoSchema,
+});
+export type ProjectDetail = z.infer<typeof projectDetailSchema>;
+
+export const showreelSchema = z.array(videoSchema);
+
+export const clientsPageSchema = z.object({
+  clients: z.array(clientSchema),
+  testimonials: z.array(testimonialSchema),
+});
+
+export const postsPageSchema = paginated(postCardSchema);
+
+export const postDetailSchema = postCardSchema.extend({ body: blocksSchema, seo: seoSchema });
+export type PostDetail = z.infer<typeof postDetailSchema>;
+
+export const enquiryOptionsSchema = z.object({
+  services: z.array(serviceRefSchema),
+  budget_ranges: z.array(z.object({ id: z.number(), label: z.string() })),
+  booking_intro: text,
+});
+export type EnquiryOptions = z.infer<typeof enquiryOptionsSchema>;
+
+/** The project mediums the portfolio filters on. */
+export const MEDIUMS = [
+  { value: "video", label: "Film" },
+  { value: "photo", label: "Photography" },
+  { value: "mixed", label: "Film and photo" },
+] as const;

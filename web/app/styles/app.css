@@ -13,6 +13,10 @@
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/cormorant-garamond/latin-300-italic.css";
+@import "./pages.css";
+@import "./work.css";
+@import "./studio.css";
+@import "./forms.css";
 
 @theme {
   /* Light surfaces */
