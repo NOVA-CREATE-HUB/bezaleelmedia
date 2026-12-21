@@ -6,6 +6,7 @@ import { homeFor, ROLE_LABELS, type StaffRole } from "~/lib/auth/roles";
 
 import {
   IconAccount,
+  IconAnalytics,
   IconBudget,
   IconClients,
   IconCustomers,
@@ -65,6 +66,7 @@ function groups(role: ShellViewer["role"]): NavGroup[] {
       items: [
         { to: homeFor(role), label: "Overview", icon: IconOverview, end: true },
         { to: "/dashboard/enquiries", label: "Enquiries", icon: IconInbox },
+        { to: "/dashboard/analytics", label: "Analytics", icon: IconAnalytics },
         ...(publisher ? [{ to: "/dashboard/review", label: "Review queue", icon: IconReview }] : []),
       ],
     },

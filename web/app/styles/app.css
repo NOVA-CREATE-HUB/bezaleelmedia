@@ -22,6 +22,7 @@
 @import "./dash-content.css";
 @import "./dash-media.css";
 @import "./dash-site.css";
+@import "./dash-analytics.css";
 @import "./portal.css";
 
 @theme {
