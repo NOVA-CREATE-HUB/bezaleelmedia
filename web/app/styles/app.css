@@ -38,6 +38,8 @@
   /* Dark surfaces (hero, closing panel) */
   --color-ink: #0a110c;
   --color-ink-tile: #26302a;
+  /* Solid deep green for highlighted cards in the dashboard. */
+  --color-forest: #1c3321;
   --color-d-fg: #ecf0ea;
   --color-d-fg-2: #a6afa7;
   --color-d-line: #232a24;
@@ -1042,17 +1044,24 @@
     .dash-side .dash-me {
       margin-top: auto;
     }
-    /* The menu scrolls inside the sidebar on short screens; the account stays put. */
-    .dash-side > nav {
-      flex: 1 1 auto;
-      min-height: 0;
-      margin: 0 -6px;
-      padding: 0 6px;
+    /*
+     * The whole sidebar scrolls as one on short screens, so no link is ever
+     * cut in half; the account sits at the bottom when everything fits.
+     */
+    .dash-side {
+      gap: 20px;
       overflow-y: auto;
       overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    .dash-side > nav {
+      flex: none;
     }
     .dash-side .dash-nav a {
-      min-height: 40px;
+      min-height: 38px;
+    }
+    .dash-side .dash-nav-groups {
+      gap: 14px;
     }
   }
   .dash-nav {
@@ -1168,11 +1177,9 @@
     background: var(--color-sheet);
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
-  /* The number a role acts on first: the deep green of the site's dark panels, lime glow at the top. */
+  /* The number a role acts on first: solid deep green. */
   .stat[data-accent] {
-    background:
-      radial-gradient(120% 90% at 15% 0%, rgb(174 221 70 / 0.2), transparent 60%),
-      var(--color-ink);
+    background: var(--color-forest);
     color: #fff;
     box-shadow: none;
   }
