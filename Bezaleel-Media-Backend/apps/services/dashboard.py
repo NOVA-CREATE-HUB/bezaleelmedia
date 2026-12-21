@@ -1,3 +1,4 @@
+from apps.analytics.fields import ItemStatsField
 from apps.common.blocks import BlocksField
 from apps.common.content_serializers import WORKFLOW_FIELDS, ContentSerializer, image_field
 from apps.common.dashboard import ReorderMixin, WorkflowViewSet, dashboard_schema
@@ -8,6 +9,7 @@ from .models import Service
 class ServiceEditSerializer(ContentSerializer):
     cover = image_field()
     body = BlocksField(required=False)
+    stats = ItemStatsField("service")
 
     class Meta:
         model = Service
@@ -23,6 +25,7 @@ class ServiceEditSerializer(ContentSerializer):
             "is_featured",
             "featured_order",
             "seo",
+            "stats",
             *WORKFLOW_FIELDS,
         ]
         read_only_fields = WORKFLOW_FIELDS

@@ -6,12 +6,13 @@ from django.db.models import Count
 from django.utils import timezone
 from django_filters import rest_framework as filters
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_field
 from rest_framework import mixins, serializers, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
+from apps.analytics.models import EnquiryAttribution
 from apps.common import roles
 from apps.common.activity import log
 from apps.common.dashboard import DashboardModelViewSet, dashboard_schema
@@ -30,6 +31,12 @@ def staff_users():
     )
 
 
+class AttributionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EnquiryAttribution
+        exclude = ["id", "enquiry", "session"]
+
+
 class EnquirySerializer(serializers.ModelSerializer):
     service_title = serializers.CharField(source="service.title", default="", read_only=True)
     service_slug = serializers.CharField(source="service.slug", default="", read_only=True)
@@ -39,6 +46,8 @@ class EnquirySerializer(serializers.ModelSerializer):
     assigned_to_name = serializers.SerializerMethodField()
     kind_label = serializers.CharField(source="get_kind_display", read_only=True)
     has_account = serializers.SerializerMethodField()
+    source = serializers.SerializerMethodField()
+    attribution = serializers.SerializerMethodField()
     message_count = serializers.IntegerField(read_only=True, default=0)
     status_label = serializers.CharField(source="get_status_display", read_only=True)
 
@@ -66,6 +75,8 @@ class EnquirySerializer(serializers.ModelSerializer):
             "consent",
             "customer",
             "has_account",
+            "source",
+            "attribution",
             "message_count",
             "assigned_to",
             "assigned_to_name",
@@ -77,6 +88,15 @@ class EnquirySerializer(serializers.ModelSerializer):
         read_only_fields = [
             f for f in fields if f not in ("status", "assigned_to", "internal_notes")
         ]
+
+    def get_source(self, obj) -> str:
+        a = getattr(obj, "attribution", None)
+        return (a.last_source or a.last_channel) if a else ""
+
+    @extend_schema_field(AttributionSerializer(allow_null=True))
+    def get_attribution(self, obj):
+        a = getattr(obj, "attribution", None)
+        return AttributionSerializer(a).data if a else None
 
     def get_has_account(self, obj) -> bool:
         return obj.customer_id is not None
@@ -120,7 +140,7 @@ class EnquiryViewSet(
     """The enquiries inbox. Customer details are read-only; staff edit status, assignee, notes."""
 
     queryset = (
-        Enquiry.objects.select_related("service", "assigned_to")
+        Enquiry.objects.select_related("service", "assigned_to", "attribution")
         .annotate(message_count=Count("messages"))
         .order_by("-created_at")
     )

@@ -2,6 +2,7 @@
 
 from django.urls import include, path
 
+from apps.analytics import urls as analytics
 from apps.clients import urls as clients
 from apps.common import urls as common
 from apps.common.preview import PreviewView
@@ -19,6 +20,7 @@ public = [
     *portfolio.public_urlpatterns,
     *clients.public_urlpatterns,
     *enquiries.public_urlpatterns,
+    *analytics.urlpatterns,
     path("preview/", PreviewView.as_view(), name="preview"),
 ]
 
@@ -31,6 +33,7 @@ dashboard = [
     *portfolio.dashboard_urlpatterns,
     *clients.dashboard_urlpatterns,
     *customers.dashboard_urlpatterns,
+    *analytics.dashboard_urlpatterns,
     *enquiries.dashboard_urlpatterns,
 ]
 
