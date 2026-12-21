@@ -292,4 +292,31 @@
   .prose-b strong {
     font-weight: 600;
   }
+
+  /* The home page's booking card: photo across it, words along the bottom. */
+  .book-band {
+    display: grid;
+    align-items: end;
+    min-height: clamp(540px, 48vw, 660px);
+    padding: clamp(24px, 4.4vw, 72px);
+    color: #fff;
+  }
+  .book-band::after {
+    background:
+      linear-gradient(to top, rgb(10 17 12 / 0.92), rgb(10 17 12 / 0.55) 45%, rgb(10 17 12 / 0.1) 80%),
+      linear-gradient(to right, rgb(10 17 12 / 0.45), transparent 60%);
+  }
+  @media (max-width: 1023px) {
+    .book-band::after {
+      background: linear-gradient(to top, rgb(10 17 12 / 0.94), rgb(10 17 12 / 0.7) 50%, rgb(10 17 12 / 0.1) 85%);
+    }
+  }
+  .book-band-ghost {
+    color: #fff;
+    background: rgb(255 255 255 / 0.12);
+    backdrop-filter: blur(8px);
+  }
+  .book-band-ghost:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
 }

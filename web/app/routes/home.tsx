@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 
 import type { Route } from "./+types/home";
+import { BookingBand } from "~/components/home/BookingBand";
 import { FeaturedShowcase } from "~/components/home/FeaturedShowcase";
 import { HangingTiles } from "~/components/home/HangingTiles";
 import { TestimonialFeature } from "~/components/home/TestimonialFeature";
@@ -8,7 +9,6 @@ import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { SmartLink } from "~/components/layout/SmartLink";
 import { apiGet } from "~/lib/api/client.server";
 import { homeSchema } from "~/lib/api/schemas";
-import { BOOKING_CTA } from "~/lib/nav";
 import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
 
@@ -116,20 +116,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       {testimonials[0] ? <TestimonialFeature testimonial={testimonials[0]} heading={headings.testimonials} /> : null}
 
-      <section className="w mt-(--gap)" aria-labelledby="booking-heading">
-        <div className="hero !min-h-0 rounded-[var(--radius-sheet)] !py-[clamp(64px,9vw,140px)]">
-          <div className="grid justify-items-center gap-[clamp(18px,2.2vw,32px)] px-4">
-            <p className="eb !text-d-fg-2">Book a project</p>
-            <h2 id="booking-heading" className="h2 max-w-[18ch]">
-              {headings.booking_cta || "Have a story to tell?"}
-            </h2>
-            {headings.booking_cta_text ? <p className="sub max-w-[40ch]">{headings.booking_cta_text}</p> : null}
-            <SmartLink to={BOOKING_CTA.href} className="btn btn-lg btn-lime mt-2">
-              {BOOKING_CTA.label}
-            </SmartLink>
-          </div>
-        </div>
-      </section>
+      <BookingBand title={headings.booking_cta || "Have a story to tell?"} text={headings.booking_cta_text} />
     </>
   );
 }
