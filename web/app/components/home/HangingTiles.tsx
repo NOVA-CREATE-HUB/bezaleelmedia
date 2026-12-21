@@ -1,10 +1,12 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, PointerEvent, ReactNode } from "react";
 
 /*
  * Five tiles hanging on strings above the hero headline, each a small piece
  * of what Bezaleel does: a camera rolling, a booked quote, the monogram, a
- * live stream, the showreel. Purely decorative, so hidden from screen
- * readers; the motion stops for people who ask for reduced motion.
+ * live stream, the showreel. On arrival they are lowered in one after
+ * another and swing to rest (CSS: drop, settle); pointing at one gives it a
+ * nudge. Purely decorative, so hidden from screen readers; all of it stops
+ * for people who ask for reduced motion.
  *
  * Positions are in hanging units (--u): x from the centre, l string length,
  * s size, a resting angle, t sway duration, w sway width.
@@ -71,6 +73,19 @@ const TILES: { hang: Hang; className?: string; content: ReactNode }[] = [
   },
 ];
 
+/** Swings the tile's string away from the pointer, like brushing past it. */
+function nudge(event: PointerEvent<HTMLDivElement>) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const string = event.currentTarget.parentElement;
+  if (!string?.animate) return;
+  const box = event.currentTarget.getBoundingClientRect();
+  const away = event.clientX < box.left + box.width / 2 ? -1 : 1;
+  string.animate(
+    [0, 11, -6, 3, -1, 0].map((deg) => ({ rotate: `${deg * away}deg` })),
+    { duration: 1400, easing: "ease-out", composite: "add" },
+  );
+}
+
 export function HangingTiles() {
   return (
     <div className="hang" aria-hidden="true">
@@ -80,6 +95,9 @@ export function HangingTiles() {
           className="ch"
           style={
             {
+              // Order of arrival, from the centre out, and which way it swings.
+              "--n": [3, 1, 0, 2, 4][i] ?? i,
+              "--k": i % 2 ? -1 : 1,
               "--x": hang.x,
               "--l": hang.l,
               "--s": hang.s,
@@ -89,7 +107,7 @@ export function HangingTiles() {
             } as CSSProperties
           }
         >
-          <div className="tile">
+          <div className="tile" onPointerEnter={nudge}>
             <div className={`in ${className ?? ""}`}>{content}</div>
           </div>
         </div>
