@@ -76,3 +76,23 @@ export function trackPageErrors(page: Page) {
     expectClean: () => expect(errors, "errors in the browser").toEqual([]),
   };
 }
+
+/** The backend's test-mode password (create_e2e_users; the mock uses it too). */
+export const PASSWORD = "Bezaleel-e2e-2026!";
+
+/** Fills in and sends the sign-in form on the current page. */
+export async function signIn(page: Page, email: string, password = PASSWORD) {
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+}
+
+/**
+ * Below 1024px the dashboard's links and sign-out sit in the top bar's menu;
+ * this opens it there and does nothing on wider screens.
+ */
+export async function openDashboardMenu(page: Page) {
+  if (isWide(page)) return;
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.locator("#dash-menu")).toBeVisible();
+}

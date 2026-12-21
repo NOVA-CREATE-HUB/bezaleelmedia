@@ -8,7 +8,8 @@ import { signOut } from "~/lib/auth/session.server";
 export async function action({ request }: Route.ActionArgs) {
   const { access, refresh, cookie } = await signOut(request);
   await logout(access, refresh);
-  return redirect("/", { headers: { "Set-Cookie": cookie } });
+  // Lands on the sign-in page with a confirmation, ready for the next person.
+  return redirect("/login?reason=signed-out", { headers: { "Set-Cookie": cookie } });
 }
 
 export function loader() {

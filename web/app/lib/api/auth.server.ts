@@ -5,6 +5,7 @@ import type { Viewer } from "~/lib/auth/session.server";
 import { env } from "~/lib/env.server";
 
 import { apiUrl } from "./client.server";
+import { forwardHeaders } from "./forward.server";
 
 /*
  * Sign-in calls (dashboard-api.md §2). One sign-in form for everyone: staff
@@ -50,20 +51,25 @@ function firstMessage(body: unknown): string | null {
   return null;
 }
 
-export async function login(email: string, password: string): Promise<LoginResult> {
-  const staff = await attempt(STAFF_LOGIN, email, password);
+export async function login(request: Request, email: string, password: string): Promise<LoginResult> {
+  const staff = await attempt(request, STAFF_LOGIN, email, password);
   if (staff !== "not-staff") return staff;
-  const client = await attempt(CUSTOMER_LOGIN, email, password);
+  const client = await attempt(request, CUSTOMER_LOGIN, email, password);
   if (client === "not-staff") return { ok: false, message: UNREACHABLE };
   return client;
 }
 
-async function attempt(path: string, email: string, password: string): Promise<LoginResult | "not-staff"> {
+async function attempt(
+  request: Request,
+  path: string,
+  email: string,
+  password: string,
+): Promise<LoginResult | "not-staff"> {
   let response: Response;
   try {
     response = await fetch(apiUrl(path), {
       method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      headers: { Accept: "application/json", "Content-Type": "application/json", ...forwardHeaders(request) },
       body: JSON.stringify({ email, password }),
       signal: AbortSignal.timeout(env.API_TIMEOUT_MS),
     });

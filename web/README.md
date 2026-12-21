@@ -62,6 +62,25 @@ Rules that keep it maintainable:
 - **Loaders that look anything up by address use `requestPath(request)`** (`lib/request-path.ts`). When someone navigates inside the site, React Router fetches `/services.data` rather than `/services`, so reading `request.url` directly finds the wrong page.
 - **Every image goes through `ResponsiveImage`**, so it always gets the right size per screen, alt text and the editor's focal point.
 
+## Sign-in and the dashboard
+
+One sign-in page (`/login`) serves everyone. The role on the account decides where it lands:
+
+| Role | Lands on |
+|---|---|
+| Editor | `/dashboard/editor`: their drafts and what is waiting for a Publisher |
+| Publisher | `/dashboard/publisher`: the review queue first, then what is live |
+| Administrator | `/dashboard/admin`: the review queue, live work and the site's details |
+| Client | `/account` |
+
+- **Tokens live in an httpOnly cookie** on our server (`lib/auth/session.server.ts`). The browser never sees them.
+- **Every staff page's loader calls `requireStaff(request)`.** It asks the API who is signed in (so role changes apply at once), renews the 30-minute access token when it runs out, sends anyone on another role's dashboard to their own, and sends people back to sign in with the reason when their session has ended. Pass its `headers` on with your response, because they carry the renewed cookie.
+- **Only the page's loader calls `requireStaff`, never the layout as well.** Refresh tokens are single use, so two loaders renewing at the same moment would sign the person out. The layout reads the cookie only.
+- **Sign-in forwards the visitor's IP** with `FRONTEND_SHARED_SECRET`, so Django limits attempts per visitor rather than per our server.
+- **A new dashboard screen** adds a route under `routes/dashboard/`, a line in `links()` in `components/dashboard/DashboardShell.tsx`, and an `ErrorBoundary` that renders `DashboardError`, so failures keep the sidebar.
+
+Test logins (mock API and the backend's test mode) use the password `Bezaleel-e2e-2026!`: `editor@e2e.test`, `publisher@e2e.test`, `admin@e2e.test` and `customer@e2e.test`. The mock adds a few that act out rare cases: `throttled@`, `down@`, `stale@` (an out-of-date token that renews) and `gone@` (a session that has ended).
+
 ## Testing
 
 Every e2e test runs at four sizes: 390 × 844 (phone), 820 × 1180 (tablet), 1440 × 900 (laptop) and 2560 × 1440 (large screen). On each page it checks:
@@ -81,7 +100,7 @@ The suite builds the site once and serves it against the mock API on its own por
 
 ## Deploying
 
-The site deploys on Vercel with `web/` as the project's root directory. We stay on React Router 7 because Vercel's React Router support (`@vercel/react-router`) covers version 7 only. Its preset is applied only when `VERCEL` is set, which Vercel does during its builds, so local builds keep `build/server/index.js` for `npm start` and the e2e suite. To check a Vercel-style build locally, run `VERCEL=1 npx react-router build`.
+The site deploys on Vercel with `web/` as the project's root directory. We stay on React Router 7 because Vercel's React Router support (`@vercel/react-router`) covers version 7 only. Set `SESSION_SECRET` and `FRONTEND_SHARED_SECRET` in the Vercel project, along with `API_URL` and `SITE_URL`. The preset is applied only when `VERCEL` is set, which Vercel does during its builds, so local builds keep `build/server/index.js` for `npm start` and the e2e suite. To check a Vercel-style build locally, run `VERCEL=1 npx react-router build`.
 
 ## Git
 

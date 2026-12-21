@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   useRouteLoaderData,
 } from "react-router";
 
@@ -37,6 +38,9 @@ export async function loader({ request }: Route.LoaderArgs) {
 export function Layout({ children }: { children: React.ReactNode }) {
   const root = useRouteLoaderData<typeof loader>("root");
   const site = root?.site ?? null;
+  // The dashboard has its own frame (sidebar, top bar), not the public site's.
+  const path = useLocation().pathname;
+  const dashboard = path === "/dashboard" || path.startsWith("/dashboard/");
 
   return (
     <html lang="en-GH">
@@ -51,11 +55,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        <SiteHeader site={site} viewer={root?.viewer ?? null} />
-        <main id="main" tabIndex={-1} className="sheet focus:outline-none">
-          {children}
-        </main>
-        <SiteFooter site={site} />
+        {dashboard ? (
+          children
+        ) : (
+          <>
+            <SiteHeader site={site} viewer={root?.viewer ?? null} />
+            <main id="main" tabIndex={-1} className="sheet focus:outline-none">
+              {children}
+            </main>
+            <SiteFooter site={site} />
+          </>
+        )}
         <ScrollRestoration />
         <Scripts />
       </body>

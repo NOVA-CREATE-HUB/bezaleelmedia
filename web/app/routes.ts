@@ -1,4 +1,4 @@
-import { type RouteConfig, index, route } from "@react-router/dev/routes";
+import { type RouteConfig, index, layout, prefix, route } from "@react-router/dev/routes";
 
 /*
  * Every public page in the brief. Pages not built yet share routes/page.tsx
@@ -19,6 +19,16 @@ export default [
   route("login", "routes/login.tsx"),
   route("logout", "routes/logout.tsx"),
   route("account", "routes/account.tsx"),
-  route("dashboard", "routes/dashboard.tsx"),
+  // The studio dashboard. Each staff role lands on its own overview.
+  ...prefix("dashboard", [
+    layout("routes/dashboard/layout.tsx", [
+      index("routes/dashboard/index.tsx"),
+      route("editor", "routes/dashboard/desk.tsx", { id: "desk-editor" }),
+      route("publisher", "routes/dashboard/desk.tsx", { id: "desk-publisher" }),
+      route("admin", "routes/dashboard/desk.tsx", { id: "desk-admin" }),
+      route("account", "routes/dashboard/account.tsx"),
+      route("*", "routes/dashboard/not-found.tsx"),
+    ]),
+  ]),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
