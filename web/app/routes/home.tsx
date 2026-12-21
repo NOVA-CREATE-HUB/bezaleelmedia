@@ -56,12 +56,22 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           {hero.cta || hero.secondary_cta ? (
             <p className="mt-[clamp(26px,2.8vw,40px)] flex flex-wrap justify-center gap-3">
               {hero.cta ? (
-                <SmartLink to={hero.cta.href} className="btn btn-lg btn-lime" data-track="cta" data-track-location="hero">
+                <SmartLink
+                  to={hero.cta.href}
+                  className="btn btn-lg btn-lime"
+                  data-track="cta"
+                  data-track-location="hero"
+                >
                   {hero.cta.label}
                 </SmartLink>
               ) : null}
               {hero.secondary_cta ? (
-                <SmartLink to={hero.secondary_cta.href} className="btn btn-lg btn-ghost text-white" data-track="cta" data-track-location="hero">
+                <SmartLink
+                  to={hero.secondary_cta.href}
+                  className="btn btn-lg btn-ghost text-white"
+                  data-track="cta"
+                  data-track-location="hero"
+                >
                   {hero.secondary_cta.label}
                 </SmartLink>
               ) : null}
@@ -139,9 +149,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         </section>
       ) : null}
 
-      {testimonials[0] ? (
+      {testimonials.length ? (
         <TestimonialFeature
-          testimonial={testimonials[0]}
+          testimonials={testimonials}
           heading={headings.testimonials}
         />
       ) : null}

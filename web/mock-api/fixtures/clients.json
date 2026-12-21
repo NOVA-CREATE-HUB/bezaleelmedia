@@ -72,7 +72,7 @@
       "author_name": "Esi Mensah",
       "author_role": "Festival Director",
       "company": "Harmattan Arts Festival",
-      "photo": null,
+      "photo": "@photo:fashion",
       "project_slug": "harmattan-nights-live",
       "is_demo": true
     },
@@ -81,7 +81,7 @@
       "author_name": "Ama Boateng",
       "author_role": "Bride",
       "company": null,
-      "photo": null,
+      "photo": "@photo:wedding",
       "project_slug": "ama-and-kojo-kente-wedding",
       "is_demo": true
     },
@@ -90,7 +90,7 @@
       "author_name": "Yaw Darko",
       "author_role": "Marketing Lead",
       "company": "Volta Fresh Foods",
-      "photo": null,
+      "photo": "@photo:portrait",
       "project_slug": null,
       "is_demo": true
     }

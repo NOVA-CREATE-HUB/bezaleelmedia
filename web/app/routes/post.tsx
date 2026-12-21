@@ -77,9 +77,15 @@ export default function Post({ loaderData }: Route.ComponentProps) {
         title={post.title}
         sub={
           <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[13px] tracking-wide">
-            <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
-            {post.author_name || post.author ? <span>{post.author_name || post.author}</span> : null}
-            {post.reading_minutes ? <span>{readingTime(post.reading_minutes)}</span> : null}
+            <time dateTime={post.published_at}>
+              {formatDate(post.published_at)}
+            </time>
+            {post.author_name || post.author ? (
+              <span>{post.author_name || post.author}</span>
+            ) : null}
+            {post.reading_minutes ? (
+              <span>{readingTime(post.reading_minutes)}</span>
+            ) : null}
             {post.is_demo ? <DemoTag dark /> : null}
           </span>
         }
@@ -89,7 +95,7 @@ export default function Post({ loaderData }: Route.ComponentProps) {
             <figure className="frame">
               <ResponsiveImage
                 image={post.cover}
-                sizes="(min-width: 1040px) 980px, 92vw"
+                sizes="(min-width: 1480px) 1400px, 94vw"
                 priority
                 className="aspect-[16/9] w-full object-cover"
               />

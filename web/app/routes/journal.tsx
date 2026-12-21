@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import type { Route } from "./+types/journal";
 import {
   DemoTag,
-  PostRow,
   formatDate,
   readingTime,
 } from "~/components/journal/PostMeta";
+import { StoryCarousel } from "~/components/journal/StoryCarousel";
 import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { ClosingCta } from "~/components/page/ClosingCta";
 import { PageHero } from "~/components/page/PageHero";
@@ -62,7 +62,7 @@ export default function Journal({ loaderData }: Route.ComponentProps) {
                 {lead.cover ? (
                   <ResponsiveImage
                     image={{ ...lead.cover, alt: "" }}
-                    sizes="(min-width: 1040px) 980px, 92vw"
+                    sizes="(min-width: 1480px) 1400px, 94vw"
                     priority
                     className="photo-card-img"
                   />
@@ -92,23 +92,13 @@ export default function Journal({ loaderData }: Route.ComponentProps) {
       />
 
       {rest.length ? (
-        <section className="w mt-(--gap)" aria-labelledby="more-heading">
-          <div className="mb-[clamp(20px,2.4vw,36px)] grid gap-[clamp(12px,1.4vw,20px)]">
-            <p className="eb">{page === 1 ? "More stories" : `Page ${page}`}</p>
-            <h2 id="more-heading" className="h2 max-w-[16ch]">
-              From the studio.
-            </h2>
-          </div>
-          <ul className="post-list">
-            {rest.map((post) =>
-              post ? (
-                <li key={post.slug}>
-                  <PostRow post={post} />
-                </li>
-              ) : null,
-            )}
-          </ul>
-        </section>
+        <StoryCarousel
+          // Every story on this page, starting on the one after the lead shown above.
+          posts={posts.results}
+          start={page === 1 ? 1 : 0}
+          eyebrow={page === 1 ? "More stories" : `Page ${page}`}
+          heading="From the studio."
+        />
       ) : null}
 
       {!posts.results.length ? (

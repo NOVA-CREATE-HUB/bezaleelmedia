@@ -299,3 +299,253 @@
     flex-direction: column-reverse;
   }
 }
+
+/* About, "Made in Accra": crew photo, live chip, call sheet and the edit suite card. */
+@layer components {
+  #made-in-accra .split-visual {
+    padding: 0;
+  }
+  #made-in-accra .ticks {
+    counter-reset: tick;
+  }
+  #made-in-accra .ticks > li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    counter-increment: tick;
+  }
+  #made-in-accra .ticks > li::before {
+    content: counter(tick, decimal-leading-zero);
+    flex: none;
+    font: 500 12px/1 var(--font-mono);
+    color: var(--color-forest);
+    padding: 5px 7px;
+    border-radius: 8px;
+    background: rgb(197 244 94 / 0.55);
+  }
+  .accra-stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: clamp(460px, 42vw, 600px);
+    padding: clamp(56px, 6vw, 80px) clamp(16px, 3vw, 48px)
+      clamp(96px, 8vw, 112px);
+  }
+  .accra-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 35% 40%;
+  }
+  .accra-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(70% 60% at 50% 45%, rgb(10 17 12 / 0.35), transparent),
+      linear-gradient(160deg, rgb(28 51 33 / 0.78), rgb(10 17 12 / 0.92));
+  }
+  .accra-live {
+    position: absolute;
+    top: clamp(16px, 2vw, 24px);
+    left: clamp(16px, 2vw, 24px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgb(10 17 12 / 0.6);
+    backdrop-filter: blur(8px);
+    font: 400 12px/1 var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+  .accra-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-lime);
+    box-shadow: 0 0 0 0 rgb(197 244 94 / 0.6);
+    animation: accra-pulse 2s infinite;
+  }
+  .accra-stage .about-sheet {
+    animation: accra-float 7s ease-in-out infinite;
+  }
+  .accra-meter {
+    display: block;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-panel);
+  }
+  .accra-meter > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-forest), var(--color-lime));
+  }
+  .accra-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-forest);
+    color: var(--color-lime);
+    font: 600 11px/1 var(--font-mono);
+  }
+  .accra-avatar[data-soft] {
+    background: var(--color-panel);
+    color: var(--color-fg-2);
+  }
+  .accra-suite {
+    position: absolute;
+    right: clamp(12px, 2.4vw, 32px);
+    bottom: clamp(16px, 2.4vw, 32px);
+    display: grid;
+    gap: 10px;
+    width: min(240px, 60%);
+    padding: 14px 16px;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 18px;
+    background: rgb(10 17 12 / 0.72);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  }
+  .accra-grade {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    height: 26px;
+  }
+  .accra-grade > span {
+    border-radius: 6px;
+  }
+  .accra-grade > span:nth-child(1) {
+    background: #2b1d14;
+  }
+  .accra-grade > span:nth-child(2) {
+    background: #7a3f1e;
+  }
+  .accra-grade > span:nth-child(3) {
+    background: #c98a3d;
+  }
+  .accra-grade > span:nth-child(4) {
+    background: #2f5e6b;
+  }
+  .accra-grade > span:nth-child(5) {
+    background: var(--color-lime);
+  }
+  @keyframes accra-pulse {
+    70% {
+      box-shadow: 0 0 0 10px rgb(197 244 94 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(197 244 94 / 0);
+    }
+  }
+  @keyframes accra-float {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .accra-live-dot,
+    .accra-stage .about-sheet {
+      animation: none;
+    }
+  }
+}
+
+/* About, the facts: a dark panel with a turning globe and signals out of Accra. */
+@layer components {
+  .signal {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: clamp(32px, 4vw, 56px);
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 80px);
+    border-radius: var(--radius-sheet);
+    background:
+      radial-gradient(80% 70% at 85% 30%, rgb(28 51 33 / 0.9), transparent 70%),
+      var(--color-ink);
+    color: #fff;
+  }
+  .signal-globe {
+    position: absolute;
+    z-index: -1;
+    top: -6%;
+    right: -18%;
+    width: min(900px, 110vw);
+    aspect-ratio: 1;
+    opacity: 0.55;
+  }
+  .signal-copy {
+    display: grid;
+    gap: clamp(14px, 1.6vw, 22px);
+    padding-bottom: clamp(40px, 10vw, 140px);
+  }
+  .signal-copy .signal-eyebrow {
+    color: var(--color-lime);
+  }
+  .signal-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: var(--radius-card);
+    background: rgb(10 17 12 / 0.72);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 40px 80px -40px rgb(197 244 94 / 0.25);
+  }
+  .signal-fact {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: clamp(20px, 2.6vw, 36px);
+    text-align: center;
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  .signal-fact:nth-child(odd) {
+    border-right: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .signal-fact:nth-child(-n + 2) {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .signal-fact dd {
+    font: 500 clamp(40px, 5vw, 76px) / 1 var(--font-sans);
+    letter-spacing: -0.05em;
+    color: var(--color-lime);
+  }
+  .signal-fact dt {
+    max-width: 22ch;
+    justify-self: center;
+    font-size: 15px;
+  }
+  @media (min-width: 1024px) {
+    .signal-globe {
+      top: -18%;
+      right: -8%;
+      width: 62%;
+      opacity: 1;
+    }
+    .signal-facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .signal-fact:nth-child(-n + 2) {
+      border-bottom: 0;
+    }
+    .signal-fact:not(:last-child) {
+      border-right: 1px solid rgb(255 255 255 / 0.08);
+    }
+  }
+}

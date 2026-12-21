@@ -6,6 +6,7 @@ import { SmartLink } from "~/components/layout/SmartLink";
 import { Blocks } from "~/components/page/Blocks";
 import { ClosingCta } from "~/components/page/ClosingCta";
 import { PageHero } from "~/components/page/PageHero";
+import { SignalGlobe } from "~/components/page/SignalGlobe";
 import { Split } from "~/components/page/Split";
 import { apiGet } from "~/lib/api/client.server";
 import { clientsPageSchema, cmsPageSchema } from "~/lib/api/schemas";
@@ -46,6 +47,7 @@ const CREW = [
   { role: "Photographer", name: "Stills on set", status: "Booked" },
   { role: "Editor and colourist", name: "Accra suite", status: "Next week" },
 ];
+const BOOKED = CREW.filter((c) => c.status === "Booked").length;
 
 const STEPS = [
   "Your message",
@@ -130,33 +132,91 @@ export default function About({ loaderData }: Route.ComponentProps) {
         ]}
         tone="ink"
         visual={
-          <div className="about-sheet" aria-hidden="true">
-            <p className="flex items-center justify-between font-mono text-[12px] text-fg-2">
-              <span>Call sheet</span>
-              <span>Day 1 of 2</span>
-            </p>
-            <ul className="grid">
-              {CREW.map((c) => (
-                <li
-                  key={c.role}
-                  className="flex items-center justify-between gap-4 border-t border-line py-2.5"
-                >
-                  <span className="grid">
-                    <span className="text-[14px] font-medium">{c.role}</span>
-                    <span className="text-[12.5px] text-fg-2">{c.name}</span>
+          <div className="accra-stage" aria-hidden="true">
+            <img
+              src="/demo/crew-1200.webp"
+              srcSet="/demo/crew-800.webp 800w, /demo/crew-1200.webp 1200w, /demo/crew-1600.webp 1600w"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              alt=""
+              loading="lazy"
+              className="accra-photo"
+            />
+            <span className="accra-live">
+              <span className="accra-live-dot" />
+              On set · Accra
+            </span>
+            <div className="about-sheet">
+              <p className="flex items-center justify-between font-mono text-[12px] text-fg-2">
+                <span>Call sheet</span>
+                <span>Day 1 of 2</span>
+              </p>
+              <div className="grid gap-1.5">
+                <p className="flex items-center justify-between text-[12.5px]">
+                  <span className="font-medium">Crew confirmed</span>
+                  <span className="font-mono text-fg-2">
+                    {BOOKED} of {CREW.length}
                   </span>
-                  <span
-                    className={
-                      c.status === "Booked"
-                        ? "about-pill"
-                        : "about-pill about-pill-soft"
-                    }
+                </p>
+                <span className="accra-meter">
+                  <span style={{ width: `${(BOOKED / CREW.length) * 100}%` }} />
+                </span>
+              </div>
+              <ul className="grid">
+                {CREW.map((c) => (
+                  <li
+                    key={c.role}
+                    className="flex items-center justify-between gap-3 border-t border-line py-2.5"
                   >
-                    {c.status}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span className="flex items-center gap-3">
+                      <span
+                        className="accra-avatar"
+                        data-soft={c.status === "Booked" ? undefined : ""}
+                      >
+                        {c.role
+                          .split(/\s+/)
+                          .filter((w) => w.length > 2)
+                          .slice(0, 2)
+                          .map((w) => w[0].toUpperCase())
+                          .join("")}
+                      </span>
+                      <span className="grid">
+                        <span className="text-[14px] font-medium">
+                          {c.role}
+                        </span>
+                        <span className="text-[12.5px] text-fg-2">
+                          {c.name}
+                        </span>
+                      </span>
+                    </span>
+                    <span
+                      className={
+                        c.status === "Booked"
+                          ? "about-pill"
+                          : "about-pill about-pill-soft"
+                      }
+                    >
+                      {c.status}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="accra-suite">
+              <p className="flex items-center justify-between font-mono text-[11px] text-d-fg-2">
+                <span>Edit suite</span>
+                <span className="text-lime">01:24:16:08</span>
+              </p>
+              <span className="accra-grade">
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </span>
+              <p className="text-[13px] font-medium">
+                Same look, set to delivery
+              </p>
+            </div>
           </div>
         }
       />
@@ -192,22 +252,27 @@ export default function About({ loaderData }: Route.ComponentProps) {
       />
 
       <section className="w mt-(--gap)" aria-labelledby="facts-heading">
-        <h2 id="facts-heading" className="sr-only">
-          How we work, in numbers
-        </h2>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-          {FACTS.map((f) => (
-            <div
-              key={f.label}
-              className="grid content-start gap-3 border-t border-line pt-6"
-            >
-              <dt className="order-2 text-fg-2">{f.label}</dt>
-              <dd className="order-1 text-[clamp(44px,5vw,72px)] font-medium leading-none tracking-[-0.05em]">
-                {f.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="signal">
+          <SignalGlobe className="signal-globe" />
+          <div className="signal-copy">
+            <p className="eb signal-eyebrow">Built for reach</p>
+            <h2 id="facts-heading" className="h2 max-w-[14ch] text-white">
+              From Accra, to every screen.
+            </h2>
+            <p className="sub max-w-[40ch] text-d-fg-2">
+              Shot here, streamed and delivered to audiences across Ghana, West
+              Africa and the diaspora, on terms you can hold us to.
+            </p>
+          </div>
+          <dl className="signal-facts">
+            {FACTS.map((f) => (
+              <div key={f.label} className="signal-fact">
+                <dt className="order-2 text-d-fg-2">{f.label}</dt>
+                <dd className="order-1">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       {clients.length ? (
