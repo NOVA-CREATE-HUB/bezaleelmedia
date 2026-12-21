@@ -90,6 +90,52 @@ class SiteSettings(TimeStamped):
 
     site_name = models.CharField(max_length=120, default="Bezaleel Media Production")
     tagline = models.CharField(max_length=200, blank=True)
+    logo = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    logo_dark = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    favicon = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    contact_email = models.EmailField(blank=True)
+    contact_phone = models.CharField(max_length=30, blank=True)
+    whatsapp_number = models.CharField(max_length=30, blank=True)
+    address = models.CharField(max_length=300, blank=True)
+    map_url = models.URLField(max_length=500, blank=True)
+    instagram_url = models.URLField(blank=True)
+    youtube_url = models.URLField(blank=True)
+    facebook_url = models.URLField(blank=True)
+    x_url = models.URLField(blank=True)
+    tiktok_url = models.URLField(blank=True)
+    linkedin_url = models.URLField(blank=True)
+    vimeo_url = models.URLField(blank=True)
+    default_seo_title = models.CharField(max_length=70, blank=True)
+    default_seo_description = models.CharField(max_length=160, blank=True)
+    default_share_image = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    booking_intro = models.TextField(blank=True)
+    enquiry_notification_emails = models.CharField(
+        max_length=500, blank=True, help_text="Comma-separated staff addresses"
+    )
 
     class Meta:
         verbose_name = "site settings"
@@ -112,6 +158,11 @@ class SiteSettings(TimeStamped):
 
     def save(self, *args, **kwargs):
         self.pk = 1
+        if self._state.adding:
+            existing = type(self).objects.filter(pk=1).values_list("created_at", flat=True).first()
+            if existing is not None:  # a second instance overwrites the one row
+                self._state.adding = False
+                self.created_at = existing
         super().save(*args, **kwargs)
 
     @classmethod
@@ -155,3 +206,90 @@ class ActivityLog(models.Model):
 
     def __str__(self):
         return f"{self.actor} {self.action} {self.object_label}".strip()
+
+
+class Menu(models.Model):
+    class Location(models.TextChoices):
+        MAIN = "main", "Main menu"
+        FOOTER = "footer", "Footer menu"
+
+    location = models.CharField(max_length=20, choices=Location.choices, unique=True)
+    name = models.CharField(max_length=80)
+
+    def __str__(self):
+        return self.name
+
+
+class MenuItem(models.Model):
+    """A link in a menu: to a CMS page or a URL. One level of nesting."""
+
+    menu = models.ForeignKey(Menu, on_delete=models.CASCADE, related_name="items")
+    parent = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.CASCADE, related_name="children"
+    )
+    label = models.CharField(max_length=60)
+    page = models.ForeignKey(
+        "pages.Page", null=True, blank=True, on_delete=models.CASCADE, related_name="menu_items"
+    )
+    url = models.CharField(max_length=500, blank=True)
+    open_in_new_tab = models.BooleanField(default=False)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.label
+
+
+class HomePage(TimeStamped, SEOFields):
+    """The homepage's editable text and hero (a single row). Featured items are flags on content."""
+
+    hero_heading = models.CharField(max_length=160, default="Stories told with light and motion")
+    hero_subheading = models.CharField(max_length=300, blank=True)
+    hero_video = models.ForeignKey(
+        "media_library.Video", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    hero_poster = models.ForeignKey(
+        "media_library.MediaAsset",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+    )
+    hero_cta_label = models.CharField(max_length=40, blank=True)
+    hero_cta_url = models.CharField(max_length=300, blank=True)
+    hero_secondary_cta_label = models.CharField(max_length=40, blank=True)
+    hero_secondary_cta_url = models.CharField(max_length=300, blank=True)
+    services_heading = models.CharField(max_length=120, blank=True)
+    services_intro = models.TextField(max_length=500, blank=True)
+    work_heading = models.CharField(max_length=120, blank=True)
+    work_intro = models.TextField(max_length=500, blank=True)
+    clients_heading = models.CharField(max_length=120, blank=True)
+    testimonials_heading = models.CharField(max_length=120, blank=True)
+    journal_heading = models.CharField(max_length=120, blank=True)
+    booking_cta_heading = models.CharField(max_length=120, blank=True)
+    booking_cta_text = models.TextField(max_length=500, blank=True)
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+
+    class Meta:
+        verbose_name = "homepage"
+
+    def __str__(self):
+        return "Homepage"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        if self._state.adding:
+            existing = type(self).objects.filter(pk=1).values_list("created_at", flat=True).first()
+            if existing is not None:  # a second instance overwrites the one row
+                self._state.adding = False
+                self.created_at = existing
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
