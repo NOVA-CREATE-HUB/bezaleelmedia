@@ -130,7 +130,7 @@ Every visit, click and engagement becomes information the team can act on. It's 
 | Insight cards | Plain-English findings with a suggested action, such as *"58% of booking forms are abandoned at the budget field"* or *"Visitors from WhatsApp book 3× more often than visitors from Instagram"* |
 | Per-item stats | Each project, service and post shows its own performance in the editor |
 
-Date ranges, period comparison, filters (source, device, country, content), CSV export, and an optional weekly email digest.
+Date ranges, period comparison, filters (source, device, country, content) and CSV export.
 
 **What's measured:** page views, engaged time, scroll depth; card **impressions** (actually seen on screen) and clicks; button, menu, filter, share, download and outbound clicks; video plays and completion; gallery views; every step of the booking form (which field, never what was typed); customer portal actions. Each enquiry records the source, landing page and content that led to it.
 
@@ -277,7 +277,8 @@ Each half has a `.env.example` listing every variable with a safe dummy value. C
 | `FRONTEND_URL` | Public URL of the frontend (preview links, bucket CORS) |
 | `FRONTEND_SHARED_SECRET` | Shared with the frontend server; authenticates the forwarded visitor IP |
 | `USE_S3` and `AWS_*` | Media bucket settings (`USE_S3=False` stores media on local disk) |
-| `EMAIL_BACKEND`, `DEFAULT_FROM_EMAIL` | Email for enquiry notifications |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` | SMTP for enquiry, booking and account emails. Leave `EMAIL_HOST` empty locally to print emails to the console |
+| `DEFAULT_FROM_EMAIL`, `ENQUIRY_NOTIFY_EMAILS` | Sender address, and who is told about new enquiries |
 | `E2E_PASSWORD` | Password for test-mode logins only |
 
 ### Frontend (`web/.env`)
@@ -347,7 +348,6 @@ Conventions: JSON with snake_case fields, slugs in public URLs, ISO 8601 dates (
 | Export enquiries | | ✓ | ✓ |
 | View analytics and insight cards | ✓ | ✓ | ✓ |
 | Export analytics | | ✓ | ✓ |
-| Receive the weekly analytics digest | | | ✓ |
 | Delete content and media | | ✓ | ✓ |
 | Site settings and budget bands | | | ✓ |
 | Manage users and view the activity log | | | ✓ |
@@ -369,7 +369,15 @@ The server enforces every rule. The dashboard only hides buttons the current rol
 - Rich text sanitised before saving; uploads checked by type and size, then re-checked after upload, with server-generated file names
 - Spreadsheet exports protected against formula injection
 - Secrets only in environment variables; `.env` and local deployment notes are git-ignored
-- Production: HTTPS redirect, secure cookies, HSTS, clickjacking protection; the fallback Django admin is limited to superusers at a non-default URL
+- Production: HTTPS redirect, secure cookies, HSTS, `nosniff`, clickjacking protection; the fallback Django admin is limited to superusers at a non-default URL
+
+**Last checked (M9):**
+
+| Check | Result |
+|---|---|
+| `python manage.py check --deploy` with production settings | Two accepted warnings: W005 and W021. HSTS covers the API host only, and preload is off until the final domain is settled. Raise `SECURE_HSTS_SECONDS` and turn on subdomains and preload once it is |
+| `pip-audit` on the installed backend packages | No known vulnerabilities |
+| OpenAPI schema (`spectacular --validate --fail-on-warn`) | Clean |
 
 ---
 
@@ -389,11 +397,12 @@ The server enforces every rule. The dashboard only hides buttons the current rol
 | Part | Target |
 |---|---|
 | Frontend | Vercel |
-| Backend | Render or Railway (to be confirmed) |
-| Database | Managed PostgreSQL |
-| Media | S3-compatible bucket, e.g. Cloudflare R2 (to be confirmed) |
+| Backend | Render, from the blueprint in [`render.yaml`](render.yaml) |
+| Database | Render PostgreSQL |
+| Media | Cloudflare R2 (S3-compatible) |
+| Daily job | `rollup_analytics` and `purge_analytics` as a Render cron job |
 
-Backend build steps: install requirements, `collectstatic`, `migrate`, `createcachetable`, then start with `gunicorn core.wsgi`. The full checklist is in [`.claude/skills/bezaleel-api/references/security-deploy.md`](.claude/skills/bezaleel-api/references/security-deploy.md).
+The build script installs the requirements, then runs `collectstatic`, `migrate`, `createcachetable` and `setup_roles`; Render then starts `gunicorn core.wsgi`. Step-by-step instructions, including the bucket, email and first seed, are in [`Bezaleel-Media-Backend/docs/DEPLOY.md`](Bezaleel-Media-Backend/docs/DEPLOY.md).
 
 Deployed URLs, the CMS URL and judge access will be listed here before submission.
 
@@ -401,8 +410,19 @@ Deployed URLs, the CMS URL and judge access will be listed here before submissio
 
 ## Demo data and third-party assets
 
-- Demonstration content is flagged `is_demo` in the database and labelled on the site. Demo testimonials use fictional names.
-- Only licensed or approved media, fonts and assets are used. A full declaration of third-party assets, libraries, services and AI tools will be included before submission.
+- `python manage.py seed_demo` loads demonstration content: eight services, portfolio projects, clients, testimonials, journal posts, pages, menus and budget bands. `--with-analytics` adds generated traffic for the analytics screens. Running it again changes nothing, and it never overwrites edits made in the dashboard.
+- Every demo row is flagged `is_demo`, and demo clients and people are fictional and end in "(demo)". `seed_demo --flush-demo` removes them once real content is in.
+- The seed ships no images or video. Licensed media is supplied by the frontend team and credited in [`web/public/demo/CREDITS.txt`](web/public/demo/CREDITS.txt).
+- The full declaration of third-party assets, libraries, services and AI tools is in [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md).
+
+---
+
+## Known limitations
+
+- The weekly analytics email digest from the feature list isn't built. The same figures are on the analytics screens and in the export.
+- The backend serves no images until licensed media is uploaded through the dashboard.
+- HSTS is set for the API host only, until the final domain is settled (see Security).
+- Real-time analytics refresh when the page asks for them (polling), not as a live stream.
 
 ---
 
@@ -420,6 +440,12 @@ Deployed URLs, the CMS URL and judge access will be listed here before submissio
 | Document | What's in it |
 |---|---|
 | [`Bezaleel-Media-Backend/README.md`](Bezaleel-Media-Backend/README.md) | Backend setup, layout, quality gate |
+| [`Bezaleel-Media-Backend/docs/API.md`](Bezaleel-Media-Backend/docs/API.md) | API guide: headers, errors, rate limits, workflow, preview, uploads, customer portal, analytics events |
+| [`Bezaleel-Media-Backend/docs/CMS_GUIDE.md`](Bezaleel-Media-Backend/docs/CMS_GUIDE.md) | Dashboard guide for the studio team, no technical knowledge needed |
+| [`Bezaleel-Media-Backend/docs/DEPLOY.md`](Bezaleel-Media-Backend/docs/DEPLOY.md) | Deploying the API on Render with R2 and SMTP |
+| [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md) | Third-party assets, libraries, services, AI tools and demo data |
+| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | The 7-minute judging walk-through |
+| [`DEMO_LOCAL_ACCOUNTS.md`](DEMO_LOCAL_ACCOUNTS.md) | Local test logins for every role |
 | [`web/README.md`](web/README.md) | Frontend setup, scripts, code layout rules, testing |
 | [`plan/BACKEND_BUILD_PLAN.md`](plan/BACKEND_BUILD_PLAN.md) | Backend milestones, handoffs, cut list, open questions |
 | [`plan/FRONTEND_ALIGNMENT.md`](plan/FRONTEND_ALIGNMENT.md) | Frontend plan and what it needs from the backend |
