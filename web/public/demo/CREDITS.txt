@@ -37,3 +37,7 @@ broadcast-*.webp
 conference-*.webp
   A speaker addressing a conference from a wooden podium with a microphone at Afrocuration Ghana 2026 in Accra
   MohammedT10, CC BY-SA 4.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Afrocuration_Ghana_2026_02.jpg
+
+market-*.webp
+  Traders and shoppers on the busy street outside Makola Market in Accra, with goods piled on the pavement
+  Benggriff, CC BY-SA 3.0, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Street_Outside_Makola_Market,_Accra,_Ghana.JPG

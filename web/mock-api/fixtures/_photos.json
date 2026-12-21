@@ -56,5 +56,160 @@
     "placeholder": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoYABgAPu1qr1CppaQiqAqpMB2JZQDDrARn47UgYeUSvPQ9spcI8AAAQEQjUvxe4CfFA4fFpUGq4dY3s5wjPGlwVw9FIYzG00ramNDtj7Mrm1VAAAA=",
     "caption": null,
     "credit": "Demo photo supplied by the team; source to confirm"
+  },
+  "wedding": {
+    "id": 201,
+    "alt": "A Ghanaian bride in a red, yellow and blue kente cloth, holding a bridal fan",
+    "width": 1600,
+    "height": 2278,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.3
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/wedding-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/wedding-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/wedding-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/wedding-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBgCdASoYACIAPu1eqU2ppSQiMBqqqTAdiWQAnTMYAVWVmDU/KCp78PeyiJWVfV4gktx0x4ZWXTQxKQAAyrTCrz60Hk9+2P2WIC90/rNFm2ksVPQFHbWfuILy/Kcx/s5+BCe9cCPjCzrsNknmgICLOJk8fXngJQMHAsvf4POjda7DC/dx6pYJNbvllj2pxiwqlc7MVNtt9MgQ9gX4AAAA",
+    "caption": null,
+    "credit": "Kofiarkohbaidoo, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "concert": {
+    "id": 202,
+    "alt": "Musicians performing under blue and purple stage lights at a concert at Alliance Française, Accra, with the crowd filming on phones",
+    "width": 1600,
+    "height": 2133,
+    "focal_point": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/concert-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/concert-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/concert-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/concert-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoYACAAPu1osFAppaSiqAqpMB2JZgDImBEWDVsfSLa3C4GJ9vUtVB/iRnRAAP51pcHukl//m4F50gpr3t6MHJHSH3/+4P6YdS1P/W0jWKOUzZPpoExnbis76pubaym0miqE69ez1FO2pcpI8C1Reix8FJGq9RsS7T/syI9A+mgAAA==",
+    "caption": null,
+    "credit": "Akilnathan Logeswaran, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "crew": {
+    "id": 203,
+    "alt": "A film crew on an indoor set, with a camera operator behind a camera on a tripod and a boom microphone overhead",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.35,
+      "y": 0.45
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/crew-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/crew-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/crew-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/crew-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABwBACdASoYABAAPu1kqk2ppaQiMAgBMB2JZACdMoR3AB/0TkmxGjnYvZSYAAD+7CTSIXV1tLDTwGDKkKwkFpsp8SBiaQdMSZOpqbVorKdSpcWr9+e/tsbeJd4x8X0Z/CnongAA",
+    "caption": null,
+    "credit": "FridayFilmboy, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "broadcast": {
+    "id": 204,
+    "alt": "Musicians performing a live studio session at Citi TV in Accra, with keyboard, drums and a singer on a stool",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.6,
+      "y": 0.5
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/broadcast-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/broadcast-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/broadcast-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/broadcast-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JYwAATuwNlt3Y9fo2AAD+6xEkIZ3jznFZoVnr19nH8cdGdD3NOs8df55hjKSpnDetTRTbgaLt63HLbo2iRbX2DxNkU/AA",
+    "caption": null,
+    "credit": "Uprising Man, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "conference": {
+    "id": 205,
+    "alt": "A speaker addressing a conference from a wooden podium with a microphone at Afrocuration Ghana 2026 in Accra",
+    "width": 1600,
+    "height": 1067,
+    "focal_point": {
+      "x": 0.6,
+      "y": 0.4
+    },
+    "renditions": [
+      {
+        "width": 480,
+        "url": "/demo/conference-480.webp"
+      },
+      {
+        "width": 800,
+        "url": "/demo/conference-800.webp"
+      },
+      {
+        "width": 1200,
+        "url": "/demo/conference-1200.webp"
+      },
+      {
+        "width": 1600,
+        "url": "/demo/conference-1600.webp"
+      }
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JQBadBDvalXR7bk87IAD+0xO3dwZRJ7M0UHOEcMWySKmCP9lPlmzfEzIxRwy3qDv/1zd59ud3fNUulAAAAA==",
+    "caption": null,
+    "credit": "MohammedT10, CC BY-SA 4.0, Wikimedia Commons"
   }
 }
