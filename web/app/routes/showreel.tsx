@@ -2,13 +2,14 @@ import { Link } from "react-router";
 
 import type { Route } from "./+types/showreel";
 import { SmartLink } from "~/components/layout/SmartLink";
+import { ResponsiveImage } from "~/components/media/ResponsiveImage";
 import { VideoPlayer, formatDuration } from "~/components/media/VideoPlayer";
 import { ClosingCta } from "~/components/page/ClosingCta";
 import { PageHero } from "~/components/page/PageHero";
 import { SectionHead } from "~/components/page/SectionHead";
 import { Split } from "~/components/page/Split";
 import { apiGet } from "~/lib/api/client.server";
-import { showreelSchema } from "~/lib/api/schemas";
+import { servicesSchema, showreelSchema } from "~/lib/api/schemas";
 import { BOOKING_CTA } from "~/lib/nav";
 import { siteFromMatches } from "~/lib/root-data";
 import { buildMeta } from "~/lib/seo";
@@ -16,18 +17,27 @@ import { buildMeta } from "~/lib/seo";
 export const handle = { navTone: "dark" };
 
 export async function loader() {
-  return { reels: await apiGet("/showreel/", showreelSchema) };
+  const [reels, services] = await Promise.all([
+    apiGet("/showreel/", showreelSchema),
+    // Only for the cover photos on the "Go deeper" cards; the page works without them.
+    apiGet("/services/", servicesSchema).catch(() => []),
+  ]);
+  return { reels, services };
 }
 
 export function meta({ matches }: Route.MetaArgs) {
   return buildMeta({ site: siteFromMatches(matches), fallbackTitle: "Showreel" });
 }
 
-/** Ways into the portfolio from the reel, filtered to the kind of work. */
+/**
+ * Ways into the portfolio from the reel, filtered to the kind of work. Each
+ * card shows the cover photo of its matching service, so changing that
+ * service's cover in the dashboard changes the card too.
+ */
 const PATHS = [
-  { title: "Films", text: "Commercials, brand stories and documentaries.", href: "/portfolio?medium=video" },
-  { title: "Photography", text: "Portraits, ceremonies and campaigns.", href: "/portfolio?medium=photo" },
-  { title: "Live broadcasts", text: "Concerts, conferences and services, streamed.", href: "/portfolio?service=live-streaming" },
+  { title: "Films", text: "Commercials, brand stories and documentaries.", href: "/portfolio?medium=video", service: "videography" },
+  { title: "Photography", text: "Portraits, ceremonies and campaigns.", href: "/portfolio?medium=photo", service: "photography" },
+  { title: "Live broadcasts", text: "Concerts, conferences and services, streamed.", href: "/portfolio?service=live-streaming", service: "live-streaming" },
 ];
 
 function minutes(seconds: number | null | undefined) {
@@ -95,19 +105,44 @@ export default function Showreel({ loaderData }: Route.ComponentProps) {
       <section className="w mt-(--gap)" aria-labelledby="paths-heading">
         <SectionHead eyebrow="Go deeper" title="Every clip has a whole story." id="paths-heading" />
         <ul className="grid gap-3 md:grid-cols-3">
-          {PATHS.map((path) => (
-            <li key={path.href}>
-              <Link to={path.href} className="card group flex h-full min-h-[150px] md:min-h-[220px] flex-col justify-between gap-10 p-[clamp(20px,2.4vw,32px)]">
-                <span className="flex items-start justify-between gap-4">
-                  <span className="h3">{path.title}</span>
-                  <span className="go" aria-hidden="true">
-                    →
-                  </span>
-                </span>
-                <span className="text-fg-2">{path.text}</span>
-              </Link>
-            </li>
-          ))}
+          {PATHS.map((path) => {
+            const cover = loaderData.services.find((s) => s.slug === path.service)?.cover;
+            return (
+              <li key={path.href}>
+                <Link
+                  to={path.href}
+                  className={`card group flex h-full flex-col justify-between gap-10 p-[clamp(20px,2.4vw,32px)] ${
+                    cover ? "photo-card min-h-[clamp(280px,32vw,420px)] text-white" : "min-h-[150px] md:min-h-[220px]"
+                  }`}
+                >
+                  {cover ? (
+                    <ResponsiveImage image={cover} sizes="(min-width: 768px) 32vw, 92vw" className="photo-card-img" />
+                  ) : null}
+                  {cover ? (
+                    <>
+                      <span className="go relative z-10 self-end text-fg" aria-hidden="true">
+                        →
+                      </span>
+                      <span className="relative z-10 grid gap-3">
+                        <span className="h3">{path.title}</span>
+                        <span className="text-white/80">{path.text}</span>
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="flex items-start justify-between gap-4">
+                        <span className="h3">{path.title}</span>
+                        <span className="go" aria-hidden="true">
+                          →
+                        </span>
+                      </span>
+                      <span className="text-fg-2">{path.text}</span>
+                    </>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
