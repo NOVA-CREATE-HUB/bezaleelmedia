@@ -19,29 +19,63 @@
     font-weight: 500;
   }
 
-  /* Filters: search wide, the rest beside it from tablet up. */
+  /* Filters: one quiet row on a laptop (search, type chips, collection, alt-text, Show), stacked on a phone. */
   .media-filters {
-    display: grid;
-    gap: 14px;
-  }
-  .media-filters-check {
-    align-self: end;
-    min-height: 52px;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 10px 12px;
   }
-  @media (min-width: 48rem) {
-    .media-filters {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: end;
-    }
+  .media-filter-search {
+    flex: 1 1 260px;
+    min-width: 0;
   }
-  @media (min-width: 80rem) {
-    .media-filters {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
-    }
-    .media-video-filters {
-      grid-template-columns: minmax(0, 2fr) auto auto;
-    }
+  .media-filter-collection {
+    flex: 0 1 200px;
+    min-width: 160px;
+  }
+  .media-filters .input {
+    height: 44px;
+  }
+  .media-filters .media-filters-check {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .media-filters .media-filters-check input {
+    margin-top: 0;
+  }
+  .media-filter-btn {
+    height: 44px;
+  }
+  /* Type chips: a radio group drawn as pills (deep green when chosen). */
+  .media-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .media-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: 500 14px/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .media-chip.pick:hover,
+  .media-chip.pick:has(input:checked) {
+    box-shadow: none;
+  }
+  .media-chip:not(:has(input:checked)):not(:hover) {
+    color: var(--color-fg);
+  }
+  .media-chip:has(input:focus-visible) {
+    outline-offset: 2px;
   }
 
   /* Checkbox rows with a label beside the box. */
@@ -68,8 +102,9 @@
     padding: 8px 16px;
     border: 0;
     border-radius: 999px;
-    background: var(--color-fg);
-    color: var(--color-sheet);
+    background: var(--color-floor);
+    color: var(--color-fg);
+    box-shadow: inset 0 0 0 1px var(--color-line-2);
     font: inherit;
     font-weight: 500;
     cursor: pointer;
@@ -97,13 +132,16 @@
   .media-upload > summary {
     list-style: none;
   }
+  .media-upload:not([open]) {
+    padding-block: 14px;
+  }
   .media-upload > summary::-webkit-details-marker {
     display: none;
   }
   .media-upload-summary {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 6px 16px;
     min-height: 44px;
@@ -134,29 +172,42 @@
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
   }
-  .media-card {
+  /* A library tile: the picture, then its title and size. Deep green when hovered or focused. */
+  .media-tile {
     display: grid;
+    align-content: start;
     gap: 10px;
     height: 100%;
-    padding: 8px 8px 12px;
-    border-radius: 20px;
-    box-shadow: inset 0 0 0 1px var(--color-line);
-    transition:
-      box-shadow 0.15s,
-      transform 0.15s;
+    padding: 6px 6px 12px;
   }
-  .media-card:hover {
-    box-shadow: inset 0 0 0 1px var(--color-line-2);
+  /* Dark title on white (the shared .pick greys it); white once picked. */
+  .pick.media-tile:not(:hover):not(:focus-visible) {
+    color: var(--color-fg);
   }
-  .media-card:focus-visible {
+  .media-tile:focus-visible {
+    background: var(--color-forest);
+    color: #fff;
     outline: 2px solid var(--color-fg);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
-  .media-card-body {
+  .media-tile-body {
     display: grid;
     gap: 2px;
     min-width: 0;
-    padding: 0 6px;
+    padding: 0 8px;
+  }
+  .media-tile-title {
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .media-tile-meta {
+    font-size: 13px;
+    color: var(--color-fg-2);
+  }
+  .media-tile:hover .media-tile-meta,
+  .media-tile:focus-visible .media-tile-meta {
+    color: var(--color-d-fg);
   }
   .media-thumb {
     display: block;
@@ -169,8 +220,20 @@
   }
   .media-thumb-file {
     display: grid;
-    place-items: center;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
     color: var(--color-fg-2);
+    background: var(--color-floor);
+  }
+  .media-thumb-file-label {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .media-tile:hover .media-thumb-file,
+  .media-tile:focus-visible .media-thumb-file {
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
   }
 
   /* One file: the picture and its details side by side on a laptop. */
@@ -264,6 +327,9 @@
     flex-wrap: wrap;
     gap: 10px 16px;
   }
+  .media-collection-row {
+    align-items: center;
+  }
   .media-collection-rename,
   .media-collection-add {
     display: flex;
@@ -277,18 +343,6 @@
   .media-collection-add .field {
     flex: 1 1 12rem;
     min-width: 0;
-  }
-
-  /* Deleting: quiet outline in lists, solid red where it is the point of the panel. */
-  .media-btn-quiet-danger {
-    color: #9b1c12;
-  }
-  .media-btn-delete {
-    background: #b42318;
-    color: #fff;
-  }
-  .media-btn-delete:hover {
-    background: #912018;
   }
 
   /* Showreel order. */

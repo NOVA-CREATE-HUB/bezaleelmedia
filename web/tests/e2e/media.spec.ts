@@ -126,7 +126,7 @@ test("the library filters by type, collection and search", async ({ page }) => {
 
   await filters.getByRole("link", { name: "Clear" }).click();
   await expect(page).toHaveURL(/\/dashboard\/media$/);
-  await filters.getByLabel("Type").selectOption("document");
+  await filters.getByText("Documents", { exact: true }).click();
   await filters.getByRole("button", { name: "Show" }).click();
   await expect(page.getByRole("heading", { name: "1 file" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Production brief template/ })).toBeVisible();

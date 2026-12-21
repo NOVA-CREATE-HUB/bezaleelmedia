@@ -226,26 +226,20 @@ function SiteCard({ site }: { site: SiteDetails }) {
   );
 }
 
-function RoleCard({ role }: { role: StaffRole }) {
+/** What this role can do: a small note that opens on demand, so it never crowds the overview. */
+function RoleNote({ role }: { role: StaffRole }) {
   return (
-    <section className="panel grid content-start gap-4" aria-labelledby="role-card">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="role-card" className="dash-h2">
-          What you can do
-        </h2>
-        <span className="role-chip" data-role={role}>
-          {ROLE_LABELS[role]}
-        </span>
-      </div>
-      <ul className="grid gap-2.5">
+    <details className="site-role-note">
+      <summary>What a {ROLE_LABELS[role]} can do</summary>
+      <ul className="grid gap-2 pt-3">
         {ROLE_CAN[role].map((line) => (
           <li key={line} className="flex gap-3">
-            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-fg" aria-hidden="true" />
+            <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-fg-2" aria-hidden="true" />
             <span>{line}</span>
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }
 
@@ -262,13 +256,15 @@ export function DeskView({
 }) {
   const plan = PLANS[role];
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">{ROLE_LABELS[role]} overview</p>
-        <h1 className="dash-title">
-          {greeting}, {firstName}.
-        </h1>
-        <p className="sub max-w-[52ch] text-fg-2">{plan.intro}</p>
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
+      <header className="dash-head">
+        <div>
+          <p className="site-kicker">{ROLE_LABELS[role]} overview</p>
+          <h1 className="dash-title">
+            {greeting}, {firstName}.
+          </h1>
+          <p className="dash-head-sub">{plan.intro}</p>
+        </div>
       </header>
 
       <StatTiles desk={desk} plan={plan} />
@@ -285,8 +281,9 @@ export function DeskView({
         ))}
         <EnquiriesCard enquiries={desk.enquiries} />
         {desk.site ? <SiteCard site={desk.site} /> : null}
-        <RoleCard role={role} />
       </div>
+
+      <RoleNote role={role} />
     </div>
   );
 }

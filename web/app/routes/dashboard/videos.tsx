@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { data, Form, Link, redirect, useNavigation, useSearchParams } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/videos";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -103,6 +104,7 @@ export function meta() {
 
 export default function VideosPage({ loaderData, actionData }: Route.ComponentProps) {
   const { q, showreelOnly, count, videos, reel, images, files } = loaderData;
+  const liveSearch = useLiveSearch(q);
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const busy = navigation.state === "submitting";
@@ -118,10 +120,16 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
 
   return (
     <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">Library</p>
-        <h1 className="dash-title">Videos</h1>
-        <p className="sub max-w-[56ch] text-fg-2">Films the site can play, from YouTube, Vimeo or an uploaded file, and the order of the showreel.</p>
+      <header className="dash-head">
+        <div>
+          <h1 className="dash-title">Videos</h1>
+          <p className="dash-head-sub">Films the site can play, from YouTube, Vimeo or an uploaded file, and the order of the showreel.</p>
+        </div>
+        <div className="dash-actions">
+          <a href="#add-video" className="btn btn-primary">
+            Add a video
+          </a>
+        </div>
       </header>
 
       {params.get("deleted") ? (
@@ -148,7 +156,7 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
             <input type="hidden" name="intent" value="create" />
             <VideoFields prefix="new" values={EMPTY_VIDEO} images={images} files={files} errors={create?.errors ?? {}} />
             <p>
-              <button type="submit" className="btn btn-lg btn-ink" disabled={busy}>
+              <button type="submit" className="btn btn-lg btn-primary" disabled={busy}>
                 {busy && navigation.formData?.get("intent") === "create" ? "Adding…" : "Add video"}
               </button>
             </p>
@@ -184,7 +192,7 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
                         <input type="hidden" name="direction" value={direction} />
                         <button
                           type="submit"
-                          className="btn btn-ghost media-reel-move"
+                          className="btn btn-secondary media-reel-move"
                           disabled={busy || (direction === "up" ? i === 0 : i === reel.length - 1)}
                         >
                           <span aria-hidden="true">{direction === "up" ? "↑" : "↓"}</span>
@@ -204,44 +212,46 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
         </section>
       </div>
 
-      <Form key={`${q}|${showreelOnly}`} method="get" className="panel media-filters media-video-filters" role="search" aria-label="Filter videos">
-        <div className="field">
-          <label htmlFor="q">Search</label>
-          <input id="q" name="q" type="search" defaultValue={q} placeholder="Video title" className="input" />
+      <Form key={String(showreelOnly)} method="get" className="media-filters" role="search" aria-label="Filter videos">
+        <div className="field media-filter-search">
+          <label htmlFor="q" className="sr-only">
+            Search
+          </label>
+          <input id="q" name="q" type="search" defaultValue={q} {...liveSearch} placeholder="Video title" className="input" />
         </div>
         <label className="media-check media-filters-check">
           <input type="checkbox" name="showreel" value="true" defaultChecked={showreelOnly} />
           <span>Only showreel videos</span>
         </label>
-        <div className="flex items-end gap-2">
-          <button type="submit" className="btn btn-ink h-[52px] px-6">
+        <div className="flex items-center gap-2">
+          <button type="submit" className="btn btn-secondary media-filter-btn">
             Show
           </button>
           {filtered ? (
-            <Link to="/dashboard/videos" className="btn btn-ghost h-[52px] px-5">
+            <Link to="/dashboard/videos" className="btn btn-secondary media-filter-btn">
               Clear
             </Link>
           ) : null}
         </div>
       </Form>
 
-      <section className="panel" aria-labelledby="video-results">
-        <h2 id="video-results" className="dash-h2 pb-4">
+      <section className="grid gap-4" aria-labelledby="video-results">
+        <h2 id="video-results" className="dash-h2">
           {count === 1 ? "1 video" : `${count} videos`}
         </h2>
         {videos.length ? (
           <ul className="media-grid">
             {videos.map((v) => (
               <li key={v.id}>
-                <Link to={`/dashboard/videos/${v.id}`} className="media-card">
+                <Link to={`/dashboard/videos/${v.id}`} className="pick media-tile">
                   <MediaThumb image={v.poster} kind="video" />
-                  <span className="media-card-body">
-                    <span className="block font-medium break-words">{v.title}</span>
-                    <span className="block text-sm text-fg-2">
+                  <span className="media-tile-body">
+                    <span className="media-tile-title">{v.title}</span>
+                    <span className="media-tile-meta">
                       {v.provider}
                       {v.length ? ` · ${v.length}` : ""}
                     </span>
-                    {v.main || v.inReel || v.demo ? (
+                    {v.main || v.inReel ? (
                       <span className="flex flex-wrap gap-1.5 pt-1">
                         {v.main ? (
                           <span className="status-chip" data-status="published">
@@ -252,7 +262,6 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
                             In the showreel
                           </span>
                         ) : null}
-                        {v.demo ? <span className="dash-demo">Demo</span> : null}
                       </span>
                     ) : null}
                   </span>
@@ -261,7 +270,7 @@ export default function VideosPage({ loaderData, actionData }: Route.ComponentPr
             ))}
           </ul>
         ) : (
-          <p className="dash-empty">{filtered ? "No videos match these filters." : "No videos yet. Add your first one above."}</p>
+          <p className="panel dash-empty">{filtered ? "No videos match these filters." : "No videos yet. Add your first one above."}</p>
         )}
       </section>
     </div>

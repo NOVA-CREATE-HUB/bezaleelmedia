@@ -86,7 +86,7 @@ export default function HomeEditor({ loaderData, actionData }: Route.ComponentPr
   const noImages = "Images couldn't load just now, so the current choice is kept.";
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <PageHead
         eyebrow="Site"
         title="Homepage"
@@ -122,7 +122,7 @@ export default function HomeEditor({ loaderData, actionData }: Route.ComponentPr
         ) : null}
       </PageHead>
 
-      <Form method="post" className="grid gap-[clamp(20px,2.4vw,32px)]" key={h.updated_at}>
+      <Form method="post" className="grid gap-[clamp(16px,2vw,24px)]" key={h.updated_at}>
         <input type="hidden" name="intent" value="save" />
         <FormStatus done={Boolean(saveReply?.ok)} errors={saveReply?.errors} stamp={saveReply?.at} doneText="Homepage saved. It's live on the website now." />
 
@@ -225,7 +225,7 @@ export default function HomeEditor({ loaderData, actionData }: Route.ComponentPr
         </div>
 
         <div className="site-savebar">
-          <button type="submit" className="btn btn-lg btn-ink" disabled={busy !== null}>
+          <button type="submit" className="btn btn-ink" disabled={busy !== null}>
             {busy === "save" ? "Saving…" : "Save and put live"}
           </button>
           <span className="text-sm text-fg-2">Visitors see the change as soon as you save.</span>

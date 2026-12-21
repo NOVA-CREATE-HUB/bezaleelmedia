@@ -90,12 +90,12 @@ function ReviewItem({
           {row.thumb ? <img src={row.thumb} alt="" loading="lazy" /> : null}
         </span>
         <div className="min-w-0">
-          <p className="eb">{row.typeLabel}</p>
           <h3 id={headingId} className="font-medium break-words">
             {row.name}
-            {row.fromCustomer ? <span className="dash-demo">From a customer</span> : null}
           </h3>
-          <p className="text-sm break-words text-fg-2">{[row.detail, row.updated].filter(Boolean).join(" · ")}</p>
+          <p className="text-sm break-words text-fg-2">
+            {[row.typeLabel, row.fromCustomer ? "From a customer" : "", row.detail, row.updated].filter(Boolean).join(" · ")}
+          </p>
         </div>
       </div>
 
@@ -123,24 +123,24 @@ function ReviewItem({
               <textarea ref={note} id={`note-${key}`} name="note" rows={3} maxLength={1000} className="input textarea" />
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="submit" name="intent" value="reject" className="btn btn-ink" disabled={busy}>
+              <button type="submit" name="intent" value="reject" className="btn btn-primary" disabled={busy}>
                 {`Send back to draft`}
                 <span className="sr-only">{` (${row.name})`}</span>
               </button>
-              <button type="button" className="btn btn-ghost" onClick={() => setSendingBack(false)}>
+              <button type="button" className="btn btn-secondary" onClick={() => setSendingBack(false)}>
                 Cancel
               </button>
             </div>
           </div>
         ) : (
           <>
-            <Link to={`/dashboard/content/${row.type}/${row.id}`} className="btn btn-ghost">
+            <Link to={`/dashboard/content/${row.type}/${row.id}`} className="btn btn-secondary">
               Open<span className="sr-only"> {row.name}</span>
             </Link>
-            <button type="button" className="btn btn-ghost" onClick={() => setSendingBack(true)} disabled={busy}>
+            <button type="button" className="btn btn-secondary" onClick={() => setSendingBack(true)} disabled={busy}>
               Send back<span className="sr-only"> {row.name}</span>
             </button>
-            <button type="submit" name="intent" value="publish" className="btn btn-lime" disabled={busy}>
+            <button type="submit" name="intent" value="publish" className="btn btn-primary" disabled={busy}>
               Publish<span className="sr-only"> {row.name}</span>
             </button>
           </>
@@ -161,12 +161,11 @@ export default function Review({ loaderData, actionData }: Route.ComponentProps)
 
   return (
     <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">Publishing</p>
-        <h1 className="dash-title">Review queue</h1>
-        <p className="sub max-w-[56ch] text-fg-2">
-          Work Editors have sent for review, oldest first. Publish it, or send it back with a note saying what to change.
-        </p>
+      <header className="dash-head">
+        <div>
+          <h1 className="dash-title">Review queue</h1>
+          <p className="dash-head-sub">Oldest first. Publish it, or send it back with a note.</p>
+        </div>
       </header>
 
       {actionData?.ok ? (

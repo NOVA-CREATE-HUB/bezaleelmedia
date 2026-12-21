@@ -94,7 +94,7 @@ export default function BudgetBandsPage({ loaderData, actionData }: Route.Compon
   const ordered = [...sets].sort((a, b) => Number(b.is_active) - Number(a.is_active));
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <PageHead
         eyebrow="Site"
         title="Budget bands"

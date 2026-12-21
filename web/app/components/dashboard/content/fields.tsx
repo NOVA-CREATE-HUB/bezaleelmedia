@@ -170,7 +170,7 @@ export function ImagePick({
         <button
           type="button"
           id={id}
-          className="btn btn-ghost"
+          className="btn btn-secondary"
           aria-describedby={[hint ? `${id}-hint` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined}
           onClick={() =>
             ctx.openPicker((c) => {
@@ -182,7 +182,7 @@ export function ImagePick({
           {value ? "Change image" : "Choose image"}
         </button>
         {value ? (
-          <button type="button" className="btn btn-ghost" onClick={() => onChange(null)}>
+          <button type="button" className="btn btn-secondary" onClick={() => onChange(null)}>
             Remove<span className="sr-only"> {label.toLowerCase()}</span>
           </button>
         ) : null}
@@ -289,7 +289,7 @@ function Gallery({ field, ctx }: { field: Extract<Field, { kind: "gallery" }>; c
       <p>
         <button
           type="button"
-          className="btn btn-ghost"
+          className="btn btn-secondary"
           onClick={() =>
             ctx.openPicker((c) => {
               ctx.remember(c);
@@ -361,7 +361,7 @@ export function Credits({
         </ul>
       ) : null}
       <p>
-        <button type="button" className="btn btn-ghost" onClick={() => onChange([...rows, { role: "", name: "" }])}>
+        <button type="button" className="btn btn-secondary" onClick={() => onChange([...rows, { role: "", name: "" }])}>
           Add a credit
         </button>
       </p>

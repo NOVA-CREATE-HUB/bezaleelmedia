@@ -1,4 +1,5 @@
 import { data, Form, Link, redirect, useNavigation } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/content-list";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -63,6 +64,7 @@ function link(type: string, status: string, q: string, page = 1): string {
 
 export default function ContentList({ loaderData }: Route.ComponentProps) {
   const { type, filters, counts, count, rows, hasNext, hasPrevious, deleted } = loaderData;
+  const liveSearch = useLiveSearch(filters.q);
   const def = TYPES[type];
   const navigation = useNavigation();
   const loading = navigation.state === "loading" && navigation.location.pathname === `/dashboard/content/${type}`;
@@ -73,15 +75,16 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid justify-items-start gap-3">
-          <p className="eb">Content</p>
+      <header className="dash-head">
+        <div>
           <h1 className="dash-title">{def.plural}</h1>
-          <p className="sub max-w-[56ch] text-fg-2">{def.intro}</p>
+          <p className="dash-head-sub">{def.intro}</p>
         </div>
-        <Link to={`/dashboard/content/${type}/new`} className="btn btn-lg btn-ink">
-          New {noun}
-        </Link>
+        <div className="dash-actions">
+          <Link to={`/dashboard/content/${type}/new`} className="btn btn-primary content-new">
+            New {noun}
+          </Link>
+        </div>
       </header>
 
       {deleted ? (
@@ -98,7 +101,7 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
               const n = counts[status];
               return (
                 <li key={status || "all"}>
-                  <Link to={link(type, status, filters.q)} aria-current={current ? "page" : undefined} className="content-tab">
+                  <Link to={link(type, status, filters.q)} aria-current={current ? "page" : undefined} className="pick content-tab">
                     {label}
                     {typeof n === "number" ? <span className="content-tab-count">{n}</span> : null}
                   </Link>
@@ -109,25 +112,23 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
         </nav>
       ) : null}
 
-      <Form key={filters.q} method="get" className="panel content-search" role="search" aria-label={`Search ${def.plural.toLowerCase()}`}>
+      <Form method="get" className="content-search" role="search" aria-label={`Search ${def.plural.toLowerCase()}`}>
         {filters.status ? <input type="hidden" name="status" value={filters.status} /> : null}
-        <div className="field">
-          <label htmlFor="q">Search</label>
-          <input id="q" name="q" type="search" defaultValue={filters.q} className="input" placeholder={`Search ${def.plural.toLowerCase()}`} />
-        </div>
-        <div className="flex items-end gap-2">
-          <button type="submit" className="btn btn-ink h-[52px] px-6">
-            Search
-          </button>
-          {filters.q ? (
-            <Link to={link(type, filters.status, "")} className="btn btn-ghost h-[52px] px-5">
-              Clear
-            </Link>
-          ) : null}
-        </div>
+        <label htmlFor="q" className="sr-only">
+          Search
+        </label>
+        <input id="q" name="q" type="search" defaultValue={filters.q} {...liveSearch} className="input" placeholder={`Search ${def.plural.toLowerCase()}`} />
+        <button type="submit" className="btn btn-secondary">
+          Search
+        </button>
+        {filters.q ? (
+          <Link to={link(type, filters.status, "")} className="btn btn-secondary">
+            Clear
+          </Link>
+        ) : null}
       </Form>
 
-      <section className="panel" aria-labelledby="results" aria-busy={loading || undefined}>
+      <section className="panel content-results" aria-labelledby="results" aria-busy={loading || undefined}>
         <div className="flex flex-wrap items-baseline justify-between gap-3 pb-2">
           <h2 id="results" className="dash-h2">
             {count === 1 ? `1 ${noun}` : `${count} ${def.plural.toLowerCase()}`}
@@ -151,11 +152,9 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
                   <span className="min-w-0">
                     <span className="block font-medium break-words">
                       {row.name}
-                      {row.demo ? <span className="dash-demo">Demo</span> : null}
-                      {row.fromCustomer ? <span className="dash-demo">From a customer</span> : null}
                     </span>
                     <span className="block text-sm break-words text-fg-2">
-                      {[row.detail, row.updated].filter(Boolean).join(" · ")}
+                      {[row.fromCustomer ? "From a customer" : "", row.detail, row.updated].filter(Boolean).join(" · ")}
                     </span>
                   </span>
                   {row.status ? (
@@ -173,7 +172,7 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
               {filtered ? `No ${def.plural.toLowerCase()} match. Try another search or status.` : def.empty}
             </p>
             {!filtered ? (
-              <Link to={`/dashboard/content/${type}/new`} className="btn btn-ghost">
+              <Link to={`/dashboard/content/${type}/new`} className="btn btn-secondary">
                 Add a {noun}
               </Link>
             ) : null}
@@ -183,14 +182,14 @@ export default function ContentList({ loaderData }: Route.ComponentProps) {
         {hasPrevious || hasNext ? (
           <nav className="flex justify-between gap-3 pt-4" aria-label="Pages">
             {hasPrevious ? (
-              <Link to={link(type, filters.status, filters.q, filters.page - 1)} className="btn btn-ghost">
+              <Link to={link(type, filters.status, filters.q, filters.page - 1)} className="btn btn-secondary">
                 Previous page
               </Link>
             ) : (
               <span />
             )}
             {hasNext ? (
-              <Link to={link(type, filters.status, filters.q, filters.page + 1)} className="btn btn-ghost">
+              <Link to={link(type, filters.status, filters.q, filters.page + 1)} className="btn btn-secondary">
                 Next page
               </Link>
             ) : null}

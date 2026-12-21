@@ -1,4 +1,5 @@
 import { data, Form, Link, useNavigation, useSearchParams } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/media";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -180,6 +181,7 @@ export function meta() {
 
 export default function MediaPage({ loaderData, actionData }: Route.ComponentProps) {
   const { filters, count, pageSize, pages, items, collections, missing, canDelete } = loaderData;
+  const liveSearch = useLiveSearch(filters.q);
   const navigation = useNavigation();
   const [params] = useSearchParams();
   const loading = navigation.state === "loading" && navigation.location?.pathname === "/dashboard/media";
@@ -192,12 +194,18 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
 
   return (
     <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">Library</p>
-        <h1 className="dash-title">Media</h1>
-        <p className="sub max-w-[56ch] text-fg-2">
-          Every photo, document and video file the website uses. Give each image alt text, and a focal point so crops keep the subject in frame.
-        </p>
+      <header className="dash-head">
+        <div>
+          <h1 className="dash-title">Media</h1>
+          <p className="dash-head-sub">
+            Every photo, document and video file the website uses. Give each image alt text, and a focal point so crops keep the subject in frame.
+          </p>
+        </div>
+        <div className="dash-actions">
+          <a href="#upload" className="btn btn-primary">
+            Upload
+          </a>
+        </div>
       </header>
 
       {deleted ? (
@@ -212,7 +220,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
             {missing === 1 ? "1 image has" : `${missing} images have`} no alt text yet. Screen readers can't describe them.
           </span>
           {filters.missingAlt ? null : (
-            <Link to={mediaHref(filters, { missingAlt: true })} className="btn btn-ink">
+            <Link to={mediaHref(filters, { missingAlt: true })} className="btn btn-secondary">
               Show them
             </Link>
           )}
@@ -222,29 +230,31 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
       <UploadPanel collections={collections} open={count === 0 && !filtered} last={uploadResult} />
 
       <Form
-        key={`${filters.q}|${filters.kind}|${filters.collection}|${filters.missingAlt}`}
+        key={`${filters.kind}|${filters.collection}|${filters.missingAlt}`}
         method="get"
-        className="panel media-filters"
+        className="media-filters"
         role="search"
         aria-label="Filter the library"
       >
-        <div className="field">
-          <label htmlFor="q">Search</label>
-          <input id="q" name="q" type="search" defaultValue={filters.q} placeholder="Title, alt text, caption, tag or credit" className="input" />
+        <div className="field media-filter-search">
+          <label htmlFor="q" className="sr-only">
+            Search
+          </label>
+          <input id="q" name="q" type="search" defaultValue={filters.q} {...liveSearch} placeholder="Search titles, alt text, tags or credits" className="input" />
         </div>
-        <div className="field">
-          <label htmlFor="kind">Type</label>
-          <select id="kind" name="kind" defaultValue={filters.kind} className="input">
-            <option value="">All files</option>
-            {MEDIA_KINDS.map((k) => (
-              <option key={k} value={k}>
-                {KIND_FILTER_LABEL[k]}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="collection">Collection</label>
+        <fieldset className="media-chips">
+          <legend className="sr-only">Type</legend>
+          {[["", "All"] as const, ...MEDIA_KINDS.map((k) => [k, KIND_FILTER_LABEL[k]] as const)].map(([value, label]) => (
+            <label key={value || "all"} className="pick media-chip">
+              <input type="radio" name="kind" value={value} defaultChecked={filters.kind === value} className="sr-only" />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div className="field media-filter-collection">
+          <label htmlFor="collection" className="sr-only">
+            Collection
+          </label>
           <select id="collection" name="collection" defaultValue={filters.collection} className="input">
             <option value="">All collections</option>
             {collections.map((c) => (
@@ -258,20 +268,20 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
           <input type="checkbox" name="missing_alt" value="true" defaultChecked={filters.missingAlt} />
           <span>Only images without alt text</span>
         </label>
-        <div className="flex items-end gap-2">
-          <button type="submit" className="btn btn-ink h-[52px] px-6">
+        <div className="flex items-center gap-2">
+          <button type="submit" className="btn btn-secondary media-filter-btn">
             Show
           </button>
           {filtered ? (
-            <Link to="/dashboard/media" className="btn btn-ghost h-[52px] px-5">
+            <Link to="/dashboard/media" className="btn btn-secondary media-filter-btn">
               Clear
             </Link>
           ) : null}
         </div>
       </Form>
 
-      <section className="panel" aria-labelledby="media-results" aria-busy={loading || undefined}>
-        <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4">
+      <section className="grid gap-4" aria-labelledby="media-results" aria-busy={loading || undefined}>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="media-results" className="dash-h2">
             {count === 1 ? "1 file" : `${count} files`}
           </h2>
@@ -286,17 +296,16 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
           <ul className="media-grid">
             {items.map((item) => (
               <li key={item.id}>
-                <Link to={`/dashboard/media/${item.id}`} className="media-card">
+                <Link to={`/dashboard/media/${item.id}`} className="pick media-tile">
                   <MediaThumb image={item.image} kind={item.kind} />
-                  <span className="media-card-body">
-                    <span className="block font-medium break-words">{item.title}</span>
-                    <span className="block text-sm text-fg-2">
+                  <span className="media-tile-body">
+                    <span className="media-tile-title">{item.title}</span>
+                    <span className="media-tile-meta">
                       {kindLabel(item.kind)} · {item.size}
                     </span>
-                    {item.missingAlt || item.demo ? (
-                      <span className="flex flex-wrap gap-1.5 pt-1">
-                        {item.missingAlt ? <span className="status-chip" data-status="missing_alt">No alt text</span> : null}
-                        {item.demo ? <span className="dash-demo">Demo</span> : null}
+                    {item.missingAlt ? (
+                      <span className="status-chip mt-1 justify-self-start" data-status="missing_alt">
+                        No alt text
                       </span>
                     ) : null}
                   </span>
@@ -305,7 +314,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
             ))}
           </ul>
         ) : (
-          <p className="dash-empty">
+          <p className="panel dash-empty">
             {filtered
               ? filters.missingAlt
                 ? "Every image has alt text. Nice work."
@@ -315,9 +324,9 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
         )}
 
         {pages > 1 ? (
-          <nav className="flex flex-wrap items-center justify-between gap-3 pt-5" aria-label="Pages">
+          <nav className="flex flex-wrap items-center justify-between gap-3 pt-2" aria-label="Pages">
             {filters.page > 1 ? (
-              <Link to={mediaHref(filters, { page: filters.page - 1 })} className="btn btn-ghost">
+              <Link to={mediaHref(filters, { page: filters.page - 1 })} className="btn btn-secondary">
                 Previous
               </Link>
             ) : (
@@ -327,7 +336,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
               Page {filters.page} of {pages}
             </span>
             {filters.page < pages ? (
-              <Link to={mediaHref(filters, { page: filters.page + 1 })} className="btn btn-ghost">
+              <Link to={mediaHref(filters, { page: filters.page + 1 })} className="btn btn-secondary">
                 Next
               </Link>
             ) : (
@@ -360,7 +369,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
                     Name of {c.name}
                   </label>
                   <input id={`col-${c.id}`} name="name" defaultValue={c.name} maxLength={80} className="input" />
-                  <button type="submit" className="btn btn-ghost">
+                  <button type="submit" className="btn btn-secondary">
                     Rename<span className="sr-only"> {c.name}</span>
                   </button>
                 </Form>
@@ -373,7 +382,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
                     <Form method="post">
                       <input type="hidden" name="intent" value="collection-delete" />
                       <input type="hidden" name="id" value={c.id} />
-                      <button type="submit" className="btn btn-ghost media-btn-quiet-danger">
+                      <button type="submit" className="btn btn-danger">
                         Remove<span className="sr-only"> {c.name}</span>
                       </button>
                     </Form>
@@ -391,7 +400,7 @@ export default function MediaPage({ loaderData, actionData }: Route.ComponentPro
             <label htmlFor="new-collection">New collection</label>
             <input id="new-collection" name="name" maxLength={80} className="input" placeholder="For example: Weddings 2026" />
           </div>
-          <button type="submit" className="btn btn-ink h-[52px] px-6">
+          <button type="submit" className="btn btn-secondary h-[52px] px-6">
             Add
           </button>
         </Form>

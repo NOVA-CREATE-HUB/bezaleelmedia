@@ -55,7 +55,7 @@ export default function MenusPage({ loaderData, actionData }: Route.ComponentPro
   const savingLocation = navigation.state === "submitting" ? String(navigation.formData?.get("location") ?? "") : "";
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <PageHead
         eyebrow="Site"
         title="Menus"

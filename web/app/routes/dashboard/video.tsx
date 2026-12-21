@@ -129,10 +129,11 @@ export default function VideoPage({ loaderData, actionData }: Route.ComponentPro
           ← All videos
         </Link>
       </p>
-      <header className="grid justify-items-start gap-3">
-        <p className="eb">{provider}</p>
+      <header className="dash-head">
+        <div>
         <h1 className="dash-title break-words">{v.title}</h1>
-        <p className="flex flex-wrap items-center gap-3 text-fg-2">
+        <p className="dash-head-sub flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>{provider}</span>
           {v.is_main_showreel ? (
             <span className="status-chip" data-status="published">
               Main showreel
@@ -143,8 +144,8 @@ export default function VideoPage({ loaderData, actionData }: Route.ComponentPro
             </span>
           ) : null}
           <span>Last changed {updated}</span>
-          {v.is_demo ? <span className="dash-demo">Demo</span> : null}
         </p>
+        </div>
       </header>
 
       {params.get("added") && !actionData ? (
@@ -201,7 +202,7 @@ export default function VideoPage({ loaderData, actionData }: Route.ComponentPro
             <input type="hidden" name="intent" value="save" />
             <VideoFields prefix="edit" values={v} images={images} files={files} errors={errors} />
             <p>
-              <button type="submit" className="btn btn-lg btn-ink" disabled={busy}>
+              <button type="submit" className="btn btn-lg btn-primary" disabled={busy}>
                 {intent === "save" ? "Saving…" : "Save"}
               </button>
             </p>
@@ -230,7 +231,7 @@ export default function VideoPage({ loaderData, actionData }: Route.ComponentPro
                 <span>Yes, delete this video</span>
               </label>
               <p>
-                <button type="submit" className="btn media-btn-delete" disabled={busy}>
+                <button type="submit" className="btn btn-danger" disabled={busy}>
                   {intent === "delete" ? "Deleting…" : "Delete video"}
                 </button>
               </p>

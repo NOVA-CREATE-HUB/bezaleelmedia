@@ -17,7 +17,7 @@ test("a booking with missing fields shows the API's messages beside each field",
   await expect(page.getByText("Please choose a budget range.")).toBeVisible();
   await expect(page.getByText("Tell us a bit more about the project (at least 20 characters).")).toBeVisible();
   await expect(page.getByText("Please agree so we can contact you about your enquiry.")).toBeVisible();
-  await expect(page.getByLabel("Service")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByRole("radio", { name: "Photography" })).toHaveAttribute("aria-invalid", "true");
   await expectNoHorizontalOverflow(page);
   await expectAccessible(page);
   errors.expectClean();
@@ -25,7 +25,7 @@ test("a booking with missing fields shows the API's messages beside each field",
 
 test("a valid booking is sent and shows its reference", async ({ page }) => {
   await page.goto("/book?service=live-streaming");
-  await expect(page.getByLabel("Service")).toHaveValue("live-streaming");
+  await expect(page.getByRole("radio", { name: "Live streaming" })).toBeChecked();
 
   await page.getByLabel("Your name").fill("Abena Demo");
   await page.getByLabel("Email address").fill("abena@example.com");

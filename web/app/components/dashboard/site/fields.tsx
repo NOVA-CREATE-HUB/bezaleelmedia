@@ -266,11 +266,13 @@ export function PageHead({
   children?: ReactNode;
 }) {
   return (
-    <header className="grid justify-items-start gap-3">
-      <p className="eb">{eyebrow}</p>
-      <h1 className="dash-title">{title}</h1>
-      {intro ? <p className="sub max-w-[60ch] text-fg-2">{intro}</p> : null}
-      {children}
+    <header className="dash-head">
+      <div>
+        <p className="site-kicker">{eyebrow}</p>
+        <h1 className="dash-title">{title}</h1>
+        {intro ? <p className="dash-head-sub">{intro}</p> : null}
+      </div>
+      {children ? <div className="site-head-extra">{children}</div> : null}
     </header>
   );
 }

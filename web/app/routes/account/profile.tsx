@@ -166,8 +166,8 @@ export default function Profile({ loaderData, actionData }: Route.ComponentProps
   }, [actionData]);
 
   return (
-    <section className="w page-top portal" aria-labelledby="portal-heading">
-      <PortalHeader eyebrow="My account" title="Profile" intro="Your details, your password, and your account." />
+    <section className="w page-top portal portal-page" aria-labelledby="portal-heading">
+      <PortalHeader title="Profile" intro="Your details, your password, and your account." />
 
       <div className="portal-grid">
         <section className="portal-card grid content-start gap-4" aria-labelledby="details-heading">
@@ -275,7 +275,7 @@ export default function Profile({ loaderData, actionData }: Route.ComponentProps
             />
             <Field id="password" label="Your password" type="password" autoComplete="current-password" required error={removal.password} />
             <div className="flex flex-wrap gap-3">
-              <button type="submit" className="btn portal-btn-danger" disabled={busy === "delete"}>
+              <button type="submit" className="btn btn-danger" disabled={busy === "delete"}>
                 {busy === "delete" ? "Deleting…" : "Delete my account"}
               </button>
               <button type="button" className="btn btn-ghost" onClick={() => {
@@ -288,7 +288,7 @@ export default function Profile({ loaderData, actionData }: Route.ComponentProps
           </Form>
         ) : (
           <p>
-            <button type="button" className="btn btn-ghost" onClick={() => setOpened(true)}>
+            <button type="button" className="btn btn-danger" onClick={() => setOpened(true)}>
               Delete my account…
             </button>
           </p>

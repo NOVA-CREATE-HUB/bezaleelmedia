@@ -1,4 +1,5 @@
 import { data, Form, Link, redirect, useNavigation } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/enquiries";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -54,7 +55,6 @@ export async function loader({ request }: Route.LoaderArgs) {
         status: e.status,
         assignee: e.assigned_to_name,
         received: when(e.created_at, now),
-        demo: e.is_demo,
       })),
     },
     { headers: staff.headers },
@@ -77,6 +77,7 @@ function pageLink(filters: Route.ComponentProps["loaderData"]["filters"], page: 
 
 export default function Enquiries({ loaderData }: Route.ComponentProps) {
   const { filters, count, rows, hasNext, hasPrevious, canExport, exportQuery } = loaderData;
+  const liveSearch = useLiveSearch(filters.q);
   const navigation = useNavigation();
   const loading = navigation.state === "loading" && navigation.location.pathname === "/dashboard/enquiries";
   const filtered = Boolean(filters.status || filters.kind || filters.q);
@@ -84,15 +85,15 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
   const last = first + rows.length - 1;
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid justify-items-start gap-3">
-          <p className="eb">Enquiries</p>
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
+      <header className="dash-head">
+        <div>
+          <p className="site-kicker">Enquiries</p>
           <h1 className="dash-title">Inbox</h1>
-          <p className="sub max-w-[52ch] text-fg-2">Bookings and messages from the website, newest first.</p>
+          <p className="dash-head-sub">Bookings and messages from the website, newest first.</p>
         </div>
         {canExport ? (
-          <div className="flex flex-wrap gap-2">
+          <div className="dash-actions">
             <a className="btn btn-ghost" href={`/dashboard/enquiries/export?format=xlsx${exportQuery ? `&${exportQuery}` : ""}`}>
               Export to Excel
             </a>
@@ -103,9 +104,9 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
         ) : null}
       </header>
 
-      {/* Keyed by the filters, so "Clear" and the back button reset the fields too. */}
+      {/* Keyed by the menus, so "Clear" and the back button reset them; the search box follows the URL itself. */}
       <Form
-        key={`${filters.status}|${filters.kind}|${filters.q}`}
+        key={`${filters.status}|${filters.kind}`}
         method="get"
         className="panel inbox-filters"
         role="search"
@@ -118,6 +119,7 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
             name="q"
             type="search"
             defaultValue={filters.q}
+            {...liveSearch}
             placeholder="Name, email, phone or reference"
             className="input"
           />
@@ -145,11 +147,11 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
           </select>
         </div>
         <div className="flex items-end gap-2">
-          <button type="submit" className="btn btn-ink h-[52px] px-6">
+          <button type="submit" className="btn btn-ink">
             Show
           </button>
           {filtered ? (
-            <Link to="/dashboard/enquiries" className="btn btn-ghost h-[52px] px-5">
+            <Link to="/dashboard/enquiries" className="btn btn-ghost">
               Clear
             </Link>
           ) : null}
@@ -176,7 +178,6 @@ export default function Enquiries({ loaderData }: Route.ComponentProps) {
                   <span className="min-w-0">
                     <span className="block font-medium break-words">
                       {row.name} <span className="ref">{row.reference}</span>
-                      {row.demo ? <span className="dash-demo">Demo</span> : null}
                     </span>
                     <span className="block text-sm text-fg-2">
                       {row.about ? `${row.about} · ` : ""}Received {row.received}

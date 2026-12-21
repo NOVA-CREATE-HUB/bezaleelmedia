@@ -61,6 +61,8 @@ export function useMediaPicker() {
 function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () => void; onPick: (c: MediaChoice) => void }) {
   const fetcher = useFetcher<PickerPage>();
   const [search, setSearch] = useState("");
+  const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(typing.current), []);
   const [page, setPage] = useState(1);
   const { load } = fetcher;
 
@@ -89,7 +91,7 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
             . Upload there, then search again here.
           </p>
         </div>
-        <button type="button" className="btn btn-ghost" onClick={onClose}>
+        <button type="button" className="btn btn-secondary" onClick={onClose}>
           Close
         </button>
       </div>
@@ -99,6 +101,7 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
         className="picker-search"
         onSubmit={(e) => {
           e.preventDefault();
+          clearTimeout(typing.current);
           const value = new FormData(e.currentTarget).get("picker-q");
           setPage(1);
           setSearch(String(value ?? "").trim());
@@ -107,8 +110,18 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
         <label htmlFor="picker-q" className="sr-only">
           Search images
         </label>
-        <input id="picker-q" name="picker-q" type="search" className="input" placeholder="Search by title, alt text or tag" defaultValue={search} />
-        <button type="submit" className="btn btn-ink h-[52px] px-6">
+        <input id="picker-q" name="picker-q" type="search" className="input" placeholder="Search by title, alt text or tag"
+          defaultValue={search}
+          onChange={(e) => {
+            const value = e.currentTarget.value.trim();
+            clearTimeout(typing.current);
+            typing.current = setTimeout(() => {
+              setPage(1);
+              setSearch(value);
+            }, 300);
+          }}
+        />
+        <button type="submit" className="btn btn-primary h-[52px] px-6">
           Search
         </button>
       </form>
@@ -139,14 +152,14 @@ function PickerPanel({ title, onClose, onPick }: { title: string; onClose: () =>
       {result && (page > 1 || result.hasNext) ? (
         <nav className="flex justify-between gap-3" aria-label="Image pages">
           {page > 1 ? (
-            <button type="button" className="btn btn-ghost" onClick={() => setPage(page - 1)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setPage(page - 1)}>
               Previous
             </button>
           ) : (
             <span />
           )}
           {result.hasNext ? (
-            <button type="button" className="btn btn-ghost" onClick={() => setPage(page + 1)}>
+            <button type="button" className="btn btn-secondary" onClick={() => setPage(page + 1)}>
               More images
             </button>
           ) : null}

@@ -59,14 +59,14 @@ export default function SettingsPage({ loaderData, actionData }: Route.Component
   const noImages = "Images couldn't load just now, so the current choice is kept. Refresh to try again.";
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <PageHead
         eyebrow="Site"
         title="Settings"
         intro="The studio's details, links and the words search engines show. Changes go live on the website as soon as you save."
       />
 
-      <Form method="post" className="grid gap-[clamp(20px,2.4vw,32px)]" key={s.updated_at}>
+      <Form method="post" className="grid gap-[clamp(16px,2vw,24px)]" key={s.updated_at}>
         <FormStatus done={Boolean(actionData?.ok)} errors={actionData?.errors} stamp={actionData?.at} doneText="Settings saved. The website shows them now." />
 
         <div className="dash-grid">
@@ -152,7 +152,7 @@ export default function SettingsPage({ loaderData, actionData }: Route.Component
         </div>
 
         <div className="site-savebar">
-          <button type="submit" className="btn btn-lg btn-ink" disabled={saving}>
+          <button type="submit" className="btn btn-ink" disabled={saving}>
             {saving ? "Saving…" : "Save settings"}
           </button>
           {updated ? <span className="text-sm text-fg-2">Last changed {updated}</span> : null}

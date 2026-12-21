@@ -1161,7 +1161,7 @@
     gap: 12px 24px;
     margin-bottom: clamp(4px, 1vw, 8px);
   }
-  .dash-head > div {
+  .dash-head > div:not(.dash-actions) {
     display: grid;
     gap: 6px;
     min-width: 0;

@@ -1,4 +1,5 @@
 import { data, Form, Link } from "react-router";
+import { useLiveSearch } from "~/lib/dashboard/useLiveSearch";
 
 import type { Route } from "./+types/customers";
 import { DashboardError } from "~/components/dashboard/DashboardError";
@@ -83,10 +84,11 @@ function pageLink(q: string, page: number) {
 
 export default function CustomersPage({ loaderData }: Route.ComponentProps) {
   const { q, page, count, hasNext, hasPrevious, customers, bookingsFailed } = loaderData;
+  const liveSearch = useLiveSearch(q);
   const heading = `${count} ${count === 1 ? "customer" : "customers"}`;
 
   return (
-    <div className="grid gap-[clamp(20px,2.4vw,32px)]">
+    <div className="grid gap-[clamp(16px,2vw,24px)]">
       <PageHead
         eyebrow="Site"
         title="Customers"
@@ -96,7 +98,7 @@ export default function CustomersPage({ loaderData }: Route.ComponentProps) {
       <Form method="get" className="panel site-search" role="search">
         <div className="field grow">
           <label htmlFor="q">Search</label>
-          <input id="q" name="q" type="search" className="input" defaultValue={q} placeholder="Name, email or organisation" />
+          <input id="q" name="q" type="search" className="input" defaultValue={q} {...liveSearch} placeholder="Name, email or organisation" />
         </div>
         <button type="submit" className="btn btn-ink">
           Search
