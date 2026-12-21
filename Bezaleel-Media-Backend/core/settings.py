@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     # Project apps
     "apps.authentication",
+    "apps.common",
 ]
 
 MIDDLEWARE = [
@@ -136,18 +137,27 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
-    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    # Staff-only unless a view opts in (AllowAny for public, IsCustomer for the portal).
+    "DEFAULT_PERMISSION_CLASSES": ["apps.common.permissions.IsStaffMember"],
+    "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.StandardPagination",
     "PAGE_SIZE": 12,
+    "EXCEPTION_HANDLER": "apps.common.exceptions.handler",
     "DEFAULT_FILTER_BACKENDS": [
         "django_filters.rest_framework.DjangoFilterBackend",
         "rest_framework.filters.SearchFilter",
         "rest_framework.filters.OrderingFilter",
     ],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    # Throttling is added with the real-IP throttle classes: a plain per-IP
-    # throttle would make every visitor share the frontend server's IP.
-    "DEFAULT_THROTTLE_RATES": {"anon": "600/hour", "enquiries": "5/hour", "login": "5/min"},
+    # Keyed on the visitor IP forwarded by the frontend server (apps/common/throttling.py).
+    # "anon" is generous: until the frontend forwards X-Client-IP, all visitors share its IP.
+    "DEFAULT_THROTTLE_CLASSES": ["apps.common.throttling.ClientAnonRateThrottle"],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "120/min",
+        "enquiries": "5/hour",
+        "login": "5/min",
+        "account": "10/hour",
+        "events": "600/min",
+    },
 }
 
 SIMPLE_JWT = {
