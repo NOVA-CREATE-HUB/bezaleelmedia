@@ -29,18 +29,24 @@ const TILES: { hang: Hang; className?: string; content: ReactNode }[] = [
     hang: { x: -1.5, l: 0.95, s: 1, a: -7, t: 4.6, w: 3 },
     content: (
       <div className="relative grid h-full w-full place-items-center">
-        <span className="absolute top-[14%] left-[14%] size-[16%] border-t-2 border-l-2 border-white/70" />
-        <span className="absolute top-[14%] right-[14%] size-[16%] border-t-2 border-r-2 border-white/70" />
-        <span className="absolute bottom-[14%] left-[14%] size-[16%] border-b-2 border-l-2 border-white/70" />
-        <span className="absolute right-[14%] bottom-[14%] size-[16%] border-r-2 border-b-2 border-white/70" />
-        <span className="flex flex-col items-center gap-[3cqw]">
-          <span className="flex items-center gap-[4cqw] text-[11cqw] font-medium">
-            <span className="size-[8cqw] animate-[blink_1.4s_steps(2)_infinite] rounded-full bg-rec" />
-            REC
-          </span>
-          <span className="text-[10cqw] text-white/70 tabular-nums" data-timecode="862">
-            00:14:22
-          </span>
+        <img
+          src="/media/hero/rec-tile-480.webp"
+          srcSet="/media/hero/rec-tile-240.webp 240w, /media/hero/rec-tile-480.webp 480w"
+          sizes="120px"
+          width={480}
+          height={480}
+          alt=""
+          draggable={false}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_17_12/0.85),transparent_45%),linear-gradient(to_bottom,rgb(10_17_12/0.55),transparent_35%)]" />
+        <span className="absolute top-[10%] flex items-center gap-[3cqw] rounded-full bg-black/45 px-[6cqw] py-[2cqw] text-[9cqw] font-medium">
+          <span className="size-[6.5cqw] animate-[blink_1.4s_steps(2)_infinite] rounded-full bg-rec" />
+          REC
+        </span>
+        <span className="absolute bottom-[11%] text-[9.5cqw] text-white/90 tabular-nums" data-timecode="862">
+          00:14:22
         </span>
       </div>
     ),
