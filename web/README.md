@@ -1,6 +1,6 @@
 # Bezaleel Media Production: frontend
 
-The public website for Bezaleel Media Production. React 19 and TypeScript on React Router 8 with server rendering, styled with Tailwind 4. Content comes from the team's Django API (`../Bezaleel-Media-Backend`), called only from our server.
+The public website for Bezaleel Media Production. React 19 and TypeScript on React Router 7 with server rendering, styled with Tailwind 4. Content comes from the team's Django API (`../Bezaleel-Media-Backend`), called only from our server.
 
 ## Setup
 
@@ -78,6 +78,10 @@ The suite builds the site once and serves it against the mock API on its own por
 - add its path to `PUBLIC_PAGES` in `tests/e2e/helpers.ts`
 - add its fixture to `mock-api/`
 - add a spec for whatever the page lets people do
+
+## Deploying
+
+The site deploys on Vercel with `web/` as the project's root directory. We stay on React Router 7 because Vercel's React Router support (`@vercel/react-router`) covers version 7 only. Its preset is applied only when `VERCEL` is set, which Vercel does during its builds, so local builds keep `build/server/index.js` for `npm start` and the e2e suite. To check a Vercel-style build locally, run `VERCEL=1 npx react-router build`.
 
 ## Git
 
