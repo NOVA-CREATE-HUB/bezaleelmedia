@@ -69,8 +69,12 @@ class VideoSerializer(serializers.ModelSerializer):
             return absolute(self.context.get("request"), obj.file.file.url)
         return ""
 
+    # A "file" video is either uploaded to the library or a direct link to a hosted file
+    # (e.g. the demo showreel on Wikimedia Commons); an upload wins when both exist.
     def get_url(self, obj) -> str:
-        return self._file_url(obj) if obj.provider == Video.Provider.FILE else obj.url
+        return (self._file_url(obj) or obj.url) if obj.provider == Video.Provider.FILE else obj.url
 
     def get_embed_url(self, obj) -> str:
-        return self._file_url(obj) if obj.provider == Video.Provider.FILE else obj.embed_url
+        if obj.provider == Video.Provider.FILE:
+            return self._file_url(obj) or obj.embed_url or obj.url
+        return obj.embed_url
