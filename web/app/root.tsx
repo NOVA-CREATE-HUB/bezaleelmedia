@@ -16,6 +16,7 @@ import { SiteFooter } from "~/components/layout/SiteFooter";
 import { SiteHeader } from "~/components/layout/SiteHeader";
 import { apiGet } from "~/lib/api/client.server";
 import { siteSchema, type Site } from "~/lib/api/schemas";
+import { CookieConsent } from "~/components/layout/CookieConsent";
 import { Tracker } from "~/components/layout/Tracker";
 import { recordPageView } from "~/lib/analytics/collect.server";
 import { isStaff } from "~/lib/auth/roles";
@@ -102,7 +103,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </main>
             <SiteFooter site={site} />
             {/* Staff browsing the site are never counted. */}
-            {staff ? null : <Tracker />}
+            {staff ? null : (
+              <>
+                <Tracker />
+                <CookieConsent />
+              </>
+            )}
           </>
         )}
         <ScrollRestoration />

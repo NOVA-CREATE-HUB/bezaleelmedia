@@ -25,6 +25,8 @@ async function visitor(browser: Browser, info: TestInfo) {
     reducedMotion: "reduce",
     userAgent: `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 ${marker}`,
   });
+  // The visitor accepted analytics on the cookie banner.
+  await context.addCookies([{ name: "bz_consent", value: "all", url: baseURL ?? "http://localhost" }]);
   const page = await context.newPage();
   const events = async () => {
     const res = await fetch(`${API}/__test/analytics/?ua=${encodeURIComponent(marker)}`);
