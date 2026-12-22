@@ -3,6 +3,7 @@ import { clientIp } from "~/lib/api/forward.server";
 import { isStaff, type Role } from "~/lib/auth/roles";
 import { env } from "~/lib/env.server";
 
+import { parseConsent } from "./consent";
 import { isTrackedPath, utmFrom, type TrackEvent } from "./events";
 
 /*
@@ -15,9 +16,13 @@ import { isTrackedPath, utmFrom, type TrackEvent } from "./events";
 
 const TIMEOUT_MS = 1500;
 
-/** Do Not Track or Global Privacy Control: we record nothing at all. */
+/** Do Not Track, Global Privacy Control, or "Essential only" on our cookie banner: we record nothing at all. */
 export function optedOut(request: Request): boolean {
-  return request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1";
+  return (
+    request.headers.get("dnt") === "1" ||
+    request.headers.get("sec-gpc") === "1" ||
+    parseConsent(request.headers.get("cookie")) === "essential"
+  );
 }
 
 /** The two-letter country the host's edge adds, when it adds one. */
@@ -33,7 +38,8 @@ function country(request: Request): string {
 function collectorHeaders(request: Request): Record<string, string> | null {
   if (!env.FRONTEND_SHARED_SECRET) return null;
   // No proxy in front of a laptop, so no forwarded address; Django needs one.
-  const ip = clientIp(request) ?? (env.NODE_ENV === "production" ? null : "127.0.0.1");
+  const ip =
+    clientIp(request) ?? (env.NODE_ENV === "production" ? null : "127.0.0.1");
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "X-Frontend-Secret": env.FRONTEND_SHARED_SECRET,
@@ -46,7 +52,10 @@ function collectorHeaders(request: Request): Record<string, string> | null {
 }
 
 /** Forward a batch. Resolves when Django answers or the timeout passes; never rejects. */
-export async function sendEvents(request: Request, events: TrackEvent[]): Promise<void> {
+export async function sendEvents(
+  request: Request,
+  events: TrackEvent[],
+): Promise<void> {
   if (!events.length || optedOut(request)) return;
   const headers = collectorHeaders(request);
   if (!headers) return;
@@ -71,7 +80,10 @@ export async function sendEvents(request: Request, events: TrackEvent[]): Promis
  * browser tracker instead, because React Router doesn't rerun the root
  * loader for them.
  */
-export function recordPageView(request: Request, viewer: { role: Role } | null): void {
+export function recordPageView(
+  request: Request,
+  viewer: { role: Role } | null,
+): void {
   try {
     if (request.method !== "GET") return;
     const url = new URL(request.url);
@@ -79,7 +91,11 @@ export function recordPageView(request: Request, viewer: { role: Role } | null):
     if (url.pathname.endsWith(".data")) return;
     if (!isTrackedPath(url.pathname)) return;
     if (viewer && isStaff(viewer.role)) return;
-    if (request.headers.get("purpose") === "prefetch" || request.headers.get("sec-purpose")?.includes("prefetch")) return;
+    if (
+      request.headers.get("purpose") === "prefetch" ||
+      request.headers.get("sec-purpose")?.includes("prefetch")
+    )
+      return;
     const event: TrackEvent = {
       type: "page_view",
       path: url.pathname,
