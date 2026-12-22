@@ -30,6 +30,8 @@ export default defineConfig({
     // Motion off, so rising text and swaying tiles hold still for the
     // accessibility and layout checks.
     reducedMotion: "reduce",
+    // Analytics already accepted, so the cookie banner never covers the page; consent.spec.ts starts without it.
+    storageState: "tests/e2e/consent-accepted.json",
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
   },

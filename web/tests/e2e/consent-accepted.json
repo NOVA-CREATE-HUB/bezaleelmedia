@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "bz_consent",
+      "value": "all",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
