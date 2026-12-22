@@ -1,5 +1,6 @@
 import { Logo } from "~/components/layout/Logo";
 import { SmartLink } from "~/components/layout/SmartLink";
+import { openCookieSettings } from "~/lib/analytics/consent";
 import { SOCIAL_PLATFORMS, type Site } from "~/lib/api/schemas";
 import { footerNav } from "~/lib/nav";
 
@@ -29,9 +30,13 @@ export function SiteFooter({ site }: { site: Site | null }) {
         <div className="flex flex-col gap-3">
           <p>
             <Logo className="h-[60px]" />
-            <span className="sr-only">{site?.site_name ?? "Bezaleel Media Production"}</span>
+            <span className="sr-only">
+              {site?.site_name ?? "Bezaleel Media Production"}
+            </span>
           </p>
-          {site?.tagline ? <p className="max-w-sm text-fg-2">{site.tagline}</p> : null}
+          {site?.tagline ? (
+            <p className="max-w-sm text-fg-2">{site.tagline}</p>
+          ) : null}
         </div>
 
         {nav.length ? (
@@ -40,7 +45,11 @@ export function SiteFooter({ site }: { site: Site | null }) {
             <ul className="flex flex-col gap-2 font-medium">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <SmartLink to={item.href} newTab={item.open_in_new_tab} className="hover:text-fg-2">
+                  <SmartLink
+                    to={item.href}
+                    newTab={item.open_in_new_tab}
+                    className="hover:text-fg-2"
+                  >
                     {item.label}
                   </SmartLink>
                 </li>
@@ -54,29 +63,45 @@ export function SiteFooter({ site }: { site: Site | null }) {
           <ul className="flex flex-col gap-2 font-medium">
             {site?.contact.email ? (
               <li>
-                <a href={`mailto:${site.contact.email}`} className="break-all hover:text-fg-2">
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="break-all hover:text-fg-2"
+                >
                   {site.contact.email}
                 </a>
               </li>
             ) : null}
             {site?.contact.phone ? (
               <li>
-                <a href={`tel:${site.contact.phone.replace(/\s+/g, "")}`} className="hover:text-fg-2">
+                <a
+                  href={`tel:${site.contact.phone.replace(/\s+/g, "")}`}
+                  className="hover:text-fg-2"
+                >
                   {site.contact.phone}
                 </a>
               </li>
             ) : null}
-            {site?.contact.address ? <li className="font-normal text-fg-2">{site.contact.address}</li> : null}
+            {site?.contact.address ? (
+              <li className="font-normal text-fg-2">{site.contact.address}</li>
+            ) : null}
           </ul>
         </div>
 
         {socials.length ? (
           <div>
             <h2 className="eb mb-4">Social</h2>
-            <ul className="flex flex-col gap-2 font-medium" aria-label="Social media">
+            <ul
+              className="flex flex-col gap-2 font-medium"
+              aria-label="Social media"
+            >
               {socials.map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} rel="noopener noreferrer" target="_blank" className="hover:text-fg-2">
+                  <a
+                    href={s.href}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="hover:text-fg-2"
+                  >
                     {s.label}
                   </a>
                 </li>
@@ -86,8 +111,17 @@ export function SiteFooter({ site }: { site: Site | null }) {
         ) : null}
       </div>
 
-      <p className="eb mt-14 border-t border-line-2 pt-6">
-        © {year} {name}
+      <p className="eb mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-line-2 pt-6">
+        <span>
+          © {year} {name}
+        </span>
+        <button
+          type="button"
+          className="underline-offset-4 hover:underline"
+          onClick={openCookieSettings}
+        >
+          Cookie settings
+        </button>
       </p>
     </footer>
   );
