@@ -8,9 +8,11 @@ Images and showreel videos are left empty on purpose. The frontend team supplies
 Bezaleel media and attaches it in the dashboard (see docs/THIRD_PARTY.md).
 """
 
+import json
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
@@ -427,18 +429,18 @@ class Command(BaseCommand):
         return about
 
     def privacy(self):
-        Page.objects.update_or_create(path="/privacy/", defaults=dict(
-            title="Privacy", status="published", published_at=at(120), show_in_menus=False,
-            intro="How we handle the details you share with us.",
-            body=text(
-                "We use the details you send through our forms only to reply to you and "
-                "plan your project. We never sell them.",
-                "Our site measures visits without cookies and without storing your IP "
-                "address. Ask us any time to see or delete what we hold about you.",
-                key="privacy",
-            ),
-            is_demo=True,
-        ))  # fmt: skip
+        """The privacy notice: made once; old seeded wording is replaced, admin edits are kept."""
+        source = settings.BASE_DIR / "demo_content" / "privacy.json"
+        data = json.loads(source.read_text(encoding="utf-8"))
+        page = Page.objects.filter(path="/privacy/").first()
+        if page is None:
+            Page.objects.create(
+                path="/privacy/", title="Privacy", status="published", published_at=at(120),
+                show_in_menus=False, intro=data["intro"], body=data["body"], is_demo=True,
+            )  # fmt: skip
+        elif "measures visits without cookies" in json.dumps(page.body):
+            page.intro, page.body = data["intro"], data["body"]
+            page.save(update_fields=["intro", "body"])
 
     def posts(self, services):
         for i, (slug, title, category, tags, excerpt, body) in enumerate(POSTS):
