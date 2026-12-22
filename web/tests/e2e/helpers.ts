@@ -12,6 +12,7 @@ export const PUBLIC_PAGES = [
   "/journal",
   "/book",
   "/contact",
+  "/privacy",
   "/login",
 ] as const;
 
