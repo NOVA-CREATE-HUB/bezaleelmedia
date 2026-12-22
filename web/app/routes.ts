@@ -23,6 +23,7 @@ export default [
   route("journal/:slug", "routes/post.tsx"),
   route("book", "routes/book.tsx"),
   route("contact", "routes/contact.tsx"),
+  route("privacy", "routes/privacy.tsx"),
   // The browser tracker's batches, forwarded to the backend (lib/analytics).
   route("events", "routes/events.ts"),
   // Drafts shown as they will look, from a signed preview link (dashboard editors).

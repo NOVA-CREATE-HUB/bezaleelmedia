@@ -431,3 +431,36 @@
     }
   }
 }
+
+/* Privacy notice: the link in the cookie banner and the closing choice card. */
+@layer components {
+  .consent-link {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .consent-link:hover {
+    color: var(--color-lime);
+  }
+  .privacy-choice {
+    display: grid;
+    gap: 20px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--radius-card);
+    background: linear-gradient(
+      160deg,
+      var(--color-forest),
+      var(--color-ink) 75%
+    );
+    color: #fff;
+  }
+  .privacy-choice .privacy-choice-eyebrow {
+    color: var(--color-lime);
+  }
+  @media (min-width: 768px) {
+    .privacy-choice {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+}

@@ -115,13 +115,21 @@ export function SiteFooter({ site }: { site: Site | null }) {
         <span>
           © {year} {name}
         </span>
-        <button
-          type="button"
-          className="underline-offset-4 hover:underline"
-          onClick={openCookieSettings}
-        >
-          Cookie settings
-        </button>
+        <span className="flex flex-wrap gap-x-5 gap-y-2">
+          <SmartLink
+            to="/privacy"
+            className="underline-offset-4 hover:underline"
+          >
+            Privacy
+          </SmartLink>
+          <button
+            type="button"
+            className="underline-offset-4 hover:underline"
+            onClick={openCookieSettings}
+          >
+            Cookie settings
+          </button>
+        </span>
       </p>
     </footer>
   );
