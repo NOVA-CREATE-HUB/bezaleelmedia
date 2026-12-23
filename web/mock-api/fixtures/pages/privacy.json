@@ -1,0 +1,103 @@
+{
+  "title": "Privacy",
+  "path": "/privacy/",
+  "intro": "What we collect when you use this website, why, and the choices you have.",
+  "body": [
+    {
+      "id": "privacy-who-h",
+      "type": "heading",
+      "value": {
+        "text": "Who we are",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-who",
+      "type": "rich_text",
+      "value": "<p>Bezaleel Media Production is a creative media studio in Accra. This notice explains what we collect when you use this website, why, and the choices you have. Questions go to us through the <a href=\"/contact\">contact page</a>.</p>"
+    },
+    {
+      "id": "privacy-share-h",
+      "type": "heading",
+      "value": {
+        "text": "What you share with us",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-share",
+      "type": "rich_text",
+      "value": "<p>When you book a project or send an enquiry we receive what you type into the form: your name, email address, phone or WhatsApp number, organisation, the kind of project, dates, location, budget range and the details you describe. We use it only to reply to you, plan your project and send a quote. We never sell it or pass it to advertisers.</p><p>If you create a client account we also keep your bookings, the messages between you and our team, quotes, reference files you upload and any review you leave, so you can follow your project in one place.</p>"
+    },
+    {
+      "id": "privacy-cookies-h",
+      "type": "heading",
+      "value": {
+        "text": "Cookies",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-cookies",
+      "type": "rich_text",
+      "value": "<p>We use two cookies of our own and no advertising or third-party cookies:</p><ul><li><strong>Sign-in:</strong> keeps you signed in to your client account or the studio dashboard. It is set only when you log in, cannot be read by page scripts, and ends when you sign out.</li><li><strong>Your analytics choice:</strong> remembers whether you chose “Accept analytics” or “Essential only” on our cookie notice, for about six months.</li></ul>"
+    },
+    {
+      "id": "privacy-analytics-h",
+      "type": "heading",
+      "value": {
+        "text": "Analytics",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-analytics",
+      "type": "rich_text",
+      "value": "<p>To learn which work people come to see we count visits on our own servers; no outside analytics company is involved.</p><ul><li><strong>Anonymous count:</strong> the page you open, the site or campaign that sent you, your country, and whether you use a phone, tablet or computer. You are counted with a visitor id made from a code that changes every day, so it cannot follow you from one day to the next or identify you. We do not store your IP address.</li><li><strong>Only if you accept analytics:</strong> the buttons and cards you click, how far you scroll, time spent on a page, video plays, and which booking form fields were filled in. Only the field’s name is recorded, never what you typed.</li></ul>"
+    },
+    {
+      "id": "privacy-choices-h",
+      "type": "heading",
+      "value": {
+        "text": "Your choices",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-choices",
+      "type": "rich_text",
+      "value": "<p>Choose “Essential only” on the cookie notice and we record nothing about your visit, not even the anonymous count. You can change your mind at any time from <strong>Cookie settings</strong> at the foot of every page. If your browser sends Do Not Track or Global Privacy Control we never record your visit, whatever you choose.</p>"
+    },
+    {
+      "id": "privacy-rights-h",
+      "type": "heading",
+      "value": {
+        "text": "Your rights",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-rights",
+      "type": "rich_text",
+      "value": "<p>Under Ghana’s Data Protection Act, 2012 (Act 843) you can ask to see the personal details we hold about you and have them corrected. Write to us through the <a href=\"/contact\">contact page</a> and we will reply within a few working days.</p>"
+    },
+    {
+      "id": "privacy-changes-h",
+      "type": "heading",
+      "value": {
+        "text": "Changes to this notice",
+        "level": 2
+      }
+    },
+    {
+      "id": "privacy-changes",
+      "type": "rich_text",
+      "value": "<p>If we change how we use your details we will update this page and, for anything significant, ask for your choice again.</p>"
+    }
+  ],
+  "seo": {
+    "title": "Privacy | Bezaleel Media Production",
+    "description": "How Bezaleel Media Production handles your details, cookies and analytics.",
+    "share_image": null
+  }
+}

@@ -28,6 +28,12 @@ test("a first visit asks about analytics, and the choice is remembered", async (
   await banner.getByText("What we collect").click();
   await expect(banner.getByText(/never tracked/)).toBeVisible();
 
+  // The full notice is one click away, and the banner waits there for the choice.
+  await banner.getByRole("link", { name: "Read our privacy notice" }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy");
+  await expect(page.getByRole("heading", { name: "Cookies", level: 2 })).toBeVisible();
+
   await banner.getByRole("button", { name: "Accept analytics" }).click();
   await expect(banner).toBeHidden();
   expect(await consentCookie(page)).toBe("all");
@@ -65,11 +71,20 @@ test("essential only records nothing, and the footer reopens the choice", async 
   const again = await context.newPage();
   await again.goto("/about");
   await expect(again.getByRole("region", { name: "Help us make the site better?" })).toBeHidden();
-  await again.getByRole("button", { name: "Cookie settings" }).click();
+  await again.getByRole("contentinfo").getByRole("button", { name: "Cookie settings" }).click();
   const banner = again.getByRole("region", { name: "Help us make the site better?" });
   await expect(banner).toBeVisible();
   await expect(banner.getByRole("status")).toHaveText("Your current choice: essential only.");
   await banner.getByRole("button", { name: "Accept analytics" }).click();
   expect(await consentCookie(again)).toBe("all");
   await context.close();
+});
+
+test("the privacy page opens the cookie choice", async ({ page }) => {
+  await page.goto("/privacy");
+  await page.getByRole("button", { name: "Essential only" }).click();
+  await page.getByRole("region", { name: "Change what we record about your visits." }).getByRole("button", { name: "Cookie settings" }).click();
+  const banner = page.getByRole("region", { name: "Help us make the site better?" });
+  await expect(banner).toBeVisible();
+  await expect(banner.getByRole("status")).toHaveText("Your current choice: essential only.");
 });

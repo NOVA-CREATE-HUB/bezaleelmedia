@@ -21,6 +21,7 @@ const PAGES: [path: string, priority: string, changefreq: string][] = [
   ["/clients", "0.7", "monthly"],
   ["/journal", "0.7", "weekly"],
   ["/contact", "0.6", "yearly"],
+  ["/privacy", "0.2", "yearly"],
 ];
 
 type Entry = {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 
 import {
   COOKIE_SETTINGS_EVENT,
@@ -50,7 +51,11 @@ export function CookieConsent() {
       <p className="consent-text">
         We count visits anonymously to learn which work people come to see. With
         your OK we also note clicks, scrolling and how far forms get, never what
-        you type. No ads and no third-party trackers.
+        you type. No ads and no third-party trackers.{" "}
+        <Link to="/privacy" className="consent-link">
+          Read our privacy notice
+        </Link>
+        .
       </p>
       <details className="consent-details">
         <summary>What we collect</summary>
