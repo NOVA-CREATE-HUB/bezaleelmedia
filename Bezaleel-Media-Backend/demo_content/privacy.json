@@ -51,7 +51,7 @@
     {
       "id": "privacy-analytics",
       "type": "rich_text",
-      "value": "<p>To learn which work people come to see we count visits on our own servers; no outside analytics company is involved.</p><ul><li><strong>Anonymous count:</strong> the page you open, the site or campaign that sent you, your country, and whether you use a phone, tablet or computer. You are counted with a visitor id made from a code that changes every day, so it cannot follow you from one day to the next or identify you. We do not store your IP address.</li><li><strong>Only if you accept analytics:</strong> the buttons and cards you click, how far you scroll, time spent on a page, video plays, and which booking form fields were filled in. Only the field’s name is recorded, never what you typed.</li></ul><p>Detailed visit records are deleted after 90 days; after that we keep only daily totals.</p>"
+      "value": "<p>To learn which work people come to see we count visits on our own servers; no outside analytics company is involved.</p><ul><li><strong>Anonymous count:</strong> the page you open, the site or campaign that sent you, your country, and whether you use a phone, tablet or computer. You are counted with a visitor id made from a code that changes every day, so it cannot follow you from one day to the next or identify you. We do not store your IP address.</li><li><strong>Only if you accept analytics:</strong> the buttons and cards you click, how far you scroll, time spent on a page, video plays, and which booking form fields were filled in. Only the field’s name is recorded, never what you typed.</li></ul>"
     },
     {
       "id": "privacy-choices-h",
@@ -77,7 +77,7 @@
     {
       "id": "privacy-rights",
       "type": "rich_text",
-      "value": "<p>Under Ghana’s Data Protection Act, 2012 (Act 843) you can ask to see the personal details we hold about you, have them corrected, or have them deleted when we no longer need them for your project. Write to us through the <a href=\"/contact\">contact page</a> and we will reply within a few working days.</p>"
+      "value": "<p>Under Ghana’s Data Protection Act, 2012 (Act 843) you can ask to see the personal details we hold about you and have them corrected. Write to us through the <a href=\"/contact\">contact page</a> and we will reply within a few working days.</p>"
     },
     {
       "id": "privacy-changes-h",

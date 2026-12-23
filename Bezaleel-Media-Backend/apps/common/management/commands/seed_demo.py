@@ -428,6 +428,9 @@ class Command(BaseCommand):
         self.privacy()
         return about
 
+    # Phrases only earlier seeded notices contain; a page still holding one was never edited.
+    SEEDED_PRIVACY = ("measures visits without cookies", "deleted after 90 days")
+
     def privacy(self):
         """The privacy notice: made once; old seeded wording is replaced, admin edits are kept."""
         source = settings.BASE_DIR / "demo_content" / "privacy.json"
@@ -438,7 +441,7 @@ class Command(BaseCommand):
                 path="/privacy/", title="Privacy", status="published", published_at=at(120),
                 show_in_menus=False, intro=data["intro"], body=data["body"], is_demo=True,
             )  # fmt: skip
-        elif "measures visits without cookies" in json.dumps(page.body):
+        elif any(text in json.dumps(page.body) for text in self.SEEDED_PRIVACY):
             page.intro, page.body = data["intro"], data["body"]
             page.save(update_fields=["intro", "body"])
 
